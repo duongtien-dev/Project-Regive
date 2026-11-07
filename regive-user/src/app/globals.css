@@ -18,6 +18,7 @@ button, input, select, textarea { font-family: inherit; }
 .clay-btn-primary:hover { background: #013a5c; color: white; }
 .clay-btn-outline { background: white; color: #024870; border: 1px solid #94a3b8; }
 .clay-btn-outline:hover { background: #eef7fb; border-color: #024870; color: #024870; }
+.clay-btn-compact { padding: 8px 12px; font-size: 14px; line-height: 20px; white-space: nowrap; }
 .clay-badge, .clay-section-tag { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font-size: 14px; font-weight: 500; }
 .clay-badge-green, .clay-section-tag { background: #eef7fb; color: #024870; border: 1px solid #b0d8ec; }
 .clay-progress-track { width: 100%; height: 8px; background: #e2e8f0; border-radius: 4px; overflow: hidden; }

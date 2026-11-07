@@ -72,7 +72,7 @@ export const AppHeader = () => {
           <Dropdown trigger={['click']} menu={{ items: [...menuItems, { type: 'divider' }, { key: 'logout', label: translate('signOut_1406'), danger: true, onClick: signOut }] }}>
             <button type="button" aria-label={translate('accountFor_1401', { value1: user.fullName })} className="hidden sm:flex w-11 h-11 items-center justify-center rounded-lg border border-n-s300 text-p-s700 bg-p-s50 font-semibold cursor-pointer">{user.fullName.charAt(0).toUpperCase()}</button>
           </Dropdown>
-        </> : <Link href="/login" className="hidden xl:inline-flex clay-btn-outline">{translate('signIn_293')}</Link>}
+        </> : <Link href="/login" className="hidden xl:inline-flex min-h-11 items-center justify-center rounded-lg border border-n-s300 bg-white px-4 py-2 text-sm font-semibold text-p-s700">{translate('signIn_293')}</Link>}
         <button type="button" aria-label={translate('openNavigationMenu_1407')} aria-expanded={mobileOpen} onClick={() => setMobileOpen(true)} className="xl:hidden w-11 h-11 flex items-center justify-center rounded-lg border border-n-s300 bg-white text-n-s800 cursor-pointer"><Menu className="w-5 h-5" aria-hidden="true" /></button>
       </div>
     </div>

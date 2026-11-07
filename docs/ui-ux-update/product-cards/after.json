@@ -1,0 +1,2483 @@
+{
+  "measurements": [
+    {
+      "locale": "vi",
+      "width": 320,
+      "cardWidth": 288,
+      "columns": "288px",
+      "pageOverflow": false,
+      "cards": [
+        {
+          "titleFont": "16px",
+          "overflow": false,
+          "actions": [
+            {
+              "text": "Chi tiết",
+              "width": 123,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            },
+            {
+              "text": "Mua ngay",
+              "width": 123,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            }
+          ]
+        },
+        {
+          "titleFont": "16px",
+          "overflow": false,
+          "actions": [
+            {
+              "text": "Chi tiết",
+              "width": 123,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            },
+            {
+              "text": "Mua ngay",
+              "width": 123,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            }
+          ]
+        },
+        {
+          "titleFont": "16px",
+          "overflow": false,
+          "actions": [
+            {
+              "text": "Chi tiết",
+              "width": 123,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            },
+            {
+              "text": "Mua ngay",
+              "width": 123,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            }
+          ]
+        },
+        {
+          "titleFont": "16px",
+          "overflow": false,
+          "actions": [
+            {
+              "text": "Chi tiết",
+              "width": 123,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            },
+            {
+              "text": "Mua ngay",
+              "width": 123,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            }
+          ]
+        },
+        {
+          "titleFont": "16px",
+          "overflow": false,
+          "actions": [
+            {
+              "text": "Chi tiết",
+              "width": 123,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            },
+            {
+              "text": "Mua ngay",
+              "width": 123,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            }
+          ]
+        },
+        {
+          "titleFont": "16px",
+          "overflow": false,
+          "actions": [
+            {
+              "text": "Chi tiết",
+              "width": 123,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            },
+            {
+              "text": "Mua ngay",
+              "width": 123,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            }
+          ]
+        },
+        {
+          "titleFont": "16px",
+          "overflow": false,
+          "actions": [
+            {
+              "text": "Chi tiết",
+              "width": 123,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            },
+            {
+              "text": "Mua ngay",
+              "width": 123,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            }
+          ]
+        },
+        {
+          "titleFont": "16px",
+          "overflow": false,
+          "actions": [
+            {
+              "text": "Chi tiết",
+              "width": 123,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "locale": "vi",
+      "width": 390,
+      "cardWidth": 358,
+      "columns": "358px",
+      "pageOverflow": false,
+      "cards": [
+        {
+          "titleFont": "16px",
+          "overflow": false,
+          "actions": [
+            {
+              "text": "Chi tiết",
+              "width": 158,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            },
+            {
+              "text": "Mua ngay",
+              "width": 158,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            }
+          ]
+        },
+        {
+          "titleFont": "16px",
+          "overflow": false,
+          "actions": [
+            {
+              "text": "Chi tiết",
+              "width": 158,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            },
+            {
+              "text": "Mua ngay",
+              "width": 158,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            }
+          ]
+        },
+        {
+          "titleFont": "16px",
+          "overflow": false,
+          "actions": [
+            {
+              "text": "Chi tiết",
+              "width": 158,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            },
+            {
+              "text": "Mua ngay",
+              "width": 158,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            }
+          ]
+        },
+        {
+          "titleFont": "16px",
+          "overflow": false,
+          "actions": [
+            {
+              "text": "Chi tiết",
+              "width": 158,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            },
+            {
+              "text": "Mua ngay",
+              "width": 158,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            }
+          ]
+        },
+        {
+          "titleFont": "16px",
+          "overflow": false,
+          "actions": [
+            {
+              "text": "Chi tiết",
+              "width": 158,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            },
+            {
+              "text": "Mua ngay",
+              "width": 158,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            }
+          ]
+        },
+        {
+          "titleFont": "16px",
+          "overflow": false,
+          "actions": [
+            {
+              "text": "Chi tiết",
+              "width": 158,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            },
+            {
+              "text": "Mua ngay",
+              "width": 158,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            }
+          ]
+        },
+        {
+          "titleFont": "16px",
+          "overflow": false,
+          "actions": [
+            {
+              "text": "Chi tiết",
+              "width": 158,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            },
+            {
+              "text": "Mua ngay",
+              "width": 158,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            }
+          ]
+        },
+        {
+          "titleFont": "16px",
+          "overflow": false,
+          "actions": [
+            {
+              "text": "Chi tiết",
+              "width": 158,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "locale": "vi",
+      "width": 640,
+      "cardWidth": 286,
+      "columns": "286px 286px",
+      "pageOverflow": false,
+      "cards": [
+        {
+          "titleFont": "16px",
+          "overflow": false,
+          "actions": [
+            {
+              "text": "Chi tiết",
+              "width": 122,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            },
+            {
+              "text": "Mua ngay",
+              "width": 122,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            }
+          ]
+        },
+        {
+          "titleFont": "16px",
+          "overflow": false,
+          "actions": [
+            {
+              "text": "Chi tiết",
+              "width": 122,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            },
+            {
+              "text": "Mua ngay",
+              "width": 122,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            }
+          ]
+        },
+        {
+          "titleFont": "16px",
+          "overflow": false,
+          "actions": [
+            {
+              "text": "Chi tiết",
+              "width": 122,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            },
+            {
+              "text": "Mua ngay",
+              "width": 122,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            }
+          ]
+        },
+        {
+          "titleFont": "16px",
+          "overflow": false,
+          "actions": [
+            {
+              "text": "Chi tiết",
+              "width": 122,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            },
+            {
+              "text": "Mua ngay",
+              "width": 122,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            }
+          ]
+        },
+        {
+          "titleFont": "16px",
+          "overflow": false,
+          "actions": [
+            {
+              "text": "Chi tiết",
+              "width": 122,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            },
+            {
+              "text": "Mua ngay",
+              "width": 122,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            }
+          ]
+        },
+        {
+          "titleFont": "16px",
+          "overflow": false,
+          "actions": [
+            {
+              "text": "Chi tiết",
+              "width": 122,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            },
+            {
+              "text": "Mua ngay",
+              "width": 122,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            }
+          ]
+        },
+        {
+          "titleFont": "16px",
+          "overflow": false,
+          "actions": [
+            {
+              "text": "Chi tiết",
+              "width": 122,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            },
+            {
+              "text": "Mua ngay",
+              "width": 122,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            }
+          ]
+        },
+        {
+          "titleFont": "16px",
+          "overflow": false,
+          "actions": [
+            {
+              "text": "Chi tiết",
+              "width": 122,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "locale": "vi",
+      "width": 768,
+      "cardWidth": 350,
+      "columns": "350px 350px",
+      "pageOverflow": false,
+      "cards": [
+        {
+          "titleFont": "16px",
+          "overflow": false,
+          "actions": [
+            {
+              "text": "Chi tiết",
+              "width": 154,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            },
+            {
+              "text": "Mua ngay",
+              "width": 154,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            }
+          ]
+        },
+        {
+          "titleFont": "16px",
+          "overflow": false,
+          "actions": [
+            {
+              "text": "Chi tiết",
+              "width": 154,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            },
+            {
+              "text": "Mua ngay",
+              "width": 154,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            }
+          ]
+        },
+        {
+          "titleFont": "16px",
+          "overflow": false,
+          "actions": [
+            {
+              "text": "Chi tiết",
+              "width": 154,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            },
+            {
+              "text": "Mua ngay",
+              "width": 154,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            }
+          ]
+        },
+        {
+          "titleFont": "16px",
+          "overflow": false,
+          "actions": [
+            {
+              "text": "Chi tiết",
+              "width": 154,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            },
+            {
+              "text": "Mua ngay",
+              "width": 154,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            }
+          ]
+        },
+        {
+          "titleFont": "16px",
+          "overflow": false,
+          "actions": [
+            {
+              "text": "Chi tiết",
+              "width": 154,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            },
+            {
+              "text": "Mua ngay",
+              "width": 154,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            }
+          ]
+        },
+        {
+          "titleFont": "16px",
+          "overflow": false,
+          "actions": [
+            {
+              "text": "Chi tiết",
+              "width": 154,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            },
+            {
+              "text": "Mua ngay",
+              "width": 154,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            }
+          ]
+        },
+        {
+          "titleFont": "16px",
+          "overflow": false,
+          "actions": [
+            {
+              "text": "Chi tiết",
+              "width": 154,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            },
+            {
+              "text": "Mua ngay",
+              "width": 154,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            }
+          ]
+        },
+        {
+          "titleFont": "16px",
+          "overflow": false,
+          "actions": [
+            {
+              "text": "Chi tiết",
+              "width": 154,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "locale": "vi",
+      "width": 1024,
+      "cardWidth": 306.65625,
+      "columns": "306.656px 306.672px 306.656px",
+      "pageOverflow": false,
+      "cards": [
+        {
+          "titleFont": "16px",
+          "overflow": false,
+          "actions": [
+            {
+              "text": "Chi tiết",
+              "width": 132.328125,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            },
+            {
+              "text": "Mua ngay",
+              "width": 132.328125,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            }
+          ]
+        },
+        {
+          "titleFont": "16px",
+          "overflow": false,
+          "actions": [
+            {
+              "text": "Chi tiết",
+              "width": 132.328125,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            },
+            {
+              "text": "Mua ngay",
+              "width": 132.34375,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            }
+          ]
+        },
+        {
+          "titleFont": "16px",
+          "overflow": false,
+          "actions": [
+            {
+              "text": "Chi tiết",
+              "width": 132.328125,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            },
+            {
+              "text": "Mua ngay",
+              "width": 132.328125,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            }
+          ]
+        },
+        {
+          "titleFont": "16px",
+          "overflow": false,
+          "actions": [
+            {
+              "text": "Chi tiết",
+              "width": 132.328125,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            },
+            {
+              "text": "Mua ngay",
+              "width": 132.328125,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            }
+          ]
+        },
+        {
+          "titleFont": "16px",
+          "overflow": false,
+          "actions": [
+            {
+              "text": "Chi tiết",
+              "width": 132.328125,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            },
+            {
+              "text": "Mua ngay",
+              "width": 132.34375,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            }
+          ]
+        },
+        {
+          "titleFont": "16px",
+          "overflow": false,
+          "actions": [
+            {
+              "text": "Chi tiết",
+              "width": 132.328125,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            },
+            {
+              "text": "Mua ngay",
+              "width": 132.328125,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            }
+          ]
+        },
+        {
+          "titleFont": "16px",
+          "overflow": false,
+          "actions": [
+            {
+              "text": "Chi tiết",
+              "width": 132.328125,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            },
+            {
+              "text": "Mua ngay",
+              "width": 132.328125,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            }
+          ]
+        },
+        {
+          "titleFont": "16px",
+          "overflow": false,
+          "actions": [
+            {
+              "text": "Chi tiết",
+              "width": 132.328125,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "locale": "vi",
+      "width": 1280,
+      "cardWidth": 289,
+      "columns": "289px 289px 289px 289px",
+      "pageOverflow": false,
+      "cards": [
+        {
+          "titleFont": "16px",
+          "overflow": false,
+          "actions": [
+            {
+              "text": "Chi tiết",
+              "width": 123.5,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            },
+            {
+              "text": "Mua ngay",
+              "width": 123.5,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            }
+          ]
+        },
+        {
+          "titleFont": "16px",
+          "overflow": false,
+          "actions": [
+            {
+              "text": "Chi tiết",
+              "width": 123.5,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            },
+            {
+              "text": "Mua ngay",
+              "width": 123.5,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            }
+          ]
+        },
+        {
+          "titleFont": "16px",
+          "overflow": false,
+          "actions": [
+            {
+              "text": "Chi tiết",
+              "width": 123.5,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            },
+            {
+              "text": "Mua ngay",
+              "width": 123.5,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            }
+          ]
+        },
+        {
+          "titleFont": "16px",
+          "overflow": false,
+          "actions": [
+            {
+              "text": "Chi tiết",
+              "width": 123.5,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            },
+            {
+              "text": "Mua ngay",
+              "width": 123.5,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            }
+          ]
+        },
+        {
+          "titleFont": "16px",
+          "overflow": false,
+          "actions": [
+            {
+              "text": "Chi tiết",
+              "width": 123.5,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            },
+            {
+              "text": "Mua ngay",
+              "width": 123.5,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            }
+          ]
+        },
+        {
+          "titleFont": "16px",
+          "overflow": false,
+          "actions": [
+            {
+              "text": "Chi tiết",
+              "width": 123.5,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            },
+            {
+              "text": "Mua ngay",
+              "width": 123.5,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            }
+          ]
+        },
+        {
+          "titleFont": "16px",
+          "overflow": false,
+          "actions": [
+            {
+              "text": "Chi tiết",
+              "width": 123.5,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            },
+            {
+              "text": "Mua ngay",
+              "width": 123.5,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            }
+          ]
+        },
+        {
+          "titleFont": "16px",
+          "overflow": false,
+          "actions": [
+            {
+              "text": "Chi tiết",
+              "width": 123.5,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "locale": "vi",
+      "width": 1440,
+      "cardWidth": 289,
+      "columns": "289px 289px 289px 289px",
+      "pageOverflow": false,
+      "cards": [
+        {
+          "titleFont": "16px",
+          "overflow": false,
+          "actions": [
+            {
+              "text": "Chi tiết",
+              "width": 123.5,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            },
+            {
+              "text": "Mua ngay",
+              "width": 123.5,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            }
+          ]
+        },
+        {
+          "titleFont": "16px",
+          "overflow": false,
+          "actions": [
+            {
+              "text": "Chi tiết",
+              "width": 123.5,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            },
+            {
+              "text": "Mua ngay",
+              "width": 123.5,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            }
+          ]
+        },
+        {
+          "titleFont": "16px",
+          "overflow": false,
+          "actions": [
+            {
+              "text": "Chi tiết",
+              "width": 123.5,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            },
+            {
+              "text": "Mua ngay",
+              "width": 123.5,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            }
+          ]
+        },
+        {
+          "titleFont": "16px",
+          "overflow": false,
+          "actions": [
+            {
+              "text": "Chi tiết",
+              "width": 123.5,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            },
+            {
+              "text": "Mua ngay",
+              "width": 123.5,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            }
+          ]
+        },
+        {
+          "titleFont": "16px",
+          "overflow": false,
+          "actions": [
+            {
+              "text": "Chi tiết",
+              "width": 123.5,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            },
+            {
+              "text": "Mua ngay",
+              "width": 123.5,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            }
+          ]
+        },
+        {
+          "titleFont": "16px",
+          "overflow": false,
+          "actions": [
+            {
+              "text": "Chi tiết",
+              "width": 123.5,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            },
+            {
+              "text": "Mua ngay",
+              "width": 123.5,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            }
+          ]
+        },
+        {
+          "titleFont": "16px",
+          "overflow": false,
+          "actions": [
+            {
+              "text": "Chi tiết",
+              "width": 123.5,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            },
+            {
+              "text": "Mua ngay",
+              "width": 123.5,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            }
+          ]
+        },
+        {
+          "titleFont": "16px",
+          "overflow": false,
+          "actions": [
+            {
+              "text": "Chi tiết",
+              "width": 123.5,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "locale": "en",
+      "width": 320,
+      "cardWidth": 288,
+      "columns": "288px",
+      "pageOverflow": false,
+      "cards": [
+        {
+          "titleFont": "16px",
+          "overflow": false,
+          "actions": [
+            {
+              "text": "Details",
+              "width": 123,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            },
+            {
+              "text": "Buy now",
+              "width": 123,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            }
+          ]
+        },
+        {
+          "titleFont": "16px",
+          "overflow": false,
+          "actions": [
+            {
+              "text": "Details",
+              "width": 123,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            },
+            {
+              "text": "Buy now",
+              "width": 123,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            }
+          ]
+        },
+        {
+          "titleFont": "16px",
+          "overflow": false,
+          "actions": [
+            {
+              "text": "Details",
+              "width": 123,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            },
+            {
+              "text": "Buy now",
+              "width": 123,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            }
+          ]
+        },
+        {
+          "titleFont": "16px",
+          "overflow": false,
+          "actions": [
+            {
+              "text": "Details",
+              "width": 123,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            },
+            {
+              "text": "Buy now",
+              "width": 123,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            }
+          ]
+        },
+        {
+          "titleFont": "16px",
+          "overflow": false,
+          "actions": [
+            {
+              "text": "Details",
+              "width": 123,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            },
+            {
+              "text": "Buy now",
+              "width": 123,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            }
+          ]
+        },
+        {
+          "titleFont": "16px",
+          "overflow": false,
+          "actions": [
+            {
+              "text": "Details",
+              "width": 123,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            },
+            {
+              "text": "Buy now",
+              "width": 123,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            }
+          ]
+        },
+        {
+          "titleFont": "16px",
+          "overflow": false,
+          "actions": [
+            {
+              "text": "Details",
+              "width": 123,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            },
+            {
+              "text": "Buy now",
+              "width": 123,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            }
+          ]
+        },
+        {
+          "titleFont": "16px",
+          "overflow": false,
+          "actions": [
+            {
+              "text": "Details",
+              "width": 123,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "locale": "en",
+      "width": 390,
+      "cardWidth": 358,
+      "columns": "358px",
+      "pageOverflow": false,
+      "cards": [
+        {
+          "titleFont": "16px",
+          "overflow": false,
+          "actions": [
+            {
+              "text": "Details",
+              "width": 158,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            },
+            {
+              "text": "Buy now",
+              "width": 158,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            }
+          ]
+        },
+        {
+          "titleFont": "16px",
+          "overflow": false,
+          "actions": [
+            {
+              "text": "Details",
+              "width": 158,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            },
+            {
+              "text": "Buy now",
+              "width": 158,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            }
+          ]
+        },
+        {
+          "titleFont": "16px",
+          "overflow": false,
+          "actions": [
+            {
+              "text": "Details",
+              "width": 158,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            },
+            {
+              "text": "Buy now",
+              "width": 158,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            }
+          ]
+        },
+        {
+          "titleFont": "16px",
+          "overflow": false,
+          "actions": [
+            {
+              "text": "Details",
+              "width": 158,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            },
+            {
+              "text": "Buy now",
+              "width": 158,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            }
+          ]
+        },
+        {
+          "titleFont": "16px",
+          "overflow": false,
+          "actions": [
+            {
+              "text": "Details",
+              "width": 158,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            },
+            {
+              "text": "Buy now",
+              "width": 158,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            }
+          ]
+        },
+        {
+          "titleFont": "16px",
+          "overflow": false,
+          "actions": [
+            {
+              "text": "Details",
+              "width": 158,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            },
+            {
+              "text": "Buy now",
+              "width": 158,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            }
+          ]
+        },
+        {
+          "titleFont": "16px",
+          "overflow": false,
+          "actions": [
+            {
+              "text": "Details",
+              "width": 158,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            },
+            {
+              "text": "Buy now",
+              "width": 158,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            }
+          ]
+        },
+        {
+          "titleFont": "16px",
+          "overflow": false,
+          "actions": [
+            {
+              "text": "Details",
+              "width": 158,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "locale": "en",
+      "width": 640,
+      "cardWidth": 286,
+      "columns": "286px 286px",
+      "pageOverflow": false,
+      "cards": [
+        {
+          "titleFont": "16px",
+          "overflow": false,
+          "actions": [
+            {
+              "text": "Details",
+              "width": 122,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            },
+            {
+              "text": "Buy now",
+              "width": 122,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            }
+          ]
+        },
+        {
+          "titleFont": "16px",
+          "overflow": false,
+          "actions": [
+            {
+              "text": "Details",
+              "width": 122,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            },
+            {
+              "text": "Buy now",
+              "width": 122,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            }
+          ]
+        },
+        {
+          "titleFont": "16px",
+          "overflow": false,
+          "actions": [
+            {
+              "text": "Details",
+              "width": 122,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            },
+            {
+              "text": "Buy now",
+              "width": 122,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            }
+          ]
+        },
+        {
+          "titleFont": "16px",
+          "overflow": false,
+          "actions": [
+            {
+              "text": "Details",
+              "width": 122,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            },
+            {
+              "text": "Buy now",
+              "width": 122,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            }
+          ]
+        },
+        {
+          "titleFont": "16px",
+          "overflow": false,
+          "actions": [
+            {
+              "text": "Details",
+              "width": 122,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            },
+            {
+              "text": "Buy now",
+              "width": 122,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            }
+          ]
+        },
+        {
+          "titleFont": "16px",
+          "overflow": false,
+          "actions": [
+            {
+              "text": "Details",
+              "width": 122,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            },
+            {
+              "text": "Buy now",
+              "width": 122,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            }
+          ]
+        },
+        {
+          "titleFont": "16px",
+          "overflow": false,
+          "actions": [
+            {
+              "text": "Details",
+              "width": 122,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            },
+            {
+              "text": "Buy now",
+              "width": 122,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            }
+          ]
+        },
+        {
+          "titleFont": "16px",
+          "overflow": false,
+          "actions": [
+            {
+              "text": "Details",
+              "width": 122,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "locale": "en",
+      "width": 768,
+      "cardWidth": 350,
+      "columns": "350px 350px",
+      "pageOverflow": false,
+      "cards": [
+        {
+          "titleFont": "16px",
+          "overflow": false,
+          "actions": [
+            {
+              "text": "Details",
+              "width": 154,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            },
+            {
+              "text": "Buy now",
+              "width": 154,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            }
+          ]
+        },
+        {
+          "titleFont": "16px",
+          "overflow": false,
+          "actions": [
+            {
+              "text": "Details",
+              "width": 154,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            },
+            {
+              "text": "Buy now",
+              "width": 154,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            }
+          ]
+        },
+        {
+          "titleFont": "16px",
+          "overflow": false,
+          "actions": [
+            {
+              "text": "Details",
+              "width": 154,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            },
+            {
+              "text": "Buy now",
+              "width": 154,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            }
+          ]
+        },
+        {
+          "titleFont": "16px",
+          "overflow": false,
+          "actions": [
+            {
+              "text": "Details",
+              "width": 154,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            },
+            {
+              "text": "Buy now",
+              "width": 154,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            }
+          ]
+        },
+        {
+          "titleFont": "16px",
+          "overflow": false,
+          "actions": [
+            {
+              "text": "Details",
+              "width": 154,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            },
+            {
+              "text": "Buy now",
+              "width": 154,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            }
+          ]
+        },
+        {
+          "titleFont": "16px",
+          "overflow": false,
+          "actions": [
+            {
+              "text": "Details",
+              "width": 154,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            },
+            {
+              "text": "Buy now",
+              "width": 154,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            }
+          ]
+        },
+        {
+          "titleFont": "16px",
+          "overflow": false,
+          "actions": [
+            {
+              "text": "Details",
+              "width": 154,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            },
+            {
+              "text": "Buy now",
+              "width": 154,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            }
+          ]
+        },
+        {
+          "titleFont": "16px",
+          "overflow": false,
+          "actions": [
+            {
+              "text": "Details",
+              "width": 154,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "locale": "en",
+      "width": 1024,
+      "cardWidth": 306.65625,
+      "columns": "306.656px 306.672px 306.656px",
+      "pageOverflow": false,
+      "cards": [
+        {
+          "titleFont": "16px",
+          "overflow": false,
+          "actions": [
+            {
+              "text": "Details",
+              "width": 132.328125,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            },
+            {
+              "text": "Buy now",
+              "width": 132.328125,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            }
+          ]
+        },
+        {
+          "titleFont": "16px",
+          "overflow": false,
+          "actions": [
+            {
+              "text": "Details",
+              "width": 132.328125,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            },
+            {
+              "text": "Buy now",
+              "width": 132.34375,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            }
+          ]
+        },
+        {
+          "titleFont": "16px",
+          "overflow": false,
+          "actions": [
+            {
+              "text": "Details",
+              "width": 132.328125,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            },
+            {
+              "text": "Buy now",
+              "width": 132.328125,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            }
+          ]
+        },
+        {
+          "titleFont": "16px",
+          "overflow": false,
+          "actions": [
+            {
+              "text": "Details",
+              "width": 132.328125,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            },
+            {
+              "text": "Buy now",
+              "width": 132.328125,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            }
+          ]
+        },
+        {
+          "titleFont": "16px",
+          "overflow": false,
+          "actions": [
+            {
+              "text": "Details",
+              "width": 132.328125,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            },
+            {
+              "text": "Buy now",
+              "width": 132.34375,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            }
+          ]
+        },
+        {
+          "titleFont": "16px",
+          "overflow": false,
+          "actions": [
+            {
+              "text": "Details",
+              "width": 132.328125,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            },
+            {
+              "text": "Buy now",
+              "width": 132.328125,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            }
+          ]
+        },
+        {
+          "titleFont": "16px",
+          "overflow": false,
+          "actions": [
+            {
+              "text": "Details",
+              "width": 132.328125,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            },
+            {
+              "text": "Buy now",
+              "width": 132.328125,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            }
+          ]
+        },
+        {
+          "titleFont": "16px",
+          "overflow": false,
+          "actions": [
+            {
+              "text": "Details",
+              "width": 132.328125,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "locale": "en",
+      "width": 1280,
+      "cardWidth": 289,
+      "columns": "289px 289px 289px 289px",
+      "pageOverflow": false,
+      "cards": [
+        {
+          "titleFont": "16px",
+          "overflow": false,
+          "actions": [
+            {
+              "text": "Details",
+              "width": 123.5,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            },
+            {
+              "text": "Buy now",
+              "width": 123.5,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            }
+          ]
+        },
+        {
+          "titleFont": "16px",
+          "overflow": false,
+          "actions": [
+            {
+              "text": "Details",
+              "width": 123.5,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            },
+            {
+              "text": "Buy now",
+              "width": 123.5,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            }
+          ]
+        },
+        {
+          "titleFont": "16px",
+          "overflow": false,
+          "actions": [
+            {
+              "text": "Details",
+              "width": 123.5,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            },
+            {
+              "text": "Buy now",
+              "width": 123.5,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            }
+          ]
+        },
+        {
+          "titleFont": "16px",
+          "overflow": false,
+          "actions": [
+            {
+              "text": "Details",
+              "width": 123.5,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            },
+            {
+              "text": "Buy now",
+              "width": 123.5,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            }
+          ]
+        },
+        {
+          "titleFont": "16px",
+          "overflow": false,
+          "actions": [
+            {
+              "text": "Details",
+              "width": 123.5,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            },
+            {
+              "text": "Buy now",
+              "width": 123.5,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            }
+          ]
+        },
+        {
+          "titleFont": "16px",
+          "overflow": false,
+          "actions": [
+            {
+              "text": "Details",
+              "width": 123.5,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            },
+            {
+              "text": "Buy now",
+              "width": 123.5,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            }
+          ]
+        },
+        {
+          "titleFont": "16px",
+          "overflow": false,
+          "actions": [
+            {
+              "text": "Details",
+              "width": 123.5,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            },
+            {
+              "text": "Buy now",
+              "width": 123.5,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            }
+          ]
+        },
+        {
+          "titleFont": "16px",
+          "overflow": false,
+          "actions": [
+            {
+              "text": "Details",
+              "width": 123.5,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "locale": "en",
+      "width": 1440,
+      "cardWidth": 289,
+      "columns": "289px 289px 289px 289px",
+      "pageOverflow": false,
+      "cards": [
+        {
+          "titleFont": "16px",
+          "overflow": false,
+          "actions": [
+            {
+              "text": "Details",
+              "width": 123.5,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            },
+            {
+              "text": "Buy now",
+              "width": 123.5,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            }
+          ]
+        },
+        {
+          "titleFont": "16px",
+          "overflow": false,
+          "actions": [
+            {
+              "text": "Details",
+              "width": 123.5,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            },
+            {
+              "text": "Buy now",
+              "width": 123.5,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            }
+          ]
+        },
+        {
+          "titleFont": "16px",
+          "overflow": false,
+          "actions": [
+            {
+              "text": "Details",
+              "width": 123.5,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            },
+            {
+              "text": "Buy now",
+              "width": 123.5,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            }
+          ]
+        },
+        {
+          "titleFont": "16px",
+          "overflow": false,
+          "actions": [
+            {
+              "text": "Details",
+              "width": 123.5,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            },
+            {
+              "text": "Buy now",
+              "width": 123.5,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            }
+          ]
+        },
+        {
+          "titleFont": "16px",
+          "overflow": false,
+          "actions": [
+            {
+              "text": "Details",
+              "width": 123.5,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            },
+            {
+              "text": "Buy now",
+              "width": 123.5,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            }
+          ]
+        },
+        {
+          "titleFont": "16px",
+          "overflow": false,
+          "actions": [
+            {
+              "text": "Details",
+              "width": 123.5,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            },
+            {
+              "text": "Buy now",
+              "width": 123.5,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            }
+          ]
+        },
+        {
+          "titleFont": "16px",
+          "overflow": false,
+          "actions": [
+            {
+              "text": "Details",
+              "width": 123.5,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            },
+            {
+              "text": "Buy now",
+              "width": 123.5,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            }
+          ]
+        },
+        {
+          "titleFont": "16px",
+          "overflow": false,
+          "actions": [
+            {
+              "text": "Details",
+              "width": 123.5,
+              "height": 44,
+              "font": "14px",
+              "whiteSpace": "nowrap",
+              "textOverflow": false
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": []
+}

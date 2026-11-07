@@ -61,3 +61,13 @@ Dữ liệu trình duyệt là fixture được chặn riêng trong Chrome conte
 
 Ảnh có nội dung minh họa kiểm thử, không phải chiến dịch/đồ dùng thực tế của dự án. Bộ ảnh trước cập nhật vẫn ở ui-ux-audit để đối chiếu.
 
+## Điều chỉnh card cửa hàng sau phản hồi
+
+- Chỉ tăng lên 3 cột từ 1024px và 4 cột từ 1280px; tablet giữ 2 cột. Đồng bộ khu vực sản phẩm liên quan.
+- Tên sản phẩm từ 20px xuống 16px, tối đa hai dòng; mô tả 14px, tên quỹ dài rút gọn. Padding card từ 20px xuống 16px.
+- Nút riêng của card dùng chữ 14px, padding ngang 12px, giữ vùng bấm cao 44px và nhãn một dòng; hai nút có chiều rộng bằng nhau.
+- Sửa nút đăng nhập desktop bị CSS dùng chung làm hiện trên mobile, gây tràn ngang ở 320px.
+- Đã đo bằng Chrome với 8 sản phẩm, có tên/mô tả/quỹ dài và sản phẩm hết hàng, ở 320/390/640/768/1024/1280/1440px cho cả Việt–Anh: không tràn trang/card/chữ nút, không còn nhãn nút xuống dòng, không có runtime error.
+- Ở 1024px, card tăng từ 222px lên khoảng 307px; nút giảm từ 70px do xuống dòng về 44px. Build, TypeScript và lint riêng ProductCard/AppHeader đạt.
+- Bằng chứng: [trước sửa](ui-ux-update/product-cards/before-1024.png), [sau sửa](ui-ux-update/product-cards/after-1024.png), [số đo trước](ui-ux-update/product-cards/before.json), [số đo sau](ui-ux-update/product-cards/after.json).
+
