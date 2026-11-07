@@ -20,7 +20,7 @@ export const DetailBreadcrumb: React.FC<{ items: DetailCrumb[]; className?: stri
   return (
   <nav
     aria-label={translate('breadcrumb_1427')}
-    className={`flex flex-wrap items-center gap-1.5 text-xs font-semibold text-gray-500 ${className}`}
+    className={`flex flex-wrap items-center gap-1.5 text-sm font-semibold text-gray-500 ${className}`}
   >
     {items.map((item, index) => (
       <React.Fragment key={`${item.label}-${index}`}>
@@ -54,7 +54,7 @@ interface DetailSectionProps {
 }
 
 const SECTION_TONE: Record<NonNullable<DetailSectionProps['tone']>, string> = {
-  default: 'bg-gray-50/70 border-gray-100',
+  default: 'bg-gray-50/70 border-gray-200',
   warning: 'bg-amber-50/70 border-amber-100',
   success: 'bg-emerald-50/70 border-emerald-100',
   info: 'bg-sky-50/70 border-sky-100',
@@ -71,7 +71,7 @@ export const DetailSection: React.FC<DetailSectionProps> = ({
   tone = 'default',
 }) => (
   <section
-    className={`bg-white rounded-3xl border border-gray-100 shadow-sm overflow-hidden ${className}`}
+    className={`bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden ${className}`}
   >
     <header
       className={`flex flex-wrap items-start justify-between gap-3 px-5 sm:px-6 py-4 border-b ${SECTION_TONE[tone]}`}
@@ -83,9 +83,9 @@ export const DetailSection: React.FC<DetailSectionProps> = ({
           </span>
         )}
         <div className="min-w-0">
-          <h2 className="text-sm sm:text-base font-black text-gray-900 leading-tight">{title}</h2>
+          <h2 className="text-sm sm:text-base font-semibold text-gray-900 leading-tight">{title}</h2>
           {subtitle && (
-            <p className="text-xs text-gray-500 mt-0.5 leading-relaxed">{subtitle}</p>
+            <p className="text-sm text-gray-500 mt-0.5 leading-relaxed">{subtitle}</p>
           )}
         </div>
       </div>
@@ -118,18 +118,18 @@ export const InfoRow: React.FC<InfoRowProps> = ({
 
   return (
     <div
-      className={`flex flex-col sm:flex-row sm:items-start justify-between gap-1 sm:gap-6 py-3 border-b border-dashed border-gray-100 last:border-b-0 last:pb-0 first:pt-0 ${className}`}
+      className={`flex flex-col sm:flex-row sm:items-start justify-between gap-1 sm:gap-6 py-3 border-b border-dashed border-gray-200 last:border-b-0 last:pb-0 first:pt-0 ${className}`}
     >
-      <span className="text-xs font-semibold text-gray-500 shrink-0 sm:pt-0.5">{label}</span>
+      <span className="text-sm font-semibold text-gray-500 shrink-0 sm:pt-0.5">{label}</span>
       <div className="sm:text-right min-w-0">
         <div
           className={`text-sm font-semibold text-gray-900 break-words ${
-            mono ? 'font-mono text-xs sm:text-[13px]' : ''
+            mono ? 'font-mono text-sm sm:text-sm' : ''
           }`}
         >
           {content}
         </div>
-        {hint && <p className="text-[11px] text-gray-400 mt-0.5 leading-relaxed">{hint}</p>}
+        {hint && <p className="text-sm text-gray-500 mt-0.5 leading-relaxed">{hint}</p>}
       </div>
     </div>
   );
@@ -149,32 +149,32 @@ interface StatTileProps {
 
 const STAT_TONE: Record<StatTone, { wrap: string; icon: string; value: string }> = {
   primary: {
-    wrap: 'bg-gradient-to-br from-p-s50 to-white border-p-s100',
+    wrap: 'bg-bg-soft border-p-s100',
     icon: 'bg-white text-p-s600 border-p-s200',
     value: 'text-p-s800',
   },
   green: {
-    wrap: 'bg-gradient-to-br from-emerald-50 to-white border-emerald-100',
+    wrap: 'bg-bg-soft border-emerald-100',
     icon: 'bg-white text-emerald-600 border-emerald-200',
     value: 'text-emerald-800',
   },
   amber: {
-    wrap: 'bg-gradient-to-br from-amber-50 to-white border-amber-100',
+    wrap: 'bg-bg-soft border-amber-100',
     icon: 'bg-white text-amber-600 border-amber-200',
     value: 'text-amber-800',
   },
   sky: {
-    wrap: 'bg-gradient-to-br from-sky-50 to-white border-sky-100',
+    wrap: 'bg-bg-soft border-sky-100',
     icon: 'bg-white text-sky-600 border-sky-200',
     value: 'text-sky-800',
   },
   slate: {
-    wrap: 'bg-gradient-to-br from-slate-50 to-white border-slate-200',
+    wrap: 'bg-bg-soft border-slate-200',
     icon: 'bg-white text-slate-600 border-slate-200',
     value: 'text-slate-800',
   },
   rose: {
-    wrap: 'bg-gradient-to-br from-rose-50 to-white border-rose-100',
+    wrap: 'bg-bg-soft border-rose-100',
     icon: 'bg-white text-rose-600 border-rose-200',
     value: 'text-rose-800',
   },
@@ -201,11 +201,11 @@ export const StatTile: React.FC<StatTileProps> = ({
         </span>
       )}
       <div className="min-w-0">
-        <p className="text-[11px] font-bold uppercase tracking-wider text-gray-500">{label}</p>
-        <p className={`text-sm sm:text-base font-black leading-tight mt-0.5 break-words ${cfg.value}`}>
+        <p className="text-sm font-bold uppercase tracking-wider text-gray-500">{label}</p>
+        <p className={`text-sm sm:text-base font-semibold leading-tight mt-0.5 break-words ${cfg.value}`}>
           {value}
         </p>
-        {hint && <p className="text-[11px] text-gray-400 mt-1 leading-relaxed">{hint}</p>}
+        {hint && <p className="text-sm text-gray-500 mt-1 leading-relaxed">{hint}</p>}
       </div>
     </div>
   );
@@ -239,7 +239,7 @@ export const CodeChip: React.FC<CodeChipProps> = ({
 
   return (
     <span
-      className={`inline-flex items-center gap-1.5 max-w-full font-mono text-xs font-bold text-gray-800 bg-slate-100 border border-slate-200 rounded-lg pl-2 pr-1 py-1 ${className}`}
+      className={`inline-flex items-center gap-1.5 max-w-full font-mono text-sm font-bold text-gray-800 bg-slate-100 border border-slate-200 rounded-lg pl-2 pr-1 py-1 ${className}`}
     >
       <span className="truncate">{display || value}</span>
       <button
@@ -270,13 +270,13 @@ export const InlineEmpty: React.FC<InlineEmptyProps> = ({
 }) => (
   <div className="rounded-2xl border border-dashed border-gray-200 bg-gray-50/60 px-5 py-8 text-center flex flex-col items-center gap-2">
     {icon && (
-      <span className="w-11 h-11 rounded-2xl bg-white border border-gray-200 text-gray-400 flex items-center justify-center">
+      <span className="w-11 h-11 rounded-2xl bg-white border border-gray-200 text-gray-500 flex items-center justify-center">
         {icon}
       </span>
     )}
     <p className="text-sm font-bold text-gray-800">{title}</p>
     {description && (
-      <p className="text-xs text-gray-500 max-w-sm leading-relaxed">{description}</p>
+      <p className="text-sm text-gray-500 max-w-sm leading-relaxed">{description}</p>
     )}
     {action && <div className="pt-1">{action}</div>}
   </div>

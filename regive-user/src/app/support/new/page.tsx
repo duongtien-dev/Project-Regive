@@ -1,5 +1,6 @@
 'use client';
 
+import { getErrorMessage } from '@/lib/errors';
 import { useTranslations } from "next-intl";
 import React, { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
@@ -42,7 +43,7 @@ export default function NewSupportRequestPage() {
       message.success(translate("supportRequestSubmitted_1188"));
       router.push('/me/support-requests');
     } catch (err: any) {
-      setError(err.message || translate("unableToCreateTheRequest_1189"));
+      setError(getErrorMessage(err, translate("unableToCreateTheRequest_1189")));
     } finally {
       setSubmitting(false);
     }
@@ -66,13 +67,13 @@ export default function NewSupportRequestPage() {
             </Link>
           </div>
 
-          <div className="bg-white rounded-3xl p-6 sm:p-8 border border-gray-100 shadow-xl space-y-6">
-            <div className="border-b border-gray-100 pb-5">
-              <div className="flex items-center gap-2 text-p-s600 font-bold text-xs uppercase tracking-wider mb-1">
+          <div className="bg-white rounded-2xl p-6 sm:p-8 border border-gray-200 shadow-sm space-y-6">
+            <div className="border-b border-gray-200 pb-5">
+              <div className="flex items-center gap-2 text-p-s600 font-bold text-sm uppercase tracking-wider mb-1">
                 <LifeBuoy className="w-4 h-4 text-p-s600" />
                 <span>{translate("helpSupport_1193")}</span>
               </div>
-              <h1 className="text-2xl font-black text-gray-900">{translate("requestSupport_1194")}</h1>
+              <h1 className="text-2xl font-semibold text-gray-900">{translate("requestSupport_1194")}</h1>
               <p className="text-sm text-gray-500 mt-1">
 
                 {translate("describeYourCircumstancesAndNeedsClearlySoRegiveCan_1195")}
@@ -81,7 +82,7 @@ export default function NewSupportRequestPage() {
 
             {error && <Alert message={translate("error_59")} description={error} type="error" showIcon />}
 
-            <Form
+            <Form scrollToFirstError
               layout="vertical"
               onFinish={handleSubmit}
               initialValues={{ urgency: 'medium' }}
@@ -149,7 +150,7 @@ export default function NewSupportRequestPage() {
                   htmlType="submit"
                   loading={submitting}
                   size="large"
-                  className="w-full h-12 rounded-xl bg-p-s600 hover:bg-p-s700 text-white font-bold text-base shadow-md shadow-p-s600/20"
+                  className="w-full h-12 rounded-xl bg-p-s600 hover:bg-p-s700 text-white font-bold text-base shadow-sm shadow-p-s600/20"
                 >
 
                   {translate("submitSupportApplication_1209")}
@@ -157,7 +158,7 @@ export default function NewSupportRequestPage() {
               </div>
             </Form>
 
-            <div className="pt-2 flex items-center justify-center gap-2 text-xs text-gray-400 text-center">
+            <div className="pt-2 flex items-center justify-center gap-2 text-sm text-gray-500 text-center">
               <ShieldCheck className="w-4 h-4 text-p-s600" />
               <span>{translate("yourApplicationIsConfidentialRegiveStaffWillContactYou_1210")}</span>
             </div>

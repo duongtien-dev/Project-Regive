@@ -36,11 +36,6 @@ export const SearchInput: React.FC<SearchInputProps> = ({
   const isControlled = controlledValue !== undefined;
   const currentValue = isControlled ? controlledValue : internalValue;
 
-  useEffect(() => {
-    if (isControlled) {
-      setInternalValue(controlledValue);
-    }
-  }, [controlledValue, isControlled]);
 
   const handleChange = useCallback(
     (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -83,12 +78,15 @@ export const SearchInput: React.FC<SearchInputProps> = ({
       onChange={handleChange}
       onPressEnter={handlePressEnter}
       placeholder={placeholder}
-      prefix={<Search className="w-4 h-4 text-gray-400 mr-1" />}
+      aria-label={placeholder}
+      type="search"
+      prefix={<Search className="w-4 h-4 text-gray-500 mr-1" />}
       suffix={
         allowClear && currentValue ? (
           <button
+            type="button"
             onClick={handleClear}
-            className="p-0.5 rounded-full hover:bg-gray-100 text-gray-400 hover:text-gray-600 transition-colors border-0 bg-transparent cursor-pointer"
+            className="min-w-9 min-h-9 flex items-center justify-center rounded-lg hover:bg-gray-100 text-gray-500 hover:text-gray-600 transition-colors border-0 bg-transparent cursor-pointer"
             aria-label={translate("clearSearch_1458")}
           >
             <X className="w-3.5 h-3.5" />

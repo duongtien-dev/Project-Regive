@@ -1,5 +1,6 @@
 'use client';
 
+import { getErrorMessage } from '@/lib/errors';
 import { useTranslations } from "next-intl";
 import React, { useEffect, useState, useCallback } from 'react';
 import Link from 'next/link';
@@ -28,7 +29,7 @@ export default function MyVolunteersPage() {
       const data = await volunteerService.getMyRegistrations();
       setVolunteers(data);
     } catch (err: any) {
-      setError(err.message || translate("unableToLoadVolunteerRegistrations_891"));
+      setError(getErrorMessage(err, translate("unableToLoadVolunteerRegistrations_891")));
     } finally {
       setLoading(false);
     }
@@ -55,7 +56,7 @@ export default function MyVolunteersPage() {
 
         {loading ? (
           <TableSkeleton rows={4} />
-        ) : volunteers.length === 0 ? (
+        ) : error ? null : volunteers.length === 0 ? (
           <EmptyState
             title={translate("noVolunteerRegistrationsYet_894")}
             description={translate("contributeYourEnergyAndSkillsToRegiveCampaigns_895")}
@@ -75,12 +76,12 @@ export default function MyVolunteersPage() {
               return (
                 <div
                   key={v._id}
-                  className="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm space-y-4"
+                  className="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm space-y-4"
                 >
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-gray-100 pb-3">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-gray-200 pb-3">
                     <div>
                       <h4 className="font-bold text-gray-900 text-base">{campaignTitle}</h4>
-                      <span className="text-xs text-gray-400">
+                      <span className="text-sm text-gray-500">
 
                         {translate("registered_897")} {formatDate(v.createdAt)}
                       </span>
@@ -88,22 +89,22 @@ export default function MyVolunteersPage() {
                     <StatusBadge type="volunteer" status={v.status} />
                   </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs text-gray-600">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm text-gray-600">
                     <div className="bg-slate-50 p-3.5 rounded-xl border border-slate-100">
-                      <span className="text-gray-400 block mb-1">{translate("registeredSkills_898")}</span>
+                      <span className="text-gray-500 block mb-1">{translate("registeredSkills_898")}</span>
                       <p className="font-medium text-gray-800">{v.skills || translate("unspecified_899")}</p>
                     </div>
 
                     <div className="bg-slate-50 p-3.5 rounded-xl border border-slate-100">
-                      <span className="text-gray-400 block mb-1">{translate("availability_900")}</span>
+                      <span className="text-gray-500 block mb-1">{translate("availability_900")}</span>
                       <p className="font-medium text-gray-800">{v.availabilityNote || translate("unspecified_899")}</p>
                     </div>
                   </div>
 
                   {/* Schedule Card if Approved */}
                   {isApproved && v.schedule && (v.schedule.date || v.schedule.location) && (
-                    <div className="p-4 rounded-xl bg-p-s50/70 border border-p-s200 text-xs text-p-s950 space-y-2">
-                      <span className="font-bold uppercase tracking-wider text-[11px] text-p-s800 block">
+                    <div className="p-4 rounded-xl bg-p-s50/70 border border-p-s200 text-sm text-p-s950 space-y-2">
+                      <span className="font-bold uppercase tracking-wider text-sm text-p-s800 block">
 
                         {translate("officialVolunteerSchedule_901")}
                       </span>
@@ -130,17 +131,11 @@ export default function MyVolunteersPage() {
                     </div>
                   )}
 
-                  <div className="pt-3 border-t border-gray-100 flex justify-end">
-                    <Link href={`/me/volunteers/${v._id}`}>
-                      <Button
-                        size="small"
-                        icon={<Eye className="w-3.5 h-3.5" />}
-                        className="rounded-lg text-xs"
-                      >
+                  <div className="pt-3 border-t border-gray-200 flex justify-end">
+                    <Link href={`/me/volunteers/${v._id}`} className={["clay-btn-outline", undefined, "rounded-lg text-sm"].filter(Boolean).join(' ')}>{<Eye className="w-3.5 h-3.5" />}
 
                         {translate("viewDetails_772")}
-                      </Button>
-                    </Link>
+                      </Link>
                   </div>
                 </div>
               );

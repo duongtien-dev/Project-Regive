@@ -156,8 +156,8 @@
   --clk-color-n-s100: #f1f5f9;
   --clk-color-n-s200: #e2e8f0;
   --clk-color-n-s300: #cbd5e1;
-  --clk-color-n-s400: #94a3b8;
-  --clk-color-n-s500: #64748b;
+  --clk-color-n-s400: #64748b;
+  --clk-color-n-s500: #475569;
   --clk-color-n-s600: #475569;
   --clk-color-n-s700: #334155;
   --clk-color-n-s800: #1e293b;
@@ -225,10 +225,10 @@
   --clk-color-i-s900: #0c4a6e;
 
   /* Layout and Surfaces (light mode: white / slate-50) */
-  --clk-bg-main: #ffffff;
+  --clk-bg-main: #faf9f6;
   --clk-bg-card: #ffffff;
-  --clk-bg-soft: #f8fafc;
-  --clk-border-subtle: rgba(15, 23, 42, 0.08);
+  --clk-bg-soft: #faf9f6;
+  --clk-border-subtle: #d7dee4;
 
   /* Clay Backward Compatibility */
   --clay-bg: var(--clk-bg-main);

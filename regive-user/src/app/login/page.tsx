@@ -1,5 +1,7 @@
 'use client';
 
+import { getErrorMessage } from '@/lib/errors';
+import { getLocalRedirect } from '@/lib/navigation';
 import { useTranslations } from "next-intl";
 import React, { useState, Suspense } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
@@ -13,7 +15,8 @@ function LoginForm() {
 
   const router = useRouter();
   const searchParams = useSearchParams();
-  const redirect = searchParams?.get('redirect') || '/';
+  const requestedRedirect = searchParams?.get('redirect');
+  const redirect = getLocalRedirect(requestedRedirect);
 
   const { login } = useAuthStore();
   const [submitting, setSubmitting] = useState(false);
@@ -30,26 +33,26 @@ function LoginForm() {
       message.success(translate("signedInSuccessfully_285"));
       router.push(redirect);
     } catch (err: any) {
-      setError(err.message || translate("incorrectEmailOrPassword_286"));
+      setError(getErrorMessage(err, translate("incorrectEmailOrPassword_286")));
     } finally {
       setSubmitting(false);
     }
   };
 
   return (
-    <div className="max-w-md w-full space-y-8 bg-white p-8 sm:p-10 rounded-3xl border border-gray-100 shadow-xl">
+    <div className="max-w-md w-full space-y-8 bg-white p-8 sm:p-10 rounded-2xl border border-gray-200 shadow-sm">
       {/* Header */}
       <div className="text-center">
         <Link href="/" className="inline-flex items-center gap-2">
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-p-s600 to-sec-s500 flex items-center justify-center text-white shadow-md">
+          <div className="w-10 h-10 rounded-xl bg-p-s600 flex items-center justify-center text-white shadow-sm">
             <Heart className="w-5 h-5 fill-white" />
           </div>
-          <span className="text-2xl font-black text-gray-900">
+          <span className="text-2xl font-semibold text-gray-900">
             Re<span className="text-p-s600">Give</span>
           </span>
         </Link>
-        <h2 className="mt-4 text-2xl font-black text-gray-900">{translate("signIn_287")}</h2>
-        <p className="mt-1 text-xs text-gray-500">
+        <h2 className="mt-4 text-2xl font-semibold text-gray-900">{translate("signIn_287")}</h2>
+        <p className="mt-1 text-sm text-gray-500">
 
           {translate("welcomeBackToTheRegiveCommunity_288")}
         </p>
@@ -57,7 +60,7 @@ function LoginForm() {
 
       {error && <Alert message={translate("signInError_289")} description={error} type="error" showIcon />}
 
-      <Form layout="vertical" onFinish={handleSubmit} requiredMark={false} className="space-y-4">
+      <Form layout="vertical" scrollToFirstError onFinish={handleSubmit} requiredMark={false} className="space-y-4">
         <Form.Item
           label="Email"
           name="email"
@@ -67,7 +70,8 @@ function LoginForm() {
           ]}
         >
           <Input
-            prefix={<Mail className="w-4 h-4 text-gray-400 mr-1" />}
+            type="email" autoComplete="email" spellCheck={false}
+            prefix={<Mail className="w-4 h-4 text-gray-500 mr-1" />}
             placeholder="example@regive.vn"
             size="large"
             className="!rounded-xl"
@@ -80,7 +84,8 @@ function LoginForm() {
           rules={[{ required: true, message: translate("pleaseEnterYourPassword_291") }]}
         >
           <Input.Password
-            prefix={<Lock className="w-4 h-4 text-gray-400 mr-1" />}
+            autoComplete="current-password"
+            prefix={<Lock className="w-4 h-4 text-gray-500 mr-1" />}
             placeholder="••••••••"
             size="large"
             className="!rounded-xl"
@@ -90,7 +95,7 @@ function LoginForm() {
         <div className="flex justify-end -mt-2">
           <Link
             href="/forgot-password"
-            className="text-xs font-semibold text-p-s600 hover:text-p-s700"
+            className="text-sm font-semibold text-p-s600 hover:text-p-s700"
           >
 
             {translate("forgotPassword_292")}
@@ -103,7 +108,7 @@ function LoginForm() {
             htmlType="submit"
             loading={submitting}
             size="large"
-            className="w-full h-12 rounded-xl bg-p-s600 hover:bg-p-s700 text-white font-bold text-sm shadow-md shadow-p-s600/20"
+            className="w-full h-12 rounded-xl bg-p-s600 hover:bg-p-s700 text-white font-bold text-sm shadow-sm shadow-p-s600/20"
           >
 
             {translate("signIn_293")}
@@ -112,17 +117,17 @@ function LoginForm() {
       </Form>
 
       {/* Demo credentials hint */}
-      <div className="bg-slate-50 p-3.5 rounded-xl border border-gray-100 text-xs text-gray-500 space-y-1">
+      <div className="bg-slate-50 p-3.5 rounded-xl border border-gray-200 text-sm text-gray-500 space-y-1">
         <p className="font-semibold text-gray-700">{translate("systemDemoAccounts_294")}</p>
         <p>{translate('memberLabel')} <code className="text-p-s700 font-mono">user@regive.local</code> / <code className="text-gray-700 font-mono">User@123</code></p>
         <p>{translate('beneficiaryLabel')} <code className="text-p-s700 font-mono">beneficiary1@example.com</code> / <code className="text-gray-700 font-mono">password123</code></p>
       </div>
 
       {/* Register link */}
-      <div className="text-center text-xs text-gray-500 pt-2 border-t border-gray-100">
+      <div className="text-center text-sm text-gray-500 pt-2 border-t border-gray-200">
 
         {translate("donTHaveAnAccount_295")}{' '}
-        <Link href="/register" className="font-bold text-p-s600 hover:text-p-s700">
+        <Link href={`/register?redirect=${encodeURIComponent(redirect)}`} className="font-bold text-p-s600 hover:text-p-s700">
 
           {translate("registerNow_296")}
         </Link>

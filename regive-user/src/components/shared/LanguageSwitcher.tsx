@@ -25,7 +25,7 @@ export function LanguageSwitcher({ compact = false }: { compact?: boolean }) {
       onChange={handleChange}
       disabled={pending}
       aria-busy={pending}
-      className="rounded-xl border border-n-s200 bg-white px-3 py-1.5 text-sm font-semibold text-n-s700 shadow-sm outline-none transition focus:border-p-s300/60 focus:shadow-md"
+      className="h-11 rounded-lg border border-n-s300 bg-white px-2 text-sm font-medium text-n-s700 cursor-pointer"
       aria-label={translate('langChange')}
       title={translate(currentLocale)}
     >

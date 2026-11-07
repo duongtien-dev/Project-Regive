@@ -49,17 +49,17 @@ export const ProgressBar: React.FC<ProgressBarProps> = ({
         <div className="flex justify-between items-baseline">
           {showLabels && (
             <div>
-              <span className="text-[11px] text-gray-400 font-semibold">
+              <span className="text-sm text-gray-500 font-semibold">
                 {currentLabel || translate("raised_204")}
               </span>
-              <span className="block text-base font-black text-p-s600">
+              <span className="block text-base font-semibold text-p-s600">
                 {formatVND(current)}
               </span>
             </div>
           )}
           {showPercentage && (
             <span
-              className={`px-2.5 py-0.5 rounded-full text-xs font-extrabold border ${
+              className={`px-2.5 py-0.5 rounded-full text-sm font-semibold border ${
                 percent >= 100
                   ? 'bg-p-s100 text-p-s700 border-p-s300'
                   : 'bg-gray-50 text-gray-600 border-gray-200'
@@ -77,7 +77,7 @@ export const ProgressBar: React.FC<ProgressBarProps> = ({
         style={{ backgroundColor: bgColor }}
       >
         <div
-          className={`${height} rounded-full transition-all duration-500 ease-out`}
+          className={`${height} rounded-full transition-colors duration-500 ease-out`}
           style={{
             width: `${percent}%`,
             backgroundColor: fillColor,
@@ -92,7 +92,7 @@ export const ProgressBar: React.FC<ProgressBarProps> = ({
       {/* Bottom row: target + suffix */}
       {showLabels && (
         <div className="flex justify-between items-center">
-          <span className="text-[11px] text-gray-400 font-medium">
+          <span className="text-sm text-gray-500 font-medium">
             {targetLabel || translate("goal_602", { value1: formatVND(target) })}
           </span>
           {suffix}
@@ -128,7 +128,7 @@ export const SimpleProgressBar: React.FC<SimpleProgressBarProps> = ({
       style={{ backgroundColor: '#e2e8f0' }}
     >
       <div
-        className={`${height} rounded-full transition-all duration-500 ease-out`}
+        className={`${height} rounded-full transition-colors duration-500 ease-out`}
         style={{ width: `${clamped}%`, backgroundColor: color }}
       />
     </div>

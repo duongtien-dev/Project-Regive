@@ -190,10 +190,10 @@ export default function OrderDetailPage() {
       return {
         title: step.title,
         description: (
-          <span className="text-xs leading-relaxed">
+          <span className="text-sm leading-relaxed">
             {step.description}
             {history?.at && (
-              <span className="block text-[11px] text-gray-400 mt-0.5 font-mono">
+              <span className="block text-sm text-gray-500 mt-0.5 font-mono">
                 {formatDateTime(history.at)}
               </span>
             )}
@@ -242,12 +242,10 @@ export default function OrderDetailPage() {
             description={error || translate("orderDetailsNotFound_684")}
             className="rounded-2xl"
           />
-          <Link href="/me/orders">
-            <Button icon={<ArrowLeft className="w-4 h-4" />} className="rounded-xl">
+          <Link href="/me/orders" className={["clay-btn-outline", undefined, "rounded-xl"].filter(Boolean).join(' ')}>{<ArrowLeft className="w-4 h-4" />}
 
               {translate("backToOrders_685")}
-            </Button>
-          </Link>
+            </Link>
         </div>
       </DashboardLayout>
     );
@@ -264,20 +262,20 @@ export default function OrderDetailPage() {
       />
 
       {/* ── HERO ── */}
-      <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-p-s900 to-p-s700 text-white shadow-xl shadow-p-s900/25">
+      <section className="relative overflow-hidden rounded-2xl bg-slate-900 text-white shadow-sm shadow-p-s900/25">
         <div className="absolute -right-16 -top-20 w-64 h-64 rounded-full bg-p-s400/20 blur-2xl" />
         <div className="absolute -left-12 bottom-0 w-48 h-48 rounded-full bg-sec-s400/15 blur-2xl" />
 
         <div className="relative p-6 sm:p-8 grid gap-6 lg:grid-cols-[1.6fr_1fr] lg:items-center">
           <div className="space-y-3 min-w-0">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider bg-white/15 border border-white/25 rounded-full px-2.5 py-1">
+              <span className="inline-flex items-center gap-1.5 text-sm font-bold uppercase tracking-wider bg-white/15 border border-white/25 rounded-full px-2.5 py-1">
                 <ShoppingBag className="w-3.5 h-3.5" />  {translate("marketplaceOrders_464")}
               </span>
               <StatusBadge type="order" status={order.status} />
             </div>
 
-            <h1 className="text-2xl sm:text-3xl font-black leading-tight break-words font-mono">
+            <h1 className="text-2xl sm:text-3xl font-semibold leading-tight break-words font-mono">
               {order.orderCode}
             </h1>
 
@@ -287,7 +285,7 @@ export default function OrderDetailPage() {
                 : translate("yourOrderContainsItemsToBeDeliveredTo_688", { value1: itemCount, value2: order.shippingAddress || translate("theAddressYouProvided_689") })}
             </p>
 
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-white/75">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-white/75">
               <span className="inline-flex items-center gap-1.5">
                 <Calendar className="w-3.5 h-3.5" />  {translate("orderedOn_690")} {formatDateTime(order.createdAt)}
               </span>
@@ -302,12 +300,12 @@ export default function OrderDetailPage() {
 
           <div className="rounded-2xl bg-white/10 border border-white/20 backdrop-blur-sm p-5 space-y-4">
             <div>
-              <p className="text-[11px] font-bold uppercase tracking-wider text-white/70">
+              <p className="text-sm font-bold uppercase tracking-wider text-white/70">
 
                 {translate("totalPayment_691")}
               </p>
-              <p className="text-3xl font-black mt-1 break-words">{formatVND(order.totalAmount)}</p>
-              <p className="text-xs text-white/70 mt-1">
+              <p className="text-3xl font-semibold mt-1 break-words">{formatVND(order.totalAmount)}</p>
+              <p className="text-sm text-white/70 mt-1">
                 {itemCount}  {translate("items_692")} {order.currency || 'VND'}
               </p>
             </div>
@@ -324,19 +322,13 @@ export default function OrderDetailPage() {
                   {payment ? translate("continueToPayment_565") : translate("payNow_514")}
                 </Button>
               )}
-              <Link href="/marketplace" className="block">
-                <Button
-                  size="large"
-                  icon={<ShoppingBag className="w-4 h-4" />}
-                  className="w-full h-11 rounded-xl bg-transparent !text-p-s800 !border-white/40 hover:!border-white font-bold"
-                >
+              <Link href="/marketplace" className={["clay-btn-outline", "block", "w-full h-11 rounded-xl bg-transparent !text-p-s800 !border-white/40 hover:!border-white font-bold"].filter(Boolean).join(' ')}>{<ShoppingBag className="w-4 h-4" />}
 
                   {translate("continueShopping_693")}
-                </Button>
-              </Link>
+                </Link>
             </div>
 
-            <p className="text-[11px] text-white/60 leading-relaxed flex items-start gap-1.5">
+            <p className="text-sm text-white/60 leading-relaxed flex items-start gap-1.5">
               <Truck className="w-3.5 h-3.5 mt-0.5 shrink-0" />
 
               {translate("ordersArePackedAndDeliveredWithin23Business_694")}
@@ -420,7 +412,7 @@ export default function OrderDetailPage() {
             subtitle={translate("productLinesItems_705", { value1: order.items.length, value2: itemCount })}
             icon={<Package className="w-4 h-4" />}
             extra={
-              <span className="text-[11px] font-bold text-p-s700 bg-p-s50 border border-p-s200 rounded-full px-2.5 py-1">
+              <span className="text-sm font-bold text-p-s700 bg-p-s50 border border-p-s200 rounded-full px-2.5 py-1">
                 {formatVND(order.totalAmount)}
               </span>
             }
@@ -434,9 +426,9 @@ export default function OrderDetailPage() {
                 return (
                   <div
                     key={`${item.name}-${index}`}
-                    className="rounded-2xl border border-gray-100 bg-gray-50/40 p-3 sm:p-4 flex gap-3 sm:gap-4"
+                    className="rounded-2xl border border-gray-200 bg-gray-50/40 p-3 sm:p-4 flex gap-3 sm:gap-4"
                   >
-                    <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-xl overflow-hidden bg-white border border-gray-100 shrink-0">
+                    <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-xl overflow-hidden bg-white border border-gray-200 shrink-0">
                       {image ? (
                         <img
                           src={image}
@@ -464,7 +456,7 @@ export default function OrderDetailPage() {
                             {productId && (
                               <Link
                                 href={`/marketplace/${productId}`}
-                                className="text-[11px] font-bold text-p-s700 hover:underline inline-flex items-center gap-1"
+                                className="text-sm font-bold text-p-s700 hover:underline inline-flex items-center gap-1"
                               >
 
                                 {translate("viewProduct_706")}
@@ -474,16 +466,16 @@ export default function OrderDetailPage() {
                           </div>
                         </div>
                         <div className="text-right shrink-0">
-                          <p className="text-sm font-black text-p-s700">
+                          <p className="text-sm font-semibold text-p-s700">
                             {formatVND(item.price * item.quantity)}
                           </p>
-                          <p className="text-[11px] text-gray-400">
+                          <p className="text-sm text-gray-500">
                             {formatVND(item.price)}  {translate("item_707")}
                           </p>
                         </div>
                       </div>
 
-                      <div className="flex items-center justify-between text-xs text-gray-500 pt-1 border-t border-dashed border-gray-200">
+                      <div className="flex items-center justify-between text-sm text-gray-500 pt-1 border-t border-dashed border-gray-200">
                         <span>{translate("unitPriceQuantity_708")}</span>
                         <span className="font-semibold text-gray-700">
                           {formatVND(item.price)}  {translate("message_350")} {item.quantity}
@@ -516,16 +508,16 @@ export default function OrderDetailPage() {
 
             <div className="mt-4 rounded-2xl bg-p-s50/60 border border-p-s100 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
-                <p className="text-xs font-bold uppercase tracking-wider text-p-s700">
+                <p className="text-sm font-bold uppercase tracking-wider text-p-s700">
 
                   {translate("totalPayment_691")}
                 </p>
-                <p className="text-[11px] text-gray-500 mt-0.5">
+                <p className="text-sm text-gray-500 mt-0.5">
 
                   {translate("includesAllFeesShownAbove_718")}
                 </p>
               </div>
-              <p className="text-2xl font-black text-p-s800">{formatVND(order.totalAmount)}</p>
+              <p className="text-2xl font-semibold text-p-s800">{formatVND(order.totalAmount)}</p>
             </div>
           </DetailSection>
 
@@ -535,24 +527,24 @@ export default function OrderDetailPage() {
             icon={<MapPin className="w-4 h-4" />}
           >
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div className="rounded-2xl border border-gray-100 bg-gray-50/50 p-4">
-                <div className="flex items-center gap-2 text-[11px] font-bold text-gray-500 uppercase tracking-wider">
+              <div className="rounded-2xl border border-gray-200 bg-gray-50/50 p-4">
+                <div className="flex items-center gap-2 text-sm font-bold text-gray-500 uppercase tracking-wider">
                   <UserRound className="w-3.5 h-3.5" />  {translate("recipient_721")}
                 </div>
                 <p className="text-sm font-bold text-gray-900 mt-2">{buyer?.fullName || '—'}</p>
                 {buyer?.email && (
-                  <p className="text-xs text-gray-500 mt-0.5 break-all">{buyer.email}</p>
+                  <p className="text-sm text-gray-500 mt-0.5 break-all">{buyer.email}</p>
                 )}
               </div>
 
-              <div className="rounded-2xl border border-gray-100 bg-gray-50/50 p-4">
-                <div className="flex items-center gap-2 text-[11px] font-bold text-gray-500 uppercase tracking-wider">
+              <div className="rounded-2xl border border-gray-200 bg-gray-50/50 p-4">
+                <div className="flex items-center gap-2 text-sm font-bold text-gray-500 uppercase tracking-wider">
                   <Phone className="w-3.5 h-3.5" />  {translate("phoneNumber_722")}
                 </div>
                 <p className="text-sm font-bold text-gray-900 mt-2 font-mono">
                   {order.phone || buyer?.phone || '—'}
                 </p>
-                <p className="text-xs text-gray-500 mt-0.5">{translate("usedToContactYouDuringDelivery_723")}</p>
+                <p className="text-sm text-gray-500 mt-0.5">{translate("usedToContactYouDuringDelivery_723")}</p>
               </div>
             </div>
 
@@ -566,7 +558,7 @@ export default function OrderDetailPage() {
               <InfoRow label={translate("orderPlacedOn_726")} value={formatDateTime(order.createdAt)} />
             </div>
 
-            <div className="mt-4 rounded-2xl bg-amber-50 border border-amber-100 p-3.5 text-xs text-amber-900 flex items-start gap-2">
+            <div className="mt-4 rounded-2xl bg-amber-50 border border-amber-100 p-3.5 text-sm text-amber-900 flex items-start gap-2">
               <Info className="w-4 h-4 text-amber-600 mt-0.5 shrink-0" />
 
               {translate("checkYourDeliveryDetailsCarefullyContactCoordinatorsBeforeYour_727")}
@@ -593,7 +585,7 @@ export default function OrderDetailPage() {
                   <InfoRow
                     label={translate("amount_582")}
                     value={
-                      <span className="text-base font-black text-p-s700">
+                      <span className="text-base font-semibold text-p-s700">
                         {formatVND(payment.amount || order.totalAmount)}
                       </span>
                     }
@@ -697,13 +689,13 @@ export default function OrderDetailPage() {
             subtitle={translate("quickInformationAboutYourOrder_741")}
             icon={<Receipt className="w-4 h-4" />}
           >
-            <div className="rounded-2xl bg-gradient-to-br from-p-s700 to-p-s500 text-white p-4">
-              <p className="text-[11px] uppercase tracking-wider font-bold text-white/70">
+            <div className="rounded-2xl bg-p-s700 text-white p-4">
+              <p className="text-sm uppercase tracking-wider font-bold text-white/70">
 
                 {translate("totalPayment_691")}
               </p>
-              <p className="text-2xl font-black mt-1">{formatVND(order.totalAmount)}</p>
-              <p className="text-[11px] text-white/70 mt-1">
+              <p className="text-2xl font-semibold mt-1">{formatVND(order.totalAmount)}</p>
+              <p className="text-sm text-white/70 mt-1">
                 {itemCount}  {translate("items_692")} {order.currency || 'VND'}
               </p>
             </div>
@@ -756,23 +748,19 @@ export default function OrderDetailPage() {
                 </Button>
               )}
 
-              <Link href="/marketplace" className="block">
-                <Button block icon={<ShoppingBag className="w-4 h-4" />} className="rounded-xl">
+              <Link href="/marketplace" className={["clay-btn-outline", "block", "rounded-xl"].filter(Boolean).join(' ')}>{<ShoppingBag className="w-4 h-4" />}
 
                   {translate("continueShopping_693")}
-                </Button>
-              </Link>
+                </Link>
 
-              <Link href="/me/orders" className="block">
-                <Button block icon={<ArrowLeft className="w-4 h-4" />} className="rounded-xl">
+              <Link href="/me/orders" className={["clay-btn-outline", "block", "rounded-xl"].filter(Boolean).join(' ')}>{<ArrowLeft className="w-4 h-4" />}
 
                   {translate("orderList_748")}
-                </Button>
-              </Link>
+                </Link>
             </div>
 
             {!canPay && !canCancel && (
-              <p className="text-[11px] text-gray-400 mt-3 leading-relaxed">
+              <p className="text-sm text-gray-500 mt-3 leading-relaxed">
 
                 {translate("thisOrderCannotBePaidOrCancelledOnlineIn_749")}
               </p>
@@ -784,7 +772,7 @@ export default function OrderDetailPage() {
             subtitle={translate("regiveSupportsYouThroughoutYourOrder_750")}
             icon={<Info className="w-4 h-4" />}
           >
-            <ul className="space-y-3 text-xs text-gray-600 leading-relaxed">
+            <ul className="space-y-3 text-sm text-gray-600 leading-relaxed">
               <li className="flex items-start gap-2">
                 <CheckCircle2 className="w-4 h-4 text-p-s600 mt-0.5 shrink-0" />
 
@@ -796,55 +784,43 @@ export default function OrderDetailPage() {
                 {translate("ifThereIsNoUpdateAfter7DaysSubmit_752")}
               </li>
               <li className="flex items-start gap-2">
-                <XCircle className="w-4 h-4 text-gray-400 mt-0.5 shrink-0" />
+                <XCircle className="w-4 h-4 text-gray-500 mt-0.5 shrink-0" />
 
                 {translate("onlyTransferMoneyThroughRegiveSOfficialPaymentGateway_753")}
               </li>
             </ul>
 
             <div className="pt-4 space-y-2">
-              <Link href="/support/new" className="block">
-                <Button block icon={<Info className="w-4 h-4" />} className="rounded-xl">
+              <Link href="/support/new" className={["clay-btn-outline", "block", "rounded-xl"].filter(Boolean).join(' ')}>{<Info className="w-4 h-4" />}
 
                   {translate("submitASupportRequest_641")}
-                </Button>
-              </Link>
-              <Link href="/faq" className="block">
-                <Button block icon={<FileText className="w-4 h-4" />} className="rounded-xl">
+                </Link>
+              <Link href="/faq" className={["clay-btn-outline", "block", "rounded-xl"].filter(Boolean).join(' ')}>{<FileText className="w-4 h-4" />}
 
                   {translate("frequentlyAskedQuestions_642")}
-                </Button>
-              </Link>
+                </Link>
             </div>
           </DetailSection>
         </div>
       </div>
 
       {/* ── THANH ĐIỀU HƯỚNG CUỐI TRANG ── */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-3xl border border-gray-100 bg-white p-4 shadow-sm">
-        <p className="text-xs text-gray-500 flex items-center gap-2 flex-wrap">
-          <Hash className="w-3.5 h-3.5 text-gray-400" />
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-2xl border border-gray-200 bg-white p-4 shadow-sm">
+        <p className="text-sm text-gray-500 flex items-center gap-2 flex-wrap">
+          <Hash className="w-3.5 h-3.5 text-gray-500" />
 
           {translate("orderId_754")}
           <span className="font-mono font-bold text-gray-800">{order.orderCode}</span>
         </p>
         <div className="flex flex-wrap gap-2">
-          <Link href="/me/orders">
-            <Button icon={<ArrowLeft className="w-4 h-4" />} className="rounded-xl">
+          <Link href="/me/orders" className={["clay-btn-outline", undefined, "rounded-xl"].filter(Boolean).join(' ')}>{<ArrowLeft className="w-4 h-4" />}
 
               {translate("backToOrderList_755")}
-            </Button>
-          </Link>
-          <Link href="/marketplace">
-            <Button
-              type="primary"
-              icon={<ShoppingBag className="w-4 h-4" />}
-              className="rounded-xl"
-            >
+            </Link>
+          <Link href="/marketplace" className={["clay-btn-primary", undefined, "rounded-xl"].filter(Boolean).join(' ')}>{<ShoppingBag className="w-4 h-4" />}
 
               {translate("shopMore_756")}
-            </Button>
-          </Link>
+            </Link>
         </div>
       </div>
 
@@ -874,7 +850,7 @@ export default function OrderDetailPage() {
             className="rounded-xl"
           />
 
-          <div className="rounded-xl bg-slate-50 border border-slate-100 p-3.5 space-y-1 text-xs">
+          <div className="rounded-xl bg-slate-50 border border-slate-100 p-3.5 space-y-1 text-sm">
             <p>
               <span className="text-gray-500">{translate("orderId_754")} </span>
               <span className="font-mono font-bold text-gray-900">{order.orderCode}</span>
@@ -886,7 +862,7 @@ export default function OrderDetailPage() {
           </div>
 
           <div className="space-y-1.5">
-            <label className="text-xs font-semibold text-gray-700" htmlFor="cancel-reason">
+            <label className="text-sm font-semibold text-gray-700" htmlFor="cancel-reason">
 
               {translate("cancellationReasonOptional_761")}
             </label>

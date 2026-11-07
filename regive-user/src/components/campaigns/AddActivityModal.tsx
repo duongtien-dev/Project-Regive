@@ -1,5 +1,6 @@
 'use client';
 
+import { getErrorMessage } from '@/lib/errors';
 import { useTranslations } from "next-intl";
 import React, { useState } from 'react';
 import { Modal, Form, Input, Button, Alert, message, DatePicker } from 'antd';
@@ -49,7 +50,7 @@ export const AddActivityModal: React.FC<AddActivityModalProps> = ({
       onSuccess(updated);
       onClose();
     } catch (err: any) {
-      setError(err.message || translate("unableToAddTheActivity_1264"));
+      setError(getErrorMessage(err, translate("unableToAddTheActivity_1264")));
     } finally {
       setSubmitting(false);
     }
@@ -58,13 +59,13 @@ export const AddActivityModal: React.FC<AddActivityModalProps> = ({
   return (
     <Modal
       title={
-        <div className="flex items-center gap-2 pb-2 border-b border-gray-100">
+        <div className="flex items-center gap-2 pb-2 border-b border-gray-200">
           <div className="w-8 h-8 rounded-full bg-p-s100 flex items-center justify-center text-p-s600">
             <Camera className="w-4 h-4" />
           </div>
           <div>
             <h3 className="font-bold text-base text-gray-900">{translate("addAFieldUpdate_1265")}</h3>
-            <p className="text-xs text-gray-500 font-normal">
+            <p className="text-sm text-gray-500 font-normal">
 
               {translate("sharePhotosAndTripProgressWithCampaignSupporters_1266")}
             </p>
@@ -81,7 +82,7 @@ export const AddActivityModal: React.FC<AddActivityModalProps> = ({
       <div className="py-3 space-y-4">
         {error && <Alert message={translate("error_59")} description={error} type="error" showIcon />}
 
-        <Form
+        <Form scrollToFirstError
           form={form}
           layout="vertical"
           onFinish={handleSubmit}
@@ -135,7 +136,7 @@ export const AddActivityModal: React.FC<AddActivityModalProps> = ({
             htmlType="submit"
             loading={submitting}
             size="large"
-            className="w-full h-12 rounded-xl bg-p-s600 hover:bg-p-s700 text-white font-bold text-sm shadow-md shadow-p-s600/20"
+            className="w-full h-12 rounded-xl bg-p-s600 hover:bg-p-s700 text-white font-bold text-sm shadow-sm shadow-p-s600/20"
           >
 
             {translate("postFieldUpdate_1277")}

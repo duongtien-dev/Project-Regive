@@ -1,5 +1,6 @@
 'use client';
 
+import { getErrorMessage } from '@/lib/errors';
 import { useTranslations } from "next-intl";
 import React, { useEffect, useState, Suspense } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
@@ -37,7 +38,7 @@ function VerifyEmailContent() {
       setResent(true);
       message.success(msg);
     } catch (err: any) {
-      message.error(err.message || translate("unableToResendTheVerificationEmailRightNow_1241"));
+      message.error(getErrorMessage(err, translate("unableToResendTheVerificationEmailRightNow_1241")));
     } finally {
       setResending(false);
     }
@@ -86,11 +87,11 @@ function VerifyEmailContent() {
 
             {translate("thisPageWorksOnlyWithA_1245")} <strong className="text-gray-700">{translate("verificationLinkSentToYourEmail_1246")}</strong>{' '}
 
-            {translate("inTheFormat_1247")} <code className="text-xs bg-slate-50 px-1.5 py-0.5 rounded">/verify-email?token=…</code>{translate("validFor24Hours_1248")}
+            {translate("inTheFormat_1247")} <code className="text-sm bg-slate-50 px-1.5 py-0.5 rounded">/verify-email?token=…</code>{translate("validFor24Hours_1248")}
           </p>
         </div>
 
-        <div className="text-left bg-slate-50 border border-slate-200/80 rounded-2xl p-4 space-y-2 text-xs text-gray-600">
+        <div className="text-left bg-slate-50 border border-slate-200/80 rounded-2xl p-4 space-y-2 text-sm text-gray-600">
           <p className="font-bold text-gray-800">{translate("didnTReceiveTheEmailTryTheseSteps_1249")}</p>
           <p>{translate("1CheckYourInboxAnd_1250")} <strong>{translate('spamFolder')}</strong>.</p>
           <p>2. <strong>{translate("signIn_293")}</strong>  {translate("thenReturnHereAndClick_1251")} <strong>{translate("resendVerificationEmail_1252")}</strong>  {translate("below_1253")}</p>
@@ -113,12 +114,10 @@ function VerifyEmailContent() {
           >
             {resent ? translate("verificationEmailResent_1254") : user ? translate("resendVerificationEmail_1255") : translate("signInToResendVerificationEmail_1256")}
           </Button>
-          <Link href="/">
-            <Button size="large" className="w-full h-12 rounded-xl font-bold">
+          <Link href="/" className={["clay-btn-outline", undefined, "w-full h-12 rounded-xl font-bold"].filter(Boolean).join(' ')}>
 
               {translate("backToHome_1105")}
-            </Button>
-          </Link>
+            </Link>
         </div>
       </div>
     );
@@ -133,12 +132,10 @@ function VerifyEmailContent() {
         </div>
         <Alert message={translate("verificationError_1258")} description={error === 'emailVerificationFailed_1242' ? translate('emailVerificationFailed_1242') : error} type="error" showIcon />
         <div className="flex flex-col gap-3">
-          <Link href="/login">
-            <Button type="primary" size="large" className="w-full h-12 rounded-xl bg-p-s600 font-bold">
+          <Link href="/login" className={["clay-btn-primary", undefined, "w-full h-12 rounded-xl bg-p-s600 font-bold"].filter(Boolean).join(' ')}>
 
               {translate("backToSignIn_277")}
-            </Button>
-          </Link>
+            </Link>
           <Button
             size="large"
             className="w-full h-12 rounded-xl font-bold"
@@ -182,18 +179,18 @@ export default function VerifyEmailPage() {
 
   return (
     <div className="min-h-[80vh] flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-md w-full space-y-8 bg-white p-8 sm:p-10 rounded-3xl border border-gray-100 shadow-xl">
+      <div className="max-w-md w-full space-y-8 bg-white p-8 sm:p-10 rounded-2xl border border-gray-200 shadow-sm">
         {/* Header */}
         <div className="text-center">
           <Link href="/" className="inline-flex items-center gap-2">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-p-s600 to-sec-s500 flex items-center justify-center text-white shadow-md">
+            <div className="w-10 h-10 rounded-xl bg-p-s600 flex items-center justify-center text-white shadow-sm">
               <Heart className="w-5 h-5 fill-white" />
             </div>
-            <span className="text-2xl font-black text-gray-900">
+            <span className="text-2xl font-semibold text-gray-900">
               Re<span className="text-p-s600">Give</span>
             </span>
           </Link>
-          <h2 className="mt-4 text-2xl font-black text-gray-900">{translate("verifyEmail_1262")}</h2>
+          <h2 className="mt-4 text-2xl font-semibold text-gray-900">{translate("verifyEmail_1262")}</h2>
         </div>
 
         <Suspense fallback={<Spin size="large" />}>

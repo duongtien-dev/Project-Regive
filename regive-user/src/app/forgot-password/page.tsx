@@ -1,5 +1,6 @@
 'use client';
 
+import { getErrorMessage } from '@/lib/errors';
 import { useTranslations } from "next-intl";
 import React, { useState } from 'react';
 import Link from 'next/link';
@@ -23,7 +24,7 @@ export default function ForgotPasswordPage() {
       setSentMessage(msg);
       setSent(true);
     } catch (err: any) {
-      setError(err.message || translate("somethingWentWrongPleaseTryAgain_272"));
+      setError(getErrorMessage(err, translate("somethingWentWrongPleaseTryAgain_272")));
     } finally {
       setSubmitting(false);
     }
@@ -31,19 +32,19 @@ export default function ForgotPasswordPage() {
 
   return (
     <div className="min-h-[80vh] flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-md w-full space-y-8 bg-white p-8 sm:p-10 rounded-3xl border border-gray-100 shadow-xl">
+      <div className="max-w-md w-full space-y-8 bg-white p-8 sm:p-10 rounded-2xl border border-gray-200 shadow-sm">
         {/* Header */}
         <div className="text-center">
           <Link href="/" className="inline-flex items-center gap-2">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-p-s600 to-sec-s500 flex items-center justify-center text-white shadow-md">
+            <div className="w-10 h-10 rounded-xl bg-p-s600 flex items-center justify-center text-white shadow-sm">
               <Heart className="w-5 h-5 fill-white" />
             </div>
-            <span className="text-2xl font-black text-gray-900">
+            <span className="text-2xl font-semibold text-gray-900">
               Re<span className="text-p-s600">Give</span>
             </span>
           </Link>
-          <h2 className="mt-4 text-2xl font-black text-gray-900">{translate("forgotPassword_273")}</h2>
-          <p className="mt-1 text-xs text-gray-500">
+          <h2 className="mt-4 text-2xl font-semibold text-gray-900">{translate("forgotPassword_273")}</h2>
+          <p className="mt-1 text-sm text-gray-500">
 
             {translate("enterYourRegisteredEmailToReceivePasswordResetInstructions_274")}
           </p>
@@ -57,26 +58,19 @@ export default function ForgotPasswordPage() {
               <CheckCircle className="w-12 h-12 text-green-500 mx-auto" />
               <h3 className="font-bold text-green-800 text-base">{translate("instructionsSent_275")}</h3>
               <p className="text-sm text-green-700">{sentMessage}</p>
-              <p className="text-xs text-green-600">
+              <p className="text-sm text-green-600">
 
                 {translate("checkYourInboxIncludingSpamForAnEmailFrom_276")}
               </p>
             </div>
-            <Link href="/login">
-              <Button
-                type="primary"
-                size="large"
-                icon={<ArrowLeft className="w-4 h-4" />}
-                className="w-full h-12 rounded-xl bg-p-s600 hover:bg-p-s700 text-white font-bold text-sm"
-              >
+            <Link href="/login" className={["clay-btn-primary", undefined, "w-full h-12 rounded-xl bg-p-s600 hover:bg-p-s700 text-white font-bold text-sm"].filter(Boolean).join(' ')}>{<ArrowLeft className="w-4 h-4" />}
 
                 {translate("backToSignIn_277")}
-              </Button>
-            </Link>
+              </Link>
           </div>
         ) : (
           <>
-            <Form layout="vertical" onFinish={handleSubmit} requiredMark={false} className="space-y-4">
+            <Form scrollToFirstError layout="vertical" onFinish={handleSubmit} requiredMark={false} className="space-y-4">
               <Form.Item
                 label={translate("registeredEmail_278")}
                 name="email"
@@ -86,7 +80,7 @@ export default function ForgotPasswordPage() {
                 ]}
               >
                 <Input
-                  prefix={<Mail className="w-4 h-4 text-gray-400 mr-1" />}
+                  prefix={<Mail className="w-4 h-4 text-gray-500 mr-1" />}
                   placeholder="example@regive.vn"
                   size="large"
                   className="!rounded-xl"
@@ -100,7 +94,7 @@ export default function ForgotPasswordPage() {
                   loading={submitting}
                   size="large"
                   icon={<Send className="w-4 h-4" />}
-                  className="w-full h-12 rounded-xl bg-p-s600 hover:bg-p-s700 text-white font-bold text-sm shadow-md shadow-p-s600/20"
+                  className="w-full h-12 rounded-xl bg-p-s600 hover:bg-p-s700 text-white font-bold text-sm shadow-sm shadow-p-s600/20"
                 >
 
                   {translate("sendPasswordResetInstructions_281")}
@@ -108,7 +102,7 @@ export default function ForgotPasswordPage() {
               </div>
             </Form>
 
-            <div className="text-center text-xs text-gray-500 pt-2 border-t border-gray-100">
+            <div className="text-center text-sm text-gray-500 pt-2 border-t border-gray-200">
 
               {translate("rememberYourPassword_282")}{' '}
               <Link href="/login" className="font-bold text-p-s600 hover:text-p-s700">

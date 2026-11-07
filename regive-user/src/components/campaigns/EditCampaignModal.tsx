@@ -1,4 +1,5 @@
 'use client';
+import { getErrorMessage } from '@/lib/errors';
 import { useTranslations } from "next-intl";
 import React, { useEffect, useState } from 'react';
 import { Modal, Form, Input, InputNumber, Select, Button, Alert, message } from 'antd';
@@ -60,7 +61,7 @@ export const EditCampaignModal: React.FC<EditCampaignModalProps> = ({
       onSuccess(updated);
       onClose();
     } catch (err: any) {
-      setError(err.message || translate("unableToUpdateTheCampaign_1349"));
+      setError(getErrorMessage(err, translate("unableToUpdateTheCampaign_1349")));
     } finally {
       setSubmitting(false);
     }
@@ -69,13 +70,13 @@ export const EditCampaignModal: React.FC<EditCampaignModalProps> = ({
   return (
     <Modal
       title={
-        <div className="flex items-center gap-2 pb-2 border-b border-gray-100">
+        <div className="flex items-center gap-2 pb-2 border-b border-gray-200">
           <div className="w-8 h-8 rounded-full bg-p-s100 flex items-center justify-center text-p-s600">
             <Settings className="w-4 h-4" />
           </div>
           <div>
             <h3 className="font-bold text-base text-gray-900">{translate("manageEditCampaign_1350")}</h3>
-            <p className="text-xs text-gray-500 font-normal truncate max-w-sm">
+            <p className="text-sm text-gray-500 font-normal truncate max-w-sm">
               {campaign.title}
             </p>
           </div>
@@ -91,7 +92,7 @@ export const EditCampaignModal: React.FC<EditCampaignModalProps> = ({
       <div className="py-3 space-y-4">
         {error && <Alert message={translate("updateError_1143")} description={error} type="error" showIcon />}
 
-        <Form form={form} layout="vertical" onFinish={handleSubmit} requiredMark="optional">
+        <Form scrollToFirstError form={form} layout="vertical" onFinish={handleSubmit} requiredMark="optional">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <Form.Item label={translate("campaignStatus_1351")} name="status" required>
               <Select options={STATUS_OPTIONS} size="large" className="!rounded-xl" />
@@ -147,7 +148,7 @@ export const EditCampaignModal: React.FC<EditCampaignModalProps> = ({
             htmlType="submit"
             loading={submitting}
             size="large"
-            className="w-full h-12 rounded-xl bg-p-s600 hover:bg-p-s700 text-white font-bold text-sm shadow-md shadow-p-s600/20"
+            className="w-full h-12 rounded-xl bg-p-s600 hover:bg-p-s700 text-white font-bold text-sm shadow-sm shadow-p-s600/20"
           >
 
             {translate("saveChanges_1154")}

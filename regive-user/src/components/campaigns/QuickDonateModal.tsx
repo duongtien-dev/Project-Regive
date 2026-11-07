@@ -1,5 +1,6 @@
 'use client';
 
+import { getErrorMessage } from '@/lib/errors';
 import { useTranslations } from "next-intl";
 import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
@@ -75,7 +76,7 @@ export const QuickDonateModal: React.FC<QuickDonateModalProps> = ({
       const paymentId = payment.id || payment._id;
       window.location.href = payment.checkoutUrl || `/payments/${paymentId}/checkout`;
     } catch (err: any) {
-      setError(err.message || translate("unableToCreateTheDonation_54"));
+      setError(getErrorMessage(err, translate("unableToCreateTheDonation_54")));
     } finally {
       setSubmitting(false);
     }
@@ -84,13 +85,13 @@ export const QuickDonateModal: React.FC<QuickDonateModalProps> = ({
   return (
     <Modal
       title={
-        <div className="flex items-center gap-2 pb-2 border-b border-gray-100">
+        <div className="flex items-center gap-2 pb-2 border-b border-gray-200">
           <div className="w-8 h-8 rounded-full bg-p-s100 flex items-center justify-center text-p-s600">
             <Heart className="w-4 h-4 fill-p-s600" />
           </div>
           <div>
             <h3 className="font-bold text-base text-gray-900">{translate("quickMoneyDonation_1361")}</h3>
-            <p className="text-xs text-gray-500 font-normal truncate max-w-sm">
+            <p className="text-sm text-gray-500 font-normal truncate max-w-sm">
 
               {translate("campaign_239")} <span className="font-semibold text-gray-800">{campaign.title}</span>
             </p>
@@ -109,7 +110,7 @@ export const QuickDonateModal: React.FC<QuickDonateModalProps> = ({
 
         <VerifyEmailNotice />
 
-        <Form layout="vertical" onFinish={handleSubmit} requiredMark="optional">
+        <Form scrollToFirstError layout="vertical" onFinish={handleSubmit} requiredMark="optional">
           <Form.Item label={translate("chooseOrEnterAnAmountVnd_1362")} required>
             <MoneyInput value={amount} onChange={(val) => setAmount(val || 0)} min={10000} />
           </Form.Item>
@@ -118,7 +119,7 @@ export const QuickDonateModal: React.FC<QuickDonateModalProps> = ({
             <Checkbox
               checked={isAnonymous}
               onChange={(e) => setIsAnonymous(e.target.checked)}
-              className="text-xs font-bold text-gray-800"
+              className="text-sm font-bold text-gray-800"
             >
 
               {translate("appearAnonymouslyOnTheDonorBoard_131")}
@@ -134,9 +135,9 @@ export const QuickDonateModal: React.FC<QuickDonateModalProps> = ({
             />
           </Form.Item>
 
-          <div className="bg-p-s50/70 p-3.5 rounded-xl border border-p-s100 flex items-center justify-between text-xs text-gray-700 mb-4">
+          <div className="bg-p-s50/70 p-3.5 rounded-xl border border-p-s100 flex items-center justify-between text-sm text-gray-700 mb-4">
             <span>{translate("totalDonation_1364")}</span>
-            <span className="text-xl font-black text-p-s700">{formatVND(amount)}</span>
+            <span className="text-xl font-semibold text-p-s700">{formatVND(amount)}</span>
           </div>
 
           <Button
@@ -144,14 +145,14 @@ export const QuickDonateModal: React.FC<QuickDonateModalProps> = ({
             htmlType="submit"
             loading={submitting}
             size="large"
-            className="w-full h-12 rounded-xl bg-p-s600 hover:bg-p-s700 text-white font-bold text-sm shadow-md shadow-p-s600/20"
+            className="w-full h-12 rounded-xl bg-p-s600 hover:bg-p-s700 text-white font-bold text-sm shadow-sm shadow-p-s600/20"
           >
 
             {translate("proceedToPayment_68")} {formatVND(amount)}
           </Button>
         </Form>
 
-        <div className="flex items-center justify-center gap-1.5 text-[11px] text-gray-400 text-center">
+        <div className="flex items-center justify-center gap-1.5 text-sm text-gray-500 text-center">
           <ShieldCheck className="w-3.5 h-3.5 text-p-s600" />
           <span>{translate("safeFullyTransparentTransactionsThroughRegiveSandbox_1365")}</span>
         </div>

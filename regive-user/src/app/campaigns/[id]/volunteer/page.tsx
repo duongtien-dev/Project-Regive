@@ -1,5 +1,6 @@
 'use client';
 
+import { getErrorMessage } from '@/lib/errors';
 import { useTranslations } from "next-intl";
 import React, { useEffect, useState } from 'react';
 import { useParams, useRouter } from 'next/navigation';
@@ -28,7 +29,7 @@ export default function VolunteerRegisterPage() {
     campaignService
       .getById(campaignId)
       .then((c) => setCampaign(c))
-      .catch((err) => setError(err.message || translate("campaignNotFound_51")));
+      .catch((err) => setError(getErrorMessage(err, translate("campaignNotFound_51"))));
   }, [campaignId, translate]);
 
   const handleSubmit = async (values: any) => {
@@ -45,7 +46,7 @@ export default function VolunteerRegisterPage() {
       setRegistration(reg);
       message.success(translate("volunteerRegistrationSubmitted_229"));
     } catch (err: any) {
-      setError(err.message || translate("registrationFailed_230"));
+      setError(getErrorMessage(err, translate("registrationFailed_230")));
     } finally {
       setSubmitting(false);
     }
@@ -64,7 +65,7 @@ export default function VolunteerRegisterPage() {
           </Link>
         </div>
 
-        <div className="bg-white rounded-3xl p-6 sm:p-8 border border-gray-100 shadow-lg">
+        <div className="bg-white rounded-2xl p-6 sm:p-8 border border-gray-200 shadow-sm">
           {registration ? (
             <Result
               status="success"
@@ -77,32 +78,28 @@ export default function VolunteerRegisterPage() {
                     {translate("yourRegistrationStatus_233")}{' '}
                     <span className="font-bold text-orange-600">{translate("pendingReview_234")}</span>
                   </p>
-                  <div className="bg-sky-50 text-sky-800 p-4 rounded-xl text-xs text-left mt-4 leading-relaxed">
+                  <div className="bg-sky-50 text-sky-800 p-4 rounded-xl text-sm text-left mt-4 leading-relaxed">
 
                     {translate("theCampaignCoordinatorWillReviewYourSkillsAndAvailability_235")}
                   </div>
                 </div>
               }
               extra={[
-                <Link key="me" href="/me/volunteers">
-                  <Button type="primary" className="bg-sky-600">
+                <Link key="me" href="/me/volunteers" className={["clay-btn-primary", undefined, "bg-sky-600"].filter(Boolean).join(' ')}>
 
                     {translate("viewMyRegistrations_236")}
-                  </Button>
-                </Link>,
-                <Link key="back" href={`/campaigns/${campaignId}`}>
-                  <Button>{translate("backToCampaign_94")}</Button>
-                </Link>,
+                  </Link>,
+                <Link key="back" href={`/campaigns/${campaignId}`} className={["clay-btn-outline", undefined, undefined].filter(Boolean).join(' ')}>{translate("backToCampaign_94")}</Link>,
               ]}
             />
           ) : (
             <div className="space-y-6">
-              <div className="border-b border-gray-100 pb-5">
-                <div className="flex items-center gap-2 text-sky-600 font-bold text-xs uppercase tracking-wider mb-1">
+              <div className="border-b border-gray-200 pb-5">
+                <div className="flex items-center gap-2 text-sky-600 font-bold text-sm uppercase tracking-wider mb-1">
                   <HandHeart className="w-4 h-4" />
                   <span>{translate("shareYourKindness_237")}</span>
                 </div>
-                <h1 className="text-2xl font-black text-gray-900">{translate("volunteerRegistration_238")}</h1>
+                <h1 className="text-2xl font-semibold text-gray-900">{translate("volunteerRegistration_238")}</h1>
                 {campaign && (
                   <p className="text-sm text-gray-500 mt-1">
 
@@ -114,7 +111,7 @@ export default function VolunteerRegisterPage() {
 
               {error && <Alert message={translate("error_59")} description={error} type="error" showIcon />}
 
-              <Form layout="vertical" onFinish={handleSubmit} requiredMark="optional">
+              <Form scrollToFirstError layout="vertical" onFinish={handleSubmit} requiredMark="optional">
                 <Form.Item
                   label={translate("yourSkillsOrStrengths_240")}
                   name="skills"
@@ -145,7 +142,7 @@ export default function VolunteerRegisterPage() {
                     htmlType="submit"
                     loading={submitting}
                     size="large"
-                    className="w-full h-12 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-base shadow-md shadow-sky-600/20"
+                    className="w-full h-12 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-base shadow-sm shadow-sky-600/20"
                   >
 
                     {translate("confirmRegistration_246")}
@@ -153,7 +150,7 @@ export default function VolunteerRegisterPage() {
                 </div>
               </Form>
 
-              <div className="pt-2 flex items-center justify-center gap-2 text-xs text-gray-400 text-center">
+              <div className="pt-2 flex items-center justify-center gap-2 text-sm text-gray-500 text-center">
                 <ShieldCheck className="w-4 h-4 text-p-s600" />
                 <span>{translate("allVolunteerActivitiesIncludeProtectiveEquipmentAndCarefulGuidance_247")}</span>
               </div>

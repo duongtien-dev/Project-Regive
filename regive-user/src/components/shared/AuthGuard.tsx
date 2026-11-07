@@ -24,7 +24,7 @@ export const AuthGuard: React.FC<AuthGuardProps> = ({ children }) => {
 
   useEffect(() => {
     if (initialized && !loading && !user) {
-      router.push(`/login?redirect=${encodeURIComponent(window.location.pathname)}`);
+      router.push(`/login?redirect=${encodeURIComponent(window.location.pathname + window.location.search)}`);
     }
   }, [initialized, loading, user, router]);
 

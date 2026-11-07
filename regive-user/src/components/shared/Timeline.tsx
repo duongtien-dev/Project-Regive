@@ -27,7 +27,7 @@ const STATUS_CONFIG: Record<
     icon: <CheckCircle2 className="w-3.5 h-3.5 text-p-s600" />,
   },
   in_progress: {
-    dotClass: 'bg-amber-500 animate-pulse',
+    dotClass: 'bg-amber-500',
     icon: <Clock className="w-3.5 h-3.5 text-amber-500" />,
   },
   upcoming: {
@@ -47,7 +47,7 @@ export const Timeline: React.FC<TimelineProps> = ({
   return (
     <div className={`space-y-4 ${className}`}>
       {title && (
-        <h4 className="font-extrabold text-gray-900 text-base flex items-center gap-2">
+        <h4 className="font-semibold text-gray-900 text-base flex items-center gap-2">
           {icon || <Calendar className="w-4 h-4 text-p-s600" />}
           {title}
         </h4>
@@ -66,11 +66,11 @@ export const Timeline: React.FC<TimelineProps> = ({
               />
 
               {/* Card */}
-              <div className="bg-white p-4 sm:p-5 rounded-2xl border border-gray-100 shadow-sm space-y-2">
+              <div className="bg-white p-4 sm:p-5 rounded-2xl border border-gray-200 shadow-sm space-y-2">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
                     {item.phase && (
-                      <span className="text-[11px] font-bold uppercase tracking-wider text-p-s700 bg-p-s50 px-2.5 py-0.5 rounded-md">
+                      <span className="text-sm font-bold uppercase tracking-wider text-p-s700 bg-p-s50 px-2.5 py-0.5 rounded-md">
                         {item.phase}
                       </span>
                     )}
@@ -80,13 +80,13 @@ export const Timeline: React.FC<TimelineProps> = ({
                     </h5>
                   </div>
                   {item.date && (
-                    <span className="text-xs text-gray-400 font-mono">
+                    <span className="text-sm text-gray-500 font-mono">
                       {item.date}
                     </span>
                   )}
                 </div>
                 {item.description && (
-                  <p className="text-xs text-gray-600 leading-relaxed">
+                  <p className="text-sm text-gray-600 leading-relaxed">
                     {item.description}
                   </p>
                 )}
@@ -128,12 +128,12 @@ export const VerticalSteps: React.FC<VerticalStepsProps> = ({
             {/* Indicator column */}
             <div className="flex flex-col items-center">
               <div
-                className={`w-7 h-7 rounded-full flex items-center justify-center shrink-0 text-xs font-bold border-2 ${
+                className={`w-7 h-7 rounded-full flex items-center justify-center shrink-0 text-sm font-bold border-2 ${
                   step.completed
                     ? 'bg-p-s600 border-p-s600 text-white'
                     : step.active
                     ? 'bg-white border-p-s600 text-p-s600'
-                    : 'bg-white border-gray-300 text-gray-400'
+                    : 'bg-white border-gray-300 text-gray-500'
                 }`}
               >
                 {step.completed ? (
@@ -157,13 +157,13 @@ export const VerticalSteps: React.FC<VerticalStepsProps> = ({
                 className={`text-sm font-bold ${
                   step.completed || step.active
                     ? 'text-gray-900'
-                    : 'text-gray-400'
+                    : 'text-gray-500'
                 }`}
               >
                 {step.title}
               </p>
               {step.description && (
-                <p className="text-xs text-gray-500 mt-0.5">
+                <p className="text-sm text-gray-500 mt-0.5">
                   {step.description}
                 </p>
               )}

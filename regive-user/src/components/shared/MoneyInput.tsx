@@ -35,7 +35,7 @@ export const MoneyInput: React.FC<MoneyInputProps> = ({
               key={preset}
               type="button"
               onClick={() => onChange?.(preset)}
-              className={`py-2 px-1 text-xs font-semibold rounded-xl border transition-all ${
+              className={`py-2 px-1 text-sm font-semibold rounded-xl border transition-colors ${
                 isSelected
                   ? 'border-p-s600 bg-p-s50 text-p-s700 shadow-sm'
                   : 'border-gray-200 bg-white text-gray-700 hover:border-p-s300 hover:bg-gray-50'
@@ -66,7 +66,7 @@ export const MoneyInput: React.FC<MoneyInputProps> = ({
           placeholder={translate("orEnterACustomAmount_1431")}
         />
       </div>
-      <p className="text-xs text-gray-500">
+      <p className="text-sm text-gray-500">
 
         {translate("minimumAmount_1432")} {formatVND(min)}
       </p>

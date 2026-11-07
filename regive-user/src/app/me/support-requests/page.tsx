@@ -1,5 +1,6 @@
 'use client';
 
+import { getErrorMessage } from '@/lib/errors';
 import { useTranslations } from "next-intl";
 import React, { useEffect, useState, useCallback } from 'react';
 import Link from 'next/link';
@@ -29,7 +30,7 @@ export default function MySupportRequestsPage() {
       const data = await supportService.getMyRequests();
       setRequests(data);
     } catch (err: any) {
-      setError(err.message || translate("unableToLoadSupportRequests_773"));
+      setError(getErrorMessage(err, translate("unableToLoadSupportRequests_773")));
     } finally {
       setLoading(false);
     }
@@ -46,7 +47,7 @@ export default function MySupportRequestsPage() {
       message.success(translate("supportReceiptConfirmedThankYou_774"));
       setRequests((prev) => prev.map((r) => (r._id === id ? updated : r)));
     } catch (err: any) {
-      message.error(err.message || translate("confirmationFailed_775"));
+      message.error(getErrorMessage(err, translate("confirmationFailed_775")));
     } finally {
       setConfirmingId(null);
     }
@@ -65,12 +66,10 @@ export default function MySupportRequestsPage() {
     >
       <div className="space-y-6">
         <div className="flex justify-between items-center">
-          <Link href="/support/new">
-            <Button type="primary" className="bg-p-s600 rounded-xl">
+          <Link href="/support/new" className={["clay-btn-primary", undefined, "bg-p-s600 rounded-xl"].filter(Boolean).join(' ')}>
 
               {translate("createARequest_781")}
-            </Button>
-          </Link>
+            </Link>
 
           <Button icon={<RefreshCw className="w-4 h-4" />} onClick={fetchRequests}>
 
@@ -82,7 +81,7 @@ export default function MySupportRequestsPage() {
 
         {loading ? (
           <TableSkeleton rows={4} />
-        ) : requests.length === 0 ? (
+        ) : error ? null : requests.length === 0 ? (
           <EmptyState
             title={translate("noSupportRequestsYet_782")}
             description={translate("ifYouOrYourFamilyAreFacingHardshipSend_783")}
@@ -99,43 +98,37 @@ export default function MySupportRequestsPage() {
               return (
                 <div
                   key={r._id}
-                  className="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm space-y-4"
+                  className="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm space-y-4"
                 >
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-gray-100 pb-3">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-gray-200 pb-3">
                     <div className="space-y-1">
                       <div className="flex flex-wrap items-center gap-2">
                         {getUrgencyTag(r.urgency)}
                         <StatusBadge type="support" status={r.status} />
-                        <span className="text-xs text-gray-400 font-mono">#{r._id.slice(-6)}</span>
+                        <span className="text-sm text-gray-500 font-mono">#{r._id.slice(-6)}</span>
                       </div>
                       <h4 className="font-bold text-gray-900 text-base">{r.title}</h4>
                     </div>
 
                     <div className="flex items-center gap-3 self-start sm:self-center">
-                      <span className="text-xs text-gray-400">
+                      <span className="text-sm text-gray-500">
 
                         {translate("submitted_785")} {formatDate(r.createdAt)}
                       </span>
-                      <Link href={`/me/support-requests/${r._id}`}>
-                        <Button
-                          size="small"
-                          icon={<Eye className="w-3.5 h-3.5" />}
-                          className="rounded-lg text-xs"
-                        >
+                      <Link href={`/me/support-requests/${r._id}`} className={["clay-btn-outline", undefined, "rounded-lg text-sm"].filter(Boolean).join(' ')}>{<Eye className="w-3.5 h-3.5" />}
 
                           {translate("viewDetails_772")}
-                        </Button>
-                      </Link>
+                        </Link>
                     </div>
                   </div>
 
-                  <p className="text-xs text-gray-600 leading-relaxed whitespace-pre-line bg-slate-50 p-3.5 rounded-xl border border-slate-100">
+                  <p className="text-sm text-gray-600 leading-relaxed whitespace-pre-line bg-slate-50 p-3.5 rounded-xl border border-slate-100">
                     {r.description}
                   </p>
 
                   {/* Staff Review Note if any */}
                   {r.reviewNote && (
-                    <div className="bg-amber-50/70 border border-amber-200 p-3.5 rounded-xl text-xs text-amber-900 space-y-1">
+                    <div className="bg-amber-50/70 border border-amber-200 p-3.5 rounded-xl text-sm text-amber-900 space-y-1">
                       <div className="flex items-center gap-1.5 font-bold">
                         <MessageSquare className="w-3.5 h-3.5 text-amber-700" />
                         <span>{translate("coordinatorResponse_786")}</span>
@@ -145,15 +138,15 @@ export default function MySupportRequestsPage() {
                   )}
 
                   {/* Confirm Received action */}
-                  <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-t border-gray-100">
+                  <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-t border-gray-200">
                     {r.receivedConfirmed ? (
-                      <div className="flex items-center gap-1.5 text-xs text-p-s700 font-semibold">
+                      <div className="flex items-center gap-1.5 text-sm text-p-s700 font-semibold">
                         <CheckCircle className="w-4 h-4 text-p-s600" />
                         <span>{translate("youConfirmedReceivingSupport_787")}{formatDate(r.receivedAt)})</span>
                       </div>
                     ) : canConfirm ? (
                       <div className="flex flex-col sm:flex-row sm:items-center gap-3 w-full justify-between">
-                        <span className="text-xs text-gray-500">
+                        <span className="text-sm text-gray-500">
 
                           {translate("haveYouReceivedSupportFromThisCampaign_788")}
                         </span>
@@ -161,14 +154,14 @@ export default function MySupportRequestsPage() {
                           type="primary"
                           loading={confirmingId === r._id}
                           onClick={() => handleConfirmReceived(r._id)}
-                          className="bg-p-s600 rounded-xl font-bold text-xs"
+                          className="bg-p-s600 rounded-xl font-bold text-sm"
                         >
 
                           {translate("confirmSupportReceived_789")}
                         </Button>
                       </div>
                     ) : (
-                      <span className="text-xs text-gray-400">
+                      <span className="text-sm text-gray-500">
 
                         {translate("yourApplicationIsUnderCoordinatorReview_790")}
                       </span>

@@ -86,7 +86,7 @@ export const DashboardShell: React.FC<DashboardShellProps> = ({
       onClick={() => setMobileOpen(false)}
       className="flex items-center gap-2.5 group no-underline shrink-0"
     >
-      <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-p-s500 to-p-s400 flex items-center justify-center shadow-md shadow-p-s500/25 group-hover:scale-110 transition-transform duration-200">
+      <div className="w-9 h-9 rounded-xl bg-p-s500 flex items-center justify-center shadow-sm shadow-p-s500/25  transition-transform duration-200">
         <Heart className="w-5 h-5 fill-white text-white" />
       </div>
       <span className="font-bold text-lg tracking-tight text-n-s900">
@@ -103,6 +103,7 @@ export const DashboardShell: React.FC<DashboardShellProps> = ({
           <Link
             key={item.href}
             href={item.href}
+            aria-current={active ? 'page' : undefined}
             onClick={() => setMobileOpen(false)}
             className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm no-underline transition-colors ${active
               ? 'bg-p-s100 text-p-s700 font-semibold border border-p-s200'
@@ -126,6 +127,7 @@ export const DashboardShell: React.FC<DashboardShellProps> = ({
 
   return (
     <AuthGuard>
+      <a href="#main-content" className="skip-link">{translate('uxSkipContent')}</a>
       <div className="flex min-h-dvh w-full">
         {/* ── Desktop Sidebar ── */}
         <aside className="hidden lg:flex flex-col w-64 shrink-0 bg-white border-r border-n-s100 text-n-s900 sticky top-0 h-dvh">
@@ -133,12 +135,12 @@ export const DashboardShell: React.FC<DashboardShellProps> = ({
           {sidebarNav}
           <div className="p-3 border-t border-n-s100">
             <div className="flex items-center gap-3 px-2 py-2">
-              <div className="w-9 h-9 rounded-full bg-gradient-to-br from-p-s500 to-p-s400 text-white flex items-center justify-center text-sm font-black shrink-0">
+              <div className="w-9 h-9 rounded-full bg-p-s500 text-white flex items-center justify-center text-sm font-semibold shrink-0">
                 {user?.fullName?.charAt(0).toUpperCase()}
               </div>
               <div className="min-w-0 flex-1">
                 <p className="text-sm font-bold text-n-s900 truncate">{user?.fullName}</p>
-                <p className="text-[11px] text-n-s400 truncate">{user?.email}</p>
+                <p className="text-sm text-n-s400 truncate">{user?.email}</p>
               </div>
             </div>
             <button
@@ -174,7 +176,7 @@ export const DashboardShell: React.FC<DashboardShellProps> = ({
         </Drawer>
 
         {/* ── Main column ── */}
-        <div className="flex-1 min-w-0 flex flex-col bg-gradient-to-br from-n-s50 via-white to-p-s50/30">
+        <div className="flex-1 min-w-0 flex flex-col bg-bg-soft">
           {/* Topbar */}
           <header className="h-16 sticky top-0 z-30 bg-white/80 backdrop-blur-xl border-b border-n-s200 flex items-center justify-between px-4 sm:px-6">
             <div className="flex items-center gap-3 min-w-0">
@@ -192,7 +194,7 @@ export const DashboardShell: React.FC<DashboardShellProps> = ({
                   </h1>
                 )}
                 {subtitle && (
-                  <p className="text-xs text-n-s500 truncate hidden sm:block">{subtitle}</p>
+                  <p className="text-sm text-n-s500 truncate hidden sm:block">{subtitle}</p>
                 )}
               </div>
             </div>
@@ -211,10 +213,10 @@ export const DashboardShell: React.FC<DashboardShellProps> = ({
 
               <Dropdown menu={{ items: userMenuItems }} trigger={['click']} placement="bottomRight">
                 <button className="flex items-center gap-2 pl-1.5 pr-2.5 py-1.5 rounded-full border border-n-s200 bg-white hover:border-p-s400 transition-colors cursor-pointer">
-                  <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-p-s100 to-p-s200 text-p-s700 font-black text-sm flex items-center justify-center">
+                  <div className="w-8 h-8 rounded-xl bg-bg-soft text-p-s700 font-semibold text-sm flex items-center justify-center">
                     {user?.fullName?.charAt(0).toUpperCase()}
                   </div>
-                  <span className="hidden sm:block text-xs font-bold text-n-s800 max-w-[120px] truncate">
+                  <span className="hidden sm:block text-sm font-bold text-n-s800 max-w-[120px] truncate">
                     {user?.fullName}
                   </span>
                   <ChevronDown className="w-4 h-4 text-n-s400 hidden sm:block" />
@@ -224,7 +226,7 @@ export const DashboardShell: React.FC<DashboardShellProps> = ({
           </header>
 
           {/* Main content */}
-          <main className="flex-1 p-4 sm:p-6 lg:p-8">{children}</main>
+          <main id="main-content" tabIndex={-1} className="flex-1 p-4 sm:p-6 lg:p-8">{children}</main>
         </div>
       </div>
     </AuthGuard>

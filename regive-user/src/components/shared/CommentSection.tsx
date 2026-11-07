@@ -1,5 +1,6 @@
 'use client';
 
+import { getErrorMessage } from '@/lib/errors';
 import { useTranslations } from "next-intl";
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
@@ -55,7 +56,7 @@ export const CommentSection: React.FC<CommentSectionProps> = ({ targetType, targ
       setContent('');
       message.success(translate("commentPosted_1415"));
     } catch (err: any) {
-      message.error(err.message || translate("unableToPostTheComment_1416"));
+      message.error(getErrorMessage(err, translate("unableToPostTheComment_1416")));
     } finally {
       setSubmitting(false);
     }
@@ -74,7 +75,7 @@ export const CommentSection: React.FC<CommentSectionProps> = ({ targetType, targ
         )
       );
     } catch (err: any) {
-      message.error(err.message || translate("unableToLike_1417"));
+      message.error(getErrorMessage(err, translate("unableToLike_1417")));
     } finally {
       setTogglingId(null);
     }
@@ -87,7 +88,7 @@ export const CommentSection: React.FC<CommentSectionProps> = ({ targetType, targ
       setTotal((prev) => Math.max(0, prev - 1));
       message.success(translate("commentDeleted_1418"));
     } catch (err: any) {
-      message.error(err.message || translate("unableToDeleteTheComment_1419"));
+      message.error(getErrorMessage(err, translate("unableToDeleteTheComment_1419")));
     }
   };
 
@@ -105,12 +106,12 @@ export const CommentSection: React.FC<CommentSectionProps> = ({ targetType, targ
   };
 
   return (
-    <section className="bg-white rounded-3xl p-6 sm:p-8 border border-gray-100 shadow-sm">
-      <div className="flex items-center justify-between border-b border-gray-100 pb-3 mb-5">
+    <section className="bg-white rounded-2xl p-6 sm:p-8 border border-gray-200 shadow-sm">
+      <div className="flex items-center justify-between border-b border-gray-200 pb-3 mb-5">
         <h3 className="font-bold text-gray-900 text-base flex items-center gap-2">
           <MessageCircle className="w-4 h-4 text-p-s600" />
           <span>{translate("comments_1421")}</span>
-          <span className="text-xs text-gray-400 font-medium">({total})</span>
+          <span className="text-sm text-gray-500 font-medium">({total})</span>
         </h3>
       </div>
 
@@ -162,13 +163,13 @@ export const CommentSection: React.FC<CommentSectionProps> = ({ targetType, targ
         <div className="space-y-4">
           {comments.map((comment) => (
             <div key={comment._id} className="flex items-start gap-3">
-              <div className="w-9 h-9 rounded-full bg-gradient-to-br from-p-s100 to-p-s200 text-p-s700 font-black text-sm flex items-center justify-center shrink-0">
+              <div className="w-9 h-9 rounded-full bg-bg-soft text-p-s700 font-semibold text-sm flex items-center justify-center shrink-0">
                 {authorName(comment.author).charAt(0).toUpperCase()}
               </div>
               <div className="flex-1 min-w-0">
                 <div className="flex items-center gap-2 flex-wrap">
                   <span className="font-bold text-sm text-n-s900">{authorName(comment.author)}</span>
-                  <span className="text-[11px] text-n-s400">{formatDateTime(comment.createdAt)}</span>
+                  <span className="text-sm text-n-s400">{formatDateTime(comment.createdAt)}</span>
                 </div>
                 <p className="text-sm text-n-s700 leading-relaxed mt-1 whitespace-pre-wrap break-words">
                   {comment.content}
@@ -177,8 +178,8 @@ export const CommentSection: React.FC<CommentSectionProps> = ({ targetType, targ
                   <button
                     onClick={() => handleToggleLike(comment)}
                     disabled={!user || togglingId === comment._id}
-                    className={`inline-flex items-center gap-1.5 text-xs font-semibold transition-colors cursor-pointer disabled:cursor-not-allowed disabled:opacity-60 ${
-                      comment.likedByMe ? 'text-sec-s600' : 'text-n-s500 hover:text-sec-s600'
+                    className={`inline-flex items-center gap-1.5 text-sm font-semibold transition-colors cursor-pointer disabled:cursor-not-allowed disabled:opacity-60 ${
+                      comment.likedByMe ? 'text-p-s700' : 'text-n-s500 hover:text-p-s700'
                     }`}
                   >
                     <Heart className={`w-3.5 h-3.5 ${comment.likedByMe ? 'fill-sec-s600' : ''}`} />
@@ -187,7 +188,7 @@ export const CommentSection: React.FC<CommentSectionProps> = ({ targetType, targ
                   {canDelete(comment) && (
                     <button
                       onClick={() => handleDelete(comment)}
-                      className="inline-flex items-center gap-1 text-xs font-semibold text-n-s400 hover:text-red-500 transition-colors cursor-pointer"
+                      className="inline-flex items-center gap-1 text-sm font-semibold text-n-s400 hover:text-red-500 transition-colors cursor-pointer"
                     >
                       <Trash2 className="w-3 h-3" />
                       <span>{translate("delete_1426")}</span>

@@ -8,11 +8,11 @@ export default function PolicyPage() {
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10">
       <div className="border-b border-gray-200 pb-6 text-center">
-        <h1 className="text-3xl font-black text-gray-900">{translate("policiesTermsOfOperation_1129")}</h1>
-        <p className="text-xs text-gray-400 mt-2">{translate("lastUpdatedSeptember2026_1130")}</p>
+        <h1 className="text-3xl font-semibold text-gray-900">{translate("policiesTermsOfOperation_1129")}</h1>
+        <p className="text-sm text-gray-500 mt-2">{translate("lastUpdatedSeptember2026_1130")}</p>
       </div>
 
-      <div className="space-y-8 bg-white p-8 sm:p-10 rounded-3xl border border-gray-100 shadow-sm text-sm text-gray-600 leading-relaxed">
+      <div className="space-y-8 bg-white p-8 sm:p-10 rounded-2xl border border-gray-200 shadow-sm text-sm text-gray-600 leading-relaxed">
         {/* Section 1 */}
         <section className="space-y-3">
           <h2 className="text-lg font-bold text-gray-900 flex items-center gap-2">
@@ -28,7 +28,7 @@ export default function PolicyPage() {
         {/* Section 2 */}
         <section className="space-y-3">
           <h2 className="text-lg font-bold text-gray-900 flex items-center gap-2">
-            <RefreshCw className="w-5 h-5 text-sec-s600" />
+            <RefreshCw className="w-5 h-5 text-p-s700" />
             <span>{translate("2DonatedItemAcceptancePolicy_1133")}</span>
           </h2>
           <p>

@@ -35,11 +35,9 @@ export const EmptyState: React.FC<EmptyStateProps> = ({
         }
       >
         {actionText && actionHref && (
-          <Link href={actionHref}>
-            <Button type="primary" className="bg-p-s600 hover:bg-p-s700 text-white rounded-lg">
+          <Link href={actionHref} className={["clay-btn-primary", undefined, "bg-p-s600 hover:bg-p-s700 text-white rounded-lg"].filter(Boolean).join(' ')}>
               {actionText}
-            </Button>
-          </Link>
+            </Link>
         )}
         {actionText && onAction && !actionHref && (
           <Button

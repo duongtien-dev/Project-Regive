@@ -1,5 +1,6 @@
 'use client';
 
+import { getErrorMessage } from '@/lib/errors';
 import { useTranslations } from "next-intl";
 import React, { useEffect, useState, useCallback } from 'react';
 import Link from 'next/link';
@@ -28,7 +29,7 @@ export default function MyPaymentsPage() {
       const data = await paymentService.getMyPayments();
       setPayments(data);
     } catch (err: any) {
-      setError(err.message || translate("unableToLoadPaymentHistory_763"));
+      setError(getErrorMessage(err, translate("unableToLoadPaymentHistory_763")));
     } finally {
       setLoading(false);
     }
@@ -55,7 +56,7 @@ export default function MyPaymentsPage() {
 
         {loading ? (
           <TableSkeleton rows={4} />
-        ) : payments.length === 0 ? (
+        ) : error ? null : payments.length === 0 ? (
           <EmptyState
             title={translate("noPaymentsYet_766")}
             description={translate("donationAndOrderPaymentSessionsWillAppearHere_767")}
@@ -67,7 +68,7 @@ export default function MyPaymentsPage() {
               return (
                 <div
                   key={paymentId}
-                  className="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+                  className="bg-white p-5 rounded-2xl border border-gray-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4"
                 >
                   <div className="space-y-1">
                     <div className="flex items-center gap-2">
@@ -75,40 +76,32 @@ export default function MyPaymentsPage() {
                         {p.paymentCode}
                       </span>
                       <StatusBadge type="payment" status={p.status} />
-                      <Tag color="geekblue" className="text-[10px] uppercase font-bold">
+                      <Tag color="geekblue" className="text-sm uppercase font-bold">
                         {p.purpose === 'donation' ? translate("donation_768") : translate("order_769")}
                       </Tag>
                     </div>
 
-                    <p className="text-xs text-gray-400">
+                    <p className="text-sm text-gray-500">
 
                       {translate("gateway_770")} <span className="font-medium text-gray-600">{p.provider || 'Sandbox'}</span>  {translate("created_771")} {formatDate(p.createdAt)}
                     </p>
                   </div>
 
                   <div className="flex items-center gap-4">
-                    <span className="text-lg font-black text-p-s700">
+                    <span className="text-lg font-semibold text-p-s700">
                       {formatVND(p.amount)}
                     </span>
 
                     {p.status === 'pending' ? (
-                      <Link href={`/payments/${paymentId}/checkout`}>
-                        <Button
-                          type="primary"
-                          size="small"
-                          className="bg-p-s600 rounded-lg text-xs"
-                        >
+                      <Link href={`/payments/${paymentId}/checkout`} className={["clay-btn-primary", undefined, "bg-p-s600 rounded-lg text-sm"].filter(Boolean).join(' ')}>
 
                           {translate("payNow_514")}
-                        </Button>
-                      </Link>
+                        </Link>
                     ) : (
-                      <Link href={`/payments/${paymentId}/checkout`}>
-                        <Button size="small" className="rounded-lg text-xs">
+                      <Link href={`/payments/${paymentId}/checkout`} className={["clay-btn-outline", undefined, "rounded-lg text-sm"].filter(Boolean).join(' ')}>
 
                           {translate("viewDetails_772")}
-                        </Button>
-                      </Link>
+                        </Link>
                     )}
                   </div>
                 </div>

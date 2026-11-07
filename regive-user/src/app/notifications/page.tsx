@@ -1,5 +1,6 @@
 'use client';
 
+import { getErrorMessage } from '@/lib/errors';
 import { useTranslations } from "next-intl";
 import React, { useEffect, useState, useCallback } from 'react';
 import Link from 'next/link';
@@ -28,7 +29,7 @@ export default function NotificationsPage() {
       const data = await notificationService.listMine(unreadOnly ? { unread: true } : undefined);
       setNotifications(data);
     } catch (err: any) {
-      setError(err.message || translate("unableToLoadNotifications_1012"));
+      setError(getErrorMessage(err, translate("unableToLoadNotifications_1012")));
     } finally {
       setLoading(false);
     }
@@ -94,7 +95,7 @@ export default function NotificationsPage() {
 
         {loading ? (
           <TableSkeleton rows={4} />
-        ) : notifications.length === 0 ? (
+        ) : error ? null : notifications.length === 0 ? (
           <EmptyState
             title={translate("noNewNotifications_1017")}
             description={translate("youReAllCaughtUp_1018")}
@@ -106,9 +107,9 @@ export default function NotificationsPage() {
               return (
                 <div
                   key={n._id}
-                  className={`p-4 sm:p-5 rounded-2xl border transition-all flex items-start justify-between gap-4 ${
+                  className={`p-4 sm:p-5 rounded-2xl border transition-colors flex items-start justify-between gap-4 ${
                     n.isRead
-                      ? 'bg-white border-gray-100 text-gray-700'
+                      ? 'bg-white border-gray-200 text-gray-700'
                       : 'bg-p-s50/40 border-p-s200 text-gray-900 shadow-xs'
                   }`}
                 >
@@ -118,14 +119,14 @@ export default function NotificationsPage() {
                       {!n.isRead && (
                         <span className="w-2 h-2 rounded-full bg-p-s600 shrink-0" />
                       )}
-                      <Tag color="cyan" className="text-[10px] uppercase font-bold px-1.5 py-0">
+                      <Tag color="cyan" className="text-sm uppercase font-bold px-1.5 py-0">
                         {n.type}
                       </Tag>
                     </div>
 
-                    <p className="text-xs text-gray-600 leading-relaxed">{n.message}</p>
+                    <p className="text-sm text-gray-600 leading-relaxed">{n.message}</p>
 
-                    <div className="flex items-center gap-4 text-[11px] text-gray-400 pt-1">
+                    <div className="flex items-center gap-4 text-sm text-gray-500 pt-1">
                       <span className="inline-flex items-center gap-1">
                         <Clock className="w-3 h-3" />
                         <span>{formatDateTime(n.createdAt)}</span>
@@ -148,7 +149,7 @@ export default function NotificationsPage() {
                       size="small"
                       onClick={() => handleMarkRead(n._id)}
                       title={translate("markAsRead_1019")}
-                      className="text-xs text-gray-400 hover:text-p-s600 shrink-0"
+                      className="text-sm text-gray-500 hover:text-p-s600 shrink-0"
                     >
 
                       {translate("read_1020")}

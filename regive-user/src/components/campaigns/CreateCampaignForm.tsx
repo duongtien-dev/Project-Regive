@@ -125,13 +125,13 @@ export const CreateCampaignForm: React.FC<CreateCampaignFormProps> = ({ onSucces
   };
 
   return (
-    <section className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
-      <div className="px-5 sm:px-7 py-5 border-b border-gray-100 bg-slate-50/70">
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-p-s50 text-p-s700 text-xs font-bold border border-p-s100 mb-3">
+    <section className="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden">
+      <div className="px-5 sm:px-7 py-5 border-b border-gray-200 bg-slate-50/70">
+        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-p-s50 text-p-s700 text-sm font-bold border border-p-s100 mb-3">
           <Sparkles className="w-3.5 h-3.5" />
           <span>{translate("proposeCampaign_1300")}</span>
         </div>
-        <h2 className="text-xl sm:text-2xl font-black text-gray-950">
+        <h2 className="text-xl sm:text-2xl font-semibold text-gray-950">
 
           {translate("proposeACharityCampaign_1301")}
         </h2>
@@ -152,7 +152,7 @@ export const CreateCampaignForm: React.FC<CreateCampaignFormProps> = ({ onSucces
           />
         )}
 
-        <Form
+        <Form scrollToFirstError
           form={form}
           layout="vertical"
           onFinish={handleSubmit}
@@ -250,7 +250,7 @@ export const CreateCampaignForm: React.FC<CreateCampaignFormProps> = ({ onSucces
           </Form.Item>
 
           <div className="p-4 bg-slate-50 rounded-2xl border border-slate-200/80 space-y-3 mb-6">
-            <h3 className="font-bold text-xs uppercase tracking-wider text-gray-700">
+            <h3 className="font-bold text-sm uppercase tracking-wider text-gray-700">
 
               {translate("organizerContactInformation_1327")}
             </h3>
@@ -280,11 +280,11 @@ export const CreateCampaignForm: React.FC<CreateCampaignFormProps> = ({ onSucces
 
           <div className="p-4 bg-sec-s50/60 rounded-2xl border border-sec-s100 space-y-2 mb-6">
             <div className="flex items-center justify-between gap-3">
-              <h3 className="font-bold text-xs uppercase tracking-wider text-sec-s900">
+              <h3 className="font-bold text-sm uppercase tracking-wider text-sec-s900">
 
                 {translate("requestedDonationItems_1335")}
               </h3>
-              <span className="text-[11px] text-sec-s700 whitespace-nowrap">{translate("optional_1336")}</span>
+              <span className="text-sm text-sec-s700 whitespace-nowrap">{translate("optional_1336")}</span>
             </div>
             <Form.List name="targetItems">
               {(fields, { add, remove }) => (
@@ -338,7 +338,7 @@ export const CreateCampaignForm: React.FC<CreateCampaignFormProps> = ({ onSucces
               htmlType="submit"
               loading={submitting}
               size="large"
-              className="h-12 rounded-xl bg-p-s600 hover:bg-p-s700 text-white font-bold text-sm shadow-md shadow-p-s600/20"
+              className="h-12 rounded-xl bg-p-s600 hover:bg-p-s700 text-white font-bold text-sm shadow-sm shadow-p-s600/20"
             >
 
               {translate("submitForApproval_1343")}

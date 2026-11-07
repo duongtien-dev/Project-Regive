@@ -61,7 +61,7 @@ export const CampaignQuickViewDrawer: React.FC<CampaignQuickViewDrawerProps> = (
       title={
         <div className="flex items-center justify-between pr-4">
           <div className="flex items-center gap-2">
-            <span className="text-xs font-bold uppercase tracking-wider text-p-s600 bg-p-s50 px-2.5 py-1 rounded-full">
+            <span className="text-sm font-bold uppercase tracking-wider text-p-s600 bg-p-s50 px-2.5 py-1 rounded-full">
 
               {translate("campaignQuickView_1278")}
             </span>
@@ -70,7 +70,7 @@ export const CampaignQuickViewDrawer: React.FC<CampaignQuickViewDrawerProps> = (
           <Link
             href={`/campaigns/${campaign._id}`}
             onClick={onClose}
-            className="text-xs text-p-s700 font-bold hover:underline flex items-center gap-1"
+            className="text-sm text-p-s700 font-bold hover:underline flex items-center gap-1"
           >
             <span>{translate("fullPage_1279")}</span>
             <ExternalLink className="w-3.5 h-3.5" />
@@ -91,13 +91,13 @@ export const CampaignQuickViewDrawer: React.FC<CampaignQuickViewDrawerProps> = (
               : 'linear-gradient(to tr, #024870, #0aa3d6, #18c9ff)',
           }}
         >
-          <div className="absolute top-4 right-4 bg-black/50 backdrop-blur-md px-3 py-1 rounded-full text-xs font-semibold text-white border border-white/20 flex items-center gap-1">
+          <div className="absolute top-4 right-4 bg-black/50 backdrop-blur-md px-3 py-1 rounded-full text-sm font-semibold text-white border border-white/20 flex items-center gap-1">
             <Clock className="w-3.5 h-3.5 text-p-s400" />
             {daysLeftText}
           </div>
 
           <div className="relative z-10 space-y-1.5">
-            <div className="flex items-center gap-2 text-xs text-p-s200">
+            <div className="flex items-center gap-2 text-sm text-p-s200">
               <span className="inline-flex items-center gap-1">
                 <MapPin className="w-3.5 h-3.5 text-p-s300" />
                 {campaign.location}
@@ -108,7 +108,7 @@ export const CampaignQuickViewDrawer: React.FC<CampaignQuickViewDrawerProps> = (
                 {formatDate(campaign.startDate)} — {formatDate(campaign.endDate)}
               </span>
             </div>
-            <h2 className="text-xl font-black text-white leading-snug">{campaign.title}</h2>
+            <h2 className="text-xl font-semibold text-white leading-snug">{campaign.title}</h2>
           </div>
         </div>
 
@@ -117,13 +117,13 @@ export const CampaignQuickViewDrawer: React.FC<CampaignQuickViewDrawerProps> = (
           <div className="bg-slate-50 p-5 rounded-2xl border border-slate-100 space-y-3">
             <div className="flex items-baseline justify-between">
               <div>
-                <span className="text-xs text-gray-500 block mb-0.5">{translate("donationProgress_1280")}</span>
-                <span className="text-2xl font-black text-p-s700">
+                <span className="text-sm text-gray-500 block mb-0.5">{translate("donationProgress_1280")}</span>
+                <span className="text-2xl font-semibold text-p-s700">
                   {formatVND(campaign.raisedAmount)}
                 </span>
-                <span className="text-xs text-gray-400 ml-1.5">/ {formatVND(campaign.targetAmount)}</span>
+                <span className="text-sm text-gray-500 ml-1.5">/ {formatVND(campaign.targetAmount)}</span>
               </div>
-              <span className="text-sm font-extrabold text-gray-800 bg-white px-2.5 py-1 rounded-lg border border-gray-200">
+              <span className="text-sm font-semibold text-gray-800 bg-white px-2.5 py-1 rounded-lg border border-gray-200">
                 {progress}%
               </span>
             </div>
@@ -131,10 +131,10 @@ export const CampaignQuickViewDrawer: React.FC<CampaignQuickViewDrawerProps> = (
             <Progress
               percent={progress}
               showInfo={false}
-              strokeColor={{ '0%': '#024870', '100%': '#18c9ff' }}
+              strokeColor='#024870'
             />
 
-            <div className="flex items-center justify-between text-xs text-gray-500 pt-1">
+            <div className="flex items-center justify-between text-sm text-gray-500 pt-1">
               <span className="inline-flex items-center gap-1 text-p-s700 font-semibold">
                 <Heart className="w-3.5 h-3.5 fill-p-s600" />
                 {campaign.donationCount || 0}  {translate("contributions_215")}
@@ -148,7 +148,7 @@ export const CampaignQuickViewDrawer: React.FC<CampaignQuickViewDrawerProps> = (
 
           {/* Goal & Short Description */}
           <div className="space-y-2">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-gray-400 flex items-center gap-1.5">
+            <h4 className="text-sm font-bold uppercase tracking-wider text-gray-500 flex items-center gap-1.5">
               <Sparkles className="w-3.5 h-3.5 text-p-s600" />
               <span>{translate("campaignGoal_1282")}</span>
             </h4>
@@ -159,11 +159,11 @@ export const CampaignQuickViewDrawer: React.FC<CampaignQuickViewDrawerProps> = (
 
           {/* Description Snippet */}
           <div className="space-y-2">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-gray-400">
+            <h4 className="text-sm font-bold uppercase tracking-wider text-gray-500">
 
               {translate("detailedIntroduction_1283")}
             </h4>
-            <p className="text-xs text-gray-600 leading-relaxed whitespace-pre-line bg-slate-50 p-4 rounded-xl border border-slate-100">
+            <p className="text-sm text-gray-600 leading-relaxed whitespace-pre-line bg-slate-50 p-4 rounded-xl border border-slate-100">
               {campaign.shortDescription || campaign.description}
             </p>
           </div>
@@ -171,15 +171,15 @@ export const CampaignQuickViewDrawer: React.FC<CampaignQuickViewDrawerProps> = (
           {/* Target Physical Items Needed (if any) */}
           {campaign.targetItems && campaign.targetItems.length > 0 && (
             <div className="space-y-2.5">
-              <h4 className="text-xs font-bold uppercase tracking-wider text-gray-400 flex items-center gap-1.5">
-                <Package className="w-3.5 h-3.5 text-sec-s600" />
+              <h4 className="text-sm font-bold uppercase tracking-wider text-gray-500 flex items-center gap-1.5">
+                <Package className="w-3.5 h-3.5 text-p-s700" />
                 <span>{translate("requestedDonationItems_212")}{campaign.targetItems.length})</span>
               </h4>
               <div className="space-y-2">
                 {campaign.targetItems.map((item, idx) => {
                   const itemProgress = item.targetQty ? Math.min(100, Math.round((item.receivedQty / item.targetQty) * 100)) : 0;
                   return (
-                    <div key={idx} className="p-3 bg-sec-s50/50 rounded-xl border border-sec-s100 text-xs space-y-1">
+                    <div key={idx} className="p-3 bg-sec-s50/50 rounded-xl border border-sec-s100 text-sm space-y-1">
                       <div className="flex justify-between font-bold text-gray-800">
                         <span>{item.name}</span>
                         <span className="text-sec-s800">
@@ -196,11 +196,11 @@ export const CampaignQuickViewDrawer: React.FC<CampaignQuickViewDrawerProps> = (
 
           {/* Organizer & Contact Info */}
           <div className="space-y-2">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-gray-400 flex items-center gap-1.5">
+            <h4 className="text-sm font-bold uppercase tracking-wider text-gray-500 flex items-center gap-1.5">
               <Building className="w-3.5 h-3.5 text-indigo-600" />
               <span>{translate("organizerContact_1284")}</span>
             </h4>
-            <div className="bg-slate-50 p-4 rounded-xl border border-slate-100 text-xs space-y-1.5 text-gray-700">
+            <div className="bg-slate-50 p-4 rounded-xl border border-slate-100 text-sm space-y-1.5 text-gray-700">
               <p className="font-bold text-gray-900">{campaign.organization || translate("regiveManagementTeam_192")}</p>
               {campaign.contactInfo?.representative && (
                 <p><strong>{translate("representative_1285")}</strong> {campaign.contactInfo.representative}</p>
@@ -223,11 +223,11 @@ export const CampaignQuickViewDrawer: React.FC<CampaignQuickViewDrawerProps> = (
           {/* Volunteer Conditions */}
           {campaign.volunteerConditions && (
             <div className="space-y-2">
-              <h4 className="text-xs font-bold uppercase tracking-wider text-gray-400 flex items-center gap-1.5">
+              <h4 className="text-sm font-bold uppercase tracking-wider text-gray-500 flex items-center gap-1.5">
                 <HandHeart className="w-3.5 h-3.5 text-sky-600" />
                 <span>{translate("volunteerRequirements_1287")}</span>
               </h4>
-              <p className="text-xs text-sky-950 bg-sky-50/70 p-3.5 rounded-xl border border-sky-100 leading-relaxed">
+              <p className="text-sm text-sky-950 bg-sky-50/70 p-3.5 rounded-xl border border-sky-100 leading-relaxed">
                 {campaign.volunteerConditions}
               </p>
             </div>
@@ -236,14 +236,14 @@ export const CampaignQuickViewDrawer: React.FC<CampaignQuickViewDrawerProps> = (
           {/* Recent Activity snippet */}
           {campaign.activities && campaign.activities.length > 0 && (
             <div className="space-y-2">
-              <h4 className="text-xs font-bold uppercase tracking-wider text-gray-400 flex items-center gap-1.5">
+              <h4 className="text-sm font-bold uppercase tracking-wider text-gray-500 flex items-center gap-1.5">
                 <Camera className="w-3.5 h-3.5 text-p-s600" />
                 <span>{translate("latestActivities_1288")}{campaign.activities.length})</span>
               </h4>
-              <div className="p-3.5 bg-slate-50 rounded-xl border border-slate-100 space-y-1 text-xs">
+              <div className="p-3.5 bg-slate-50 rounded-xl border border-slate-100 space-y-1 text-sm">
                 <div className="flex justify-between items-center font-bold text-gray-800">
                   <span>{campaign.activities[0].title}</span>
-                  <span className="text-[10px] text-gray-400">
+                  <span className="text-sm text-gray-500">
                     {campaign.activities[0].date ? formatDate(campaign.activities[0].date) : ''}
                   </span>
                 </div>
@@ -256,7 +256,7 @@ export const CampaignQuickViewDrawer: React.FC<CampaignQuickViewDrawerProps> = (
           {campaign.tags && campaign.tags.length > 0 && (
             <div className="flex flex-wrap gap-1.5 pt-2">
               {campaign.tags.map((tag, i) => (
-                <Tag key={i} className="text-xs px-2.5 py-0.5 rounded-md border-0 bg-gray-100 text-gray-700">
+                <Tag key={i} className="text-sm px-2.5 py-0.5 rounded-md border-0 bg-gray-100 text-gray-700">
                   #{tag}
                 </Tag>
               ))}
@@ -274,21 +274,16 @@ export const CampaignQuickViewDrawer: React.FC<CampaignQuickViewDrawerProps> = (
             onClose();
             if (onOpenDonateMoney) onOpenDonateMoney(campaign);
           }}
-          className="flex-1 h-11 rounded-xl bg-p-s600 hover:bg-p-s700 text-white font-bold text-xs shadow-md shadow-p-s600/20"
+          className="flex-1 h-11 rounded-xl bg-p-s600 hover:bg-p-s700 text-white font-bold text-sm shadow-sm shadow-p-s600/20"
         >
 
           {translate("donateMoney_169")}
         </Button>
 
-        <Link href={`/campaigns/${campaign._id}/donate-product`} onClick={onClose} className="flex-1">
-          <Button
-            icon={<Package className="w-4 h-4 text-sec-s600" />}
-            className="w-full h-11 rounded-xl border-sec-s200 text-sec-s800 font-bold text-xs bg-sec-s50 hover:bg-sec-s100"
-          >
+        <Link href={`/campaigns/${campaign._id}/donate-product`} onClick={onClose} className={["clay-btn-outline", "flex-1", "w-full h-11 rounded-xl border-sec-s200 text-sec-s800 font-bold text-sm bg-sec-s50 hover:bg-sec-s100"].filter(Boolean).join(' ')}>{<Package className="w-4 h-4 text-p-s700" />}
 
             {translate("donateGoods_1289")}
-          </Button>
-        </Link>
+          </Link>
 
         <Button
           icon={<HandHeart className="w-4 h-4 text-sky-600" />}
@@ -296,7 +291,7 @@ export const CampaignQuickViewDrawer: React.FC<CampaignQuickViewDrawerProps> = (
             onClose();
             if (onOpenVolunteer) onOpenVolunteer(campaign);
           }}
-          className="flex-1 h-11 rounded-xl border-sky-200 text-sky-800 font-bold text-xs bg-sky-50 hover:bg-sky-100"
+          className="flex-1 h-11 rounded-xl border-sky-200 text-sky-800 font-bold text-sm bg-sky-50 hover:bg-sky-100"
         >
 
           {translate("volunteer_1290")}

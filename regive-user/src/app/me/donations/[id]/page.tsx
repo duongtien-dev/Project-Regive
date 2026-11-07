@@ -249,12 +249,10 @@ export default function DonationDetailPage() {
             description={error || translate("donationDetailsNotFound_554")}
             className="rounded-2xl"
           />
-          <Link href="/me/donations">
-            <Button icon={<ArrowLeft className="w-4 h-4" />} className="rounded-xl">
+          <Link href="/me/donations" className={["clay-btn-outline", undefined, "rounded-xl"].filter(Boolean).join(' ')}>{<ArrowLeft className="w-4 h-4" />}
 
               {translate("backToDonationHistory_555")}
-            </Button>
-          </Link>
+            </Link>
         </div>
       </DashboardLayout>
     );
@@ -271,26 +269,26 @@ export default function DonationDetailPage() {
       />
 
       {/* ── HERO ── */}
-      <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-p-s800 via-p-s700 to-p-s500 text-white shadow-xl shadow-p-s800/20">
+      <section className="relative overflow-hidden rounded-2xl bg-p-s800 text-white shadow-sm shadow-p-s800/20">
         <div className="absolute -right-16 -top-16 w-56 h-56 rounded-full bg-white/10 blur-2xl" />
         <div className="absolute -left-10 bottom-0 w-40 h-40 rounded-full bg-sec-s400/20 blur-2xl" />
 
         <div className="relative p-6 sm:p-8 grid gap-6 lg:grid-cols-[1.5fr_1fr] lg:items-center">
           <div className="space-y-3 min-w-0">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider bg-white/15 border border-white/25 rounded-full px-2.5 py-1">
+              <span className="inline-flex items-center gap-1.5 text-sm font-bold uppercase tracking-wider bg-white/15 border border-white/25 rounded-full px-2.5 py-1">
                 {isProduct ? <Package className="w-3.5 h-3.5" /> : <Heart className="w-3.5 h-3.5" />}
                 {isProduct ? translate("donateItems_170") : translate("moneyDonation_557")}
               </span>
               {donation.isAnonymous && (
-                <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider bg-white/15 border border-white/25 rounded-full px-2.5 py-1">
+                <span className="inline-flex items-center gap-1.5 text-sm font-bold uppercase tracking-wider bg-white/15 border border-white/25 rounded-full px-2.5 py-1">
                   <ShieldCheck className="w-3.5 h-3.5" />  {translate("anonymous_165")}
                 </span>
               )}
               <StatusBadge type="donation" status={donation.status} />
             </div>
 
-            <h1 className="text-2xl sm:text-3xl font-black leading-tight break-words">
+            <h1 className="text-2xl sm:text-3xl font-semibold leading-tight break-words">
               {isProduct ? productInfo?.name || translate("donatedItems_558") : translate("campaignContribution_559")}
             </h1>
 
@@ -300,7 +298,7 @@ export default function DonationDetailPage() {
                 : donation.note || translate("thankYouForSupportingThisCampaign_561")}
             </p>
 
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-white/75">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-white/75">
               <span className="inline-flex items-center gap-1.5">
                 <Calendar className="w-3.5 h-3.5" /> {formatDateTime(donation.createdAt)}
               </span>
@@ -318,12 +316,12 @@ export default function DonationDetailPage() {
 
           <div className="rounded-2xl bg-white/10 border border-white/20 backdrop-blur-sm p-5 space-y-4">
             <div>
-              <p className="text-[11px] font-bold uppercase tracking-wider text-white/70">
+              <p className="text-sm font-bold uppercase tracking-wider text-white/70">
                 {isProduct ? translate("estimatedValue_562") : translate("donationAmount_563")}
               </p>
-              <p className="text-3xl font-black mt-1 break-words">{formatVND(displayValue)}</p>
+              <p className="text-3xl font-semibold mt-1 break-words">{formatVND(displayValue)}</p>
               {isProduct && (
-                <p className="text-xs text-white/70 mt-1">
+                <p className="text-sm text-white/70 mt-1">
 
                   {translate("quantity_89")} {productInfo?.quantity || 1} ·{' '}
                   {PRODUCT_CATEGORY_LABELS[productInfo?.category || ''] || translate("uncategorized_564")}
@@ -344,20 +342,14 @@ export default function DonationDetailPage() {
                 </Button>
               )}
               {campaign?._id && (
-                <Link href={`/campaigns/${campaign._id}`} className="block">
-                  <Button
-                    size="large"
-                    icon={<ExternalLink className="w-4 h-4" />}
-                    className="w-full h-11 rounded-xl bg-transparent !text-p-s800 !border-white/40 hover:!border-white font-bold"
-                  >
+                <Link href={`/campaigns/${campaign._id}`} className={["clay-btn-outline", "block", "w-full h-11 rounded-xl bg-transparent !text-p-s800 !border-white/40 hover:!border-white font-bold"].filter(Boolean).join(' ')}>{<ExternalLink className="w-4 h-4" />}
 
                     {translate("viewCampaign_566")}
-                  </Button>
-                </Link>
+                  </Link>
               )}
             </div>
 
-            <p className="text-[11px] text-white/60 leading-relaxed flex items-start gap-1.5">
+            <p className="text-sm text-white/60 leading-relaxed flex items-start gap-1.5">
               <ShieldCheck className="w-3.5 h-3.5 mt-0.5 shrink-0" />
 
               {translate("allDonationsAreRecordedInRegiveSTransparencyLedger_567")}
@@ -425,7 +417,7 @@ export default function DonationDetailPage() {
               {isProduct ? (
                 productInfo?.name || '—'
               ) : (
-                <span className="text-base font-black text-p-s700">
+                <span className="text-base font-semibold text-p-s700">
                   {formatVND(donation.amount)}
                 </span>
               )}
@@ -464,7 +456,7 @@ export default function DonationDetailPage() {
               subtitle={translate("informationYouProvidedWithYourItemDonation_591")}
               icon={<Package className="w-4 h-4" />}
               extra={
-                <span className="text-[11px] font-bold text-sec-s700 bg-sec-s50 border border-sec-s200 rounded-full px-2.5 py-1">
+                <span className="text-sm font-bold text-sec-s700 bg-sec-s50 border border-sec-s200 rounded-full px-2.5 py-1">
                   {productInfo?.quantity || 1}  {translate("items_329")}
                 </span>
               }
@@ -503,7 +495,7 @@ export default function DonationDetailPage() {
               <InfoRow
                 label={translate("estimatedValue_562")}
                 value={
-                  <span className="text-base font-black text-sec-s700">
+                  <span className="text-base font-semibold text-sec-s700">
                     {formatVND(productInfo?.estimatedValue || 0)}
                   </span>
                 }
@@ -528,23 +520,17 @@ export default function DonationDetailPage() {
             icon={<Heart className="w-4 h-4" />}
             extra={
               campaign?._id ? (
-                <Link href={`/campaigns/${campaign._id}`}>
-                  <Button
-                    size="small"
-                    icon={<ExternalLink className="w-3.5 h-3.5" />}
-                    className="rounded-lg text-xs"
-                  >
+                <Link href={`/campaigns/${campaign._id}`} className={["clay-btn-outline", undefined, "rounded-lg text-sm"].filter(Boolean).join(' ')}>{<ExternalLink className="w-3.5 h-3.5" />}
 
                     {translate("openCampaign_600")}
-                  </Button>
-                </Link>
+                  </Link>
               ) : undefined
             }
           >
             {campaign ? (
               <div className="space-y-4">
                 <div className="flex gap-4">
-                  <div className="w-24 h-24 rounded-2xl overflow-hidden bg-gray-100 border border-gray-100 shrink-0">
+                  <div className="w-24 h-24 rounded-2xl overflow-hidden bg-gray-100 border border-gray-200 shrink-0">
                     {campaign.bannerImage ? (
                       <img
                         src={campaign.bannerImage}
@@ -562,17 +548,17 @@ export default function DonationDetailPage() {
                     <div className="flex flex-wrap items-center gap-2">
                       <StatusBadge type="campaign" status={campaign.status} />
                       {campaign._id && (
-                        <span className="text-[11px] text-gray-400 font-mono">
+                        <span className="text-sm text-gray-500 font-mono">
                           #{campaign._id.slice(-6)}
                         </span>
                       )}
                     </div>
-                    <h3 className="text-base font-black text-gray-900 leading-snug">
+                    <h3 className="text-base font-semibold text-gray-900 leading-snug">
                       {campaign.title}
                     </h3>
                     {campaign.location && (
-                      <p className="text-xs text-gray-500 inline-flex items-center gap-1">
-                        <MapPin className="w-3.5 h-3.5 text-gray-400" /> {campaign.location}
+                      <p className="text-sm text-gray-500 inline-flex items-center gap-1">
+                        <MapPin className="w-3.5 h-3.5 text-gray-500" /> {campaign.location}
                       </p>
                     )}
                   </div>
@@ -586,7 +572,7 @@ export default function DonationDetailPage() {
                       currentLabel={translate("raised_204")}
                       targetLabel={translate("goal_602", { value1: formatVND(campaign.targetAmount) })}
                       suffix={
-                        <span className="text-[11px] text-gray-500 font-semibold">
+                        <span className="text-sm text-gray-500 font-semibold">
 
                           {translate("yourContributionHasBeenAddedToTheProgress_603")}
                         </span>
@@ -594,8 +580,8 @@ export default function DonationDetailPage() {
                     />
                   </div>
                 ) : (
-                  <div className="rounded-2xl border border-gray-100 bg-gray-50/60 p-4 text-xs text-gray-500 flex items-start gap-2">
-                    <Info className="w-4 h-4 text-gray-400 mt-0.5 shrink-0" />
+                  <div className="rounded-2xl border border-gray-200 bg-gray-50/60 p-4 text-sm text-gray-500 flex items-start gap-2">
+                    <Info className="w-4 h-4 text-gray-500 mt-0.5 shrink-0" />
 
                     {translate("thisCampaignHasNotPublishedADetailedFundraisingGoal_604")}
                   </div>
@@ -622,7 +608,7 @@ export default function DonationDetailPage() {
                 <Info className="w-4 h-4 text-sky-600 mt-0.5 shrink-0" />
                 <div className="space-y-1">
                   <p className="font-bold">{translate("itemDonationsDoNotRequireOnlinePayment_608")}</p>
-                  <p className="text-xs leading-relaxed text-sky-800">
+                  <p className="text-sm leading-relaxed text-sky-800">
 
                     {translate("regiveSReceivingTeamWillUseYourContactDetails_609")}
                   </p>
@@ -637,7 +623,7 @@ export default function DonationDetailPage() {
                   <InfoRow
                     label={translate("amount_582")}
                     value={
-                      <span className="text-base font-black text-p-s700">
+                      <span className="text-base font-semibold text-p-s700">
                         {formatVND(payment.amount)}
                       </span>
                     }
@@ -655,18 +641,10 @@ export default function DonationDetailPage() {
                 </div>
 
                 {payment.status === 'pending' && paymentId && (
-                  <Link href={`/payments/${paymentId}/checkout`} className="block">
-                    <Button
-                      type="primary"
-                      block
-                      size="large"
-                      icon={<CreditCard className="w-4 h-4" />}
-                      className="rounded-xl"
-                    >
+                  <Link href={`/payments/${paymentId}/checkout`} className={["clay-btn-primary", "block", "rounded-xl"].filter(Boolean).join(' ')}>{<CreditCard className="w-4 h-4" />}
 
                       {translate("continueToPayment_565")}
-                    </Button>
-                  </Link>
+                    </Link>
                 )}
 
                 {payment.status === 'success' && (
@@ -743,7 +721,7 @@ export default function DonationDetailPage() {
             {processedBy ? (
               <div className="space-y-3">
                 <div className="flex items-center gap-3 rounded-2xl bg-p-s50/60 border border-p-s100 p-4">
-                  <div className="w-11 h-11 rounded-full bg-white border border-p-s200 text-p-s700 font-black flex items-center justify-center shrink-0">
+                  <div className="w-11 h-11 rounded-full bg-white border border-p-s200 text-p-s700 font-semibold flex items-center justify-center shrink-0">
                     {(processedBy.fullName || 'R').charAt(0).toUpperCase()}
                   </div>
                   <div className="min-w-0">
@@ -751,7 +729,7 @@ export default function DonationDetailPage() {
                       {processedBy.fullName || translate("regiveStaff_630")}
                     </p>
                     {processedBy.email && (
-                      <p className="text-[11px] text-gray-500 truncate">{processedBy.email}</p>
+                      <p className="text-sm text-gray-500 truncate">{processedBy.email}</p>
                     )}
                   </div>
                 </div>
@@ -778,7 +756,7 @@ export default function DonationDetailPage() {
             subtitle={translate("regiveIsHereToSupportYou_637")}
             icon={<Sparkles className="w-4 h-4" />}
           >
-            <ul className="space-y-3 text-xs text-gray-600 leading-relaxed">
+            <ul className="space-y-3 text-sm text-gray-600 leading-relaxed">
               <li className="flex items-start gap-2">
                 <CheckCircle2 className="w-4 h-4 text-p-s600 mt-0.5 shrink-0" />
 
@@ -790,56 +768,44 @@ export default function DonationDetailPage() {
                 {translate("ifTheStatusHasNotUpdatedWithin24Hours_639")}
               </li>
               <li className="flex items-start gap-2">
-                <XCircle className="w-4 h-4 text-gray-400 mt-0.5 shrink-0" />
+                <XCircle className="w-4 h-4 text-gray-500 mt-0.5 shrink-0" />
 
                 {translate("doNotShareTransactionIdsOrPaymentInformationWith_640")}
               </li>
             </ul>
 
             <div className="pt-4 space-y-2">
-              <Link href="/support/new" className="block">
-                <Button block icon={<Heart className="w-4 h-4" />} className="rounded-xl">
+              <Link href="/support/new" className={["clay-btn-outline", "block", "rounded-xl"].filter(Boolean).join(' ')}>{<Heart className="w-4 h-4" />}
 
                   {translate("submitASupportRequest_641")}
-                </Button>
-              </Link>
-              <Link href="/faq" className="block">
-                <Button block icon={<Info className="w-4 h-4" />} className="rounded-xl">
+                </Link>
+              <Link href="/faq" className={["clay-btn-outline", "block", "rounded-xl"].filter(Boolean).join(' ')}>{<Info className="w-4 h-4" />}
 
                   {translate("frequentlyAskedQuestions_642")}
-                </Button>
-              </Link>
+                </Link>
             </div>
           </DetailSection>
         </div>
       </div>
 
       {/* ── THANH ĐIỀU HƯỚNG CUỐI TRANG ── */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-3xl border border-gray-100 bg-white p-4 shadow-sm">
-        <p className="text-xs text-gray-500 flex items-center gap-2 flex-wrap">
-          <Hash className="w-3.5 h-3.5 text-gray-400" />
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-2xl border border-gray-200 bg-white p-4 shadow-sm">
+        <p className="text-sm text-gray-500 flex items-center gap-2 flex-wrap">
+          <Hash className="w-3.5 h-3.5 text-gray-500" />
 
           {translate("reference_643")}
           <span className="font-mono font-bold text-gray-800">#{referenceCode}</span>
         </p>
         <div className="flex flex-wrap gap-2">
-          <Link href="/me/donations">
-            <Button icon={<ArrowLeft className="w-4 h-4" />} className="rounded-xl">
+          <Link href="/me/donations" className={["clay-btn-outline", undefined, "rounded-xl"].filter(Boolean).join(' ')}>{<ArrowLeft className="w-4 h-4" />}
 
               {translate("backToDonations_644")}
-            </Button>
-          </Link>
+            </Link>
           {campaign?._id && (
-            <Link href={`/campaigns/${campaign._id}`}>
-              <Button
-                type="primary"
-                icon={<ExternalLink className="w-4 h-4" />}
-                className="rounded-xl"
-              >
+            <Link href={`/campaigns/${campaign._id}`} className={["clay-btn-primary", undefined, "rounded-xl"].filter(Boolean).join(' ')}>{<ExternalLink className="w-4 h-4" />}
 
                 {translate("viewCampaign_566")}
-              </Button>
-            </Link>
+              </Link>
           )}
         </div>
       </div>

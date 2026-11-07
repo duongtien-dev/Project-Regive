@@ -77,15 +77,18 @@ export default function FAQPage() {
         <div className="w-12 h-12 mx-auto rounded-2xl bg-p-s100 text-p-s700 flex items-center justify-center mb-2">
           <HelpCircle className="w-6 h-6" />
         </div>
-        <h1 className="text-3xl font-black text-gray-900">{translate("frequentlyAskedQuestionsFaq_270")}</h1>
+        <h1 className="text-3xl font-semibold text-gray-900">{translate("frequentlyAskedQuestionsFaq_270")}</h1>
         <p className="text-sm text-gray-500 max-w-lg mx-auto">
 
           {translate("answersToCommonQuestionsAboutDonationsVolunteeringAndReceiving_271")}
         </p>
       </div>
 
-      <div className="bg-white rounded-3xl p-6 sm:p-8 border border-gray-100 shadow-sm">
-        <Collapse
+      <div className="bg-white rounded-2xl p-6 sm:p-8 border border-gray-200 shadow-sm">
+        <section id="support" className="scroll-mt-24 bg-white rounded-2xl border border-n-s200 p-5 mb-6">
+          <h2 className="text-xl">{translate('uxNeedSupport')}</h2>
+          <p className="mt-3 text-n-s600">{translate('uxSupportGuidance')}</p>
+        </section><Collapse
           defaultActiveKey={['1', '2']}
           items={faqItems}
           bordered={false}

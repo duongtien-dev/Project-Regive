@@ -2,11 +2,11 @@
 import { useTranslations } from "next-intl";
 import React, { useEffect, useState, useMemo, useCallback } from 'react';
 import Link from 'next/link';
+import { useUrlFilters } from '@/hooks/useUrlFilters';
 import { Select, Button, Alert } from 'antd';
 import {
   RefreshCw,
   Plus,
-  Sparkles,
 } from 'lucide-react';
 import { campaignService } from '@/services/campaignService';
 import { Campaign } from '@/types';
@@ -17,11 +17,9 @@ import { SearchInput } from '@/components/shared/SearchInput';
 import { CampaignQuickViewDrawer } from '@/components/campaigns/CampaignQuickViewDrawer';
 import { QuickDonateModal } from '@/components/campaigns/QuickDonateModal';
 import { QuickVolunteerModal } from '@/components/campaigns/QuickVolunteerModal';
-import { useLocalizedFormat } from "@/i18n/useLocalizedFormat";
 
 
 export default function CampaignsPage() {
-  const { formatVND } = useLocalizedFormat();
   const translate = useTranslations("ui");
   const CAUSE_CATEGORIES = [
     { id: 'all', label: translate("allCampaigns_19") },
@@ -38,11 +36,12 @@ export default function CampaignsPage() {
   const [error, setError] = useState<string | null>(null);
 
   // Filters & Search
-  const [searchQuery, setSearchQuery] = useState('');
-  const [selectedCategory, setSelectedCategory] = useState<string>('all');
-  const [locationFilter, setLocationFilter] = useState<string>('all');
-  const [statusFilter, setStatusFilter] = useState<string>('all');
-  const [sortBy, setSortBy] = useState<string>('newest');
+  const [filters, updateFilters] = useUrlFilters({"searchQuery":"","selectedCategory":"all","locationFilter":"all","statusFilter":"all","sortBy":"newest"});
+  const { searchQuery, selectedCategory, locationFilter, statusFilter, sortBy } = filters;
+
+
+
+
 
   // Modals & Drawers state
   const [quickViewCampaign, setQuickViewCampaign] = useState<Campaign | null>(null);
@@ -56,8 +55,8 @@ export default function CampaignsPage() {
       // Luôn chỉ lấy chiến dịch đang hoạt động cho trang công khai
       const data = await campaignService.listPublic({ status: 'active' });
       setCampaigns(data);
-    } catch (err: any) {
-      setError(err.message || translate("unableToLoadCampaigns_26"));
+    } catch {
+      setError(translate('uxRetryDescription'));
     } finally {
       setLoading(false);
     }
@@ -74,11 +73,6 @@ export default function CampaignsPage() {
       if (c.location) locSet.add(c.location);
     });
     return Array.from(locSet);
-  }, [campaigns]);
-
-  // Aggregates
-  const totalRaised = useMemo(() => {
-    return campaigns.reduce((sum, c) => sum + (c.raisedAmount || 0), 0);
   }, [campaigns]);
 
   // Filter and sort logic
@@ -122,61 +116,21 @@ export default function CampaignsPage() {
   }, [campaigns, searchQuery, selectedCategory, locationFilter, statusFilter, sortBy]);
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
-      {/* Page Header with Action Button & Live Stats */}
-      <div className="bg-gradient-to-r from-p-s100 via-sec-s50 to-i-s50 rounded-3xl p-8 sm:p-10 shadow-md relative overflow-hidden border-2 border-p-s200/30">
-        <div className="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-          <div className="space-y-2 max-w-2xl">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-p-s100 text-p-s700 text-xs font-bold border border-p-s200">
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>{translate("regiveCircularGivingPlatform_27")}</span>
-            </div>
-            <h1 className="text-3xl sm:text-4xl font-black text-n-s900 tracking-tight">
-
-              {translate("charityCampaigns_28")}
-            </h1>
-            <p className="text-n-s500 text-sm leading-relaxed">
-
-              {translate("discoverAndSupportFundraisingItemDonationAndVolunteerInitiatives_29")}
-            </p>
-          </div>
-
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full sm:w-auto">
-            <Link
-              href="/campaigns/create"
-              className="inline-flex h-12 items-center justify-center gap-2 px-6 rounded-2xl bg-p-s500 hover:bg-p-s400 text-white font-bold text-sm shadow-md border-0 transition-colors"
-            >
-              <Plus className="w-4 h-4" />
-              <span>{translate("proposeACampaign_30")}</span>
-            </Link>
-          </div>
-        </div>
-
-        {/* Live Aggregates Strip */}
-        <div className="mt-8 pt-6 border-t border-p-s200/40 grid grid-cols-2 sm:grid-cols-3 gap-4 text-xs">
-          <div>
-            <span className="text-n-s400 block mb-0.5">{translate("activeFundraisingCampaigns_31")}</span>
-            <strong className="text-p-s700 text-lg font-black">{campaigns.length}  {translate("projects_32")}</strong>
-          </div>
-          <div>
-            <span className="text-n-s400 block mb-0.5">{translate("totalContributions_33")}</span>
-            <strong className="text-p-s700 text-lg font-black">{formatVND(totalRaised)}</strong>
-          </div>
-          <div className="col-span-2 sm:col-span-1">
-            <span className="text-n-s400 block mb-0.5">{translate("inspectionProcess_34")}</span>
-            <strong className="text-p-s700 text-lg font-black">{translate("100Transparent_35")}</strong>
-          </div>
-        </div>
-      </div>
+    <div id="campaign-results" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
+      <header className="flex flex-wrap items-start justify-between gap-4">
+        <div><h1 className="text-3xl sm:text-4xl font-semibold text-n-s900">{translate('charityCampaigns_28')}</h1><p className="mt-3 text-n-s600 max-w-2xl">{translate('discoverAndSupportFundraisingItemDonationAndVolunteerInitiatives_29')}</p></div>
+        <Link href="/campaigns/create" className="clay-btn-outline"><Plus className="w-4 h-4" aria-hidden="true" />{translate('proposeACampaign_30')}</Link>
+      </header>
 
       {/* Cause Category Pills Bar */}
       <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none">
         {CAUSE_CATEGORIES.map((cat) => (
           <button
+            aria-pressed={selectedCategory === cat.id}
             key={cat.id}
             type="button"
-            onClick={() => setSelectedCategory(cat.id)}
-            className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all border ${selectedCategory === cat.id
+            onClick={() => updateFilters({ selectedCategory: cat.id })}
+            className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm sm:text-sm font-bold whitespace-nowrap transition-colors border ${selectedCategory === cat.id
                 ? 'bg-p-s700 border-p-s700 text-white shadow-sm'
                 : 'bg-white border-gray-200 text-gray-700 hover:border-gray-300 hover:bg-gray-50'
               }`}
@@ -187,19 +141,20 @@ export default function CampaignsPage() {
       </div>
 
       {/* Search & Multifaceted Filter Bar */}
-      <div className="bg-white p-4 sm:p-5 rounded-2xl border border-gray-100 shadow-sm flex flex-col lg:flex-row gap-3 items-stretch lg:items-center justify-between">
+      <div className="bg-white p-4 sm:p-5 rounded-2xl border border-gray-200 shadow-sm flex flex-col lg:flex-row gap-3 items-stretch lg:items-center justify-between">
         <div className="flex-1">
           <SearchInput
             placeholder={translate("searchByCampaignGoalOrganizationOrLocation_36")}
             value={searchQuery}
-            onChange={setSearchQuery}
+            onChange={value => updateFilters({ searchQuery: value })}
           />
         </div>
 
         <div className="flex flex-wrap sm:flex-nowrap gap-2.5 items-center">
           <Select
+            aria-label={translate('allLocations_37')}
             value={locationFilter}
-            onChange={setLocationFilter}
+            onChange={value => updateFilters({ locationFilter: value })}
             size="large"
             className="min-w-[140px]"
             options={[
@@ -209,20 +164,22 @@ export default function CampaignsPage() {
           />
 
           <Select
+            aria-label={translate('allStatuses_38')}
             value={statusFilter}
-            onChange={setStatusFilter}
+            onChange={value => updateFilters({ statusFilter: value })}
             size="large"
             className="min-w-[130px]"
             options={[
               { label: translate("allStatuses_38"), value: 'all' },
               { label: translate("active_39"), value: 'active' },
-              { label: translate("completed_40"), value: 'closed' },
+
             ]}
           />
 
           <Select
+            aria-label={translate('newest_41')}
             value={sortBy}
-            onChange={setSortBy}
+            onChange={value => updateFilters({ sortBy: value })}
             size="large"
             className="min-w-[160px]"
             options={[
@@ -239,6 +196,7 @@ export default function CampaignsPage() {
             size="large"
             className="rounded-xl"
             title={translate("refreshData_45")}
+            aria-label={translate("refreshData_45")}
           />
         </div>
       </div>
@@ -262,17 +220,17 @@ export default function CampaignsPage() {
       {/* Campaigns Grid */}
       {loading ? (
         <CardSkeleton count={6} />
-      ) : filteredCampaigns.length === 0 ? (
+      ) : error ? null : filteredCampaigns.length === 0 ? (
         <EmptyState
           title={translate("noMatchingCampaigns_48")}
           description={translate("tryChangingYourSearchOrClearingTheCategoryFilters_49")}
           actionText={translate("resetFilters_50")}
           onAction={() => {
-            setSearchQuery('');
-            setSelectedCategory('all');
-            setLocationFilter('all');
-            setStatusFilter('all');
-            setSortBy('newest');
+            updateFilters({ searchQuery: '' });
+            updateFilters({ selectedCategory: 'all' });
+            updateFilters({ locationFilter: 'all' });
+            updateFilters({ statusFilter: 'all' });
+            updateFilters({ sortBy: 'newest' });
           }}
         />
       ) : (

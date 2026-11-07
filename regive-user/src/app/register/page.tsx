@@ -1,20 +1,29 @@
 'use client';
 
+import { getErrorMessage } from '@/lib/errors';
+import { getLocalRedirect } from '@/lib/navigation';
 import { useTranslations } from "next-intl";
-import React, { useState } from 'react';
-import { useRouter } from 'next/navigation';
+import React, { Suspense, useState } from 'react';
+import { useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
-import { Form, Input, InputNumber, Button, Radio, Alert, message } from 'antd';
-import { Heart, Lock, Mail, User, Phone, MapPin, Users } from 'lucide-react';
+import { Form, Input, Button, Radio, Alert, message } from 'antd';
+import { Heart, Lock, Mail, User, Phone, MapPin } from 'lucide-react';
 import { useAuthStore } from '@/store/useAuthStore';
 import { Role } from '@/types';
 
 export default function RegisterPage() {
+  return <Suspense><RegisterForm /></Suspense>;
+}
+
+function RegisterForm() {
   const translate = useTranslations("ui");
 
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const needsSupport = searchParams.get('intent') === 'support';
+  const requestedRedirect = searchParams.get('redirect');
   const { register } = useAuthStore();
-  const [role, setRole] = useState<Role>('USER');
+  const [role, setRole] = useState<Role>(needsSupport ? 'BENEFICIARY' : 'USER');
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -33,9 +42,9 @@ export default function RegisterPage() {
       });
 
       message.success(translate("accountCreatedSuccessfully_1155"));
-      router.push('/me/dashboard');
+      router.push(getLocalRedirect(requestedRedirect, role === 'BENEFICIARY' && needsSupport ? '/support/new' : '/me/dashboard'));
     } catch (err: any) {
-      setError(err.message || translate("accountRegistrationFailed_1156"));
+      setError(getErrorMessage(err, translate("accountRegistrationFailed_1156")));
     } finally {
       setSubmitting(false);
     }
@@ -43,19 +52,19 @@ export default function RegisterPage() {
 
   return (
     <div className="min-h-[85vh] flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-lg w-full space-y-8 bg-white p-8 sm:p-10 rounded-3xl border border-gray-100 shadow-xl">
+      <div className="max-w-lg w-full space-y-8 bg-white p-8 sm:p-10 rounded-2xl border border-gray-200 shadow-sm">
         {/* Header */}
         <div className="text-center">
           <Link href="/" className="inline-flex items-center gap-2">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-p-s600 to-sec-s500 flex items-center justify-center text-white shadow-md">
+            <div className="w-10 h-10 rounded-xl bg-p-s600 flex items-center justify-center text-white shadow-sm">
               <Heart className="w-5 h-5 fill-white" />
             </div>
-            <span className="text-2xl font-black text-gray-900">
+            <span className="text-2xl font-semibold text-gray-900">
               Re<span className="text-p-s600">Give</span>
             </span>
           </Link>
-          <h2 className="mt-4 text-2xl font-black text-gray-900">{translate("createAnAccount_1157")}</h2>
-          <p className="mt-1 text-xs text-gray-500">
+          <h2 className="mt-4 text-2xl font-semibold text-gray-900">{translate("createAnAccount_1157")}</h2>
+          <p className="mt-1 text-sm text-gray-500">
 
             {translate("chooseYourRoleAndHelpBuildACaringCommunity_1158")}
           </p>
@@ -64,8 +73,8 @@ export default function RegisterPage() {
         {error && <Alert message={translate("registrationError_1159")} description={error} type="error" showIcon />}
 
         {/* Role Selector Card */}
-        <div className="bg-slate-50 p-3.5 rounded-2xl border border-gray-100">
-          <label className="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">
+        <div className="bg-slate-50 p-3.5 rounded-2xl border border-gray-200">
+          <label className="block text-sm font-bold text-gray-700 uppercase tracking-wider mb-2">
 
             {translate("iAmJoiningAs_1160")}
           </label>
@@ -76,10 +85,10 @@ export default function RegisterPage() {
           >
             <Radio.Button
               value="USER"
-              className="!h-auto !py-3 !px-4 !rounded-xl !border-gray-200 text-center"
+              className={`!h-auto !py-3 !px-4 !rounded-xl text-center ${role === 'USER' ? '!border-p-s500 !bg-p-s50 ring-1 ring-p-s500' : '!border-gray-200 !bg-white'}`}
             >
-              <span className="block font-bold text-gray-900 text-sm">{translate("member_1161")}</span>
-              <span className="text-[11px] text-gray-400 block mt-0.5">
+              <span className="block font-bold text-gray-900 text-sm">{translate('uxWantContribute')}</span>
+              <span className="text-sm text-gray-500 block mt-0.5">
 
                 {translate("donateVolunteerAndShop_1162")}
               </span>
@@ -87,10 +96,10 @@ export default function RegisterPage() {
 
             <Radio.Button
               value="BENEFICIARY"
-              className="!h-auto !py-3 !px-4 !rounded-xl !border-gray-200 text-center"
+              className={`!h-auto !py-3 !px-4 !rounded-xl text-center ${role === 'BENEFICIARY' ? '!border-p-s500 !bg-p-s50 ring-1 ring-p-s500' : '!border-gray-200 !bg-white'}`}
             >
-              <span className="block font-bold text-gray-900 text-sm">{translate("beneficiaries_206")}</span>
-              <span className="text-[11px] text-gray-400 block mt-0.5">
+              <span className="block font-bold text-gray-900 text-sm">{translate('uxWantSupport')}</span>
+              <span className="text-sm text-gray-500 block mt-0.5">
 
                 {translate("requestAndReceiveSupport_1163")}
               </span>
@@ -98,14 +107,15 @@ export default function RegisterPage() {
           </Radio.Group>
         </div>
 
-        <Form layout="vertical" onFinish={handleSubmit} requiredMark="optional" className="space-y-4">
+        <Form layout="vertical" scrollToFirstError onFinish={handleSubmit} requiredMark="optional" className="space-y-4">
           <Form.Item
             label={translate("fullName_1148")}
             name="fullName"
             rules={[{ required: true, message: translate("pleaseEnterYourFullName_1149") }]}
           >
             <Input
-              prefix={<User className="w-4 h-4 text-gray-400 mr-1" />}
+              autoComplete="name"
+              prefix={<User className="w-4 h-4 text-gray-500 mr-1" />}
               placeholder={translate("yourFullName_1164")}
               size="large"
               className="!rounded-xl"
@@ -121,7 +131,8 @@ export default function RegisterPage() {
             ]}
           >
             <Input
-              prefix={<Mail className="w-4 h-4 text-gray-400 mr-1" />}
+              type="email" autoComplete="email" spellCheck={false}
+              prefix={<Mail className="w-4 h-4 text-gray-500 mr-1" />}
               placeholder="example@regive.vn"
               size="large"
               className="!rounded-xl"
@@ -137,7 +148,8 @@ export default function RegisterPage() {
             ]}
           >
             <Input.Password
-              prefix={<Lock className="w-4 h-4 text-gray-400 mr-1" />}
+              autoComplete="new-password"
+              prefix={<Lock className="w-4 h-4 text-gray-500 mr-1" />}
               placeholder={translate("atLeast6Characters_1166")}
               size="large"
               className="!rounded-xl"
@@ -147,7 +159,8 @@ export default function RegisterPage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <Form.Item label={translate("phoneNumber_722")} name="phone">
               <Input
-                prefix={<Phone className="w-4 h-4 text-gray-400 mr-1" />}
+                type="tel" autoComplete="tel"
+                prefix={<Phone className="w-4 h-4 text-gray-500 mr-1" />}
                 placeholder="09xxxxxxxx"
                 size="large"
                 className="!rounded-xl"
@@ -156,7 +169,8 @@ export default function RegisterPage() {
 
             <Form.Item label={translate("address_1167")} name="address">
               <Input
-                prefix={<MapPin className="w-4 h-4 text-gray-400 mr-1" />}
+                autoComplete="street-address"
+                prefix={<MapPin className="w-4 h-4 text-gray-500 mr-1" />}
                 placeholder={translate("provinceCity_1168")}
                 size="large"
                 className="!rounded-xl"
@@ -170,7 +184,7 @@ export default function RegisterPage() {
               htmlType="submit"
               loading={submitting}
               size="large"
-              className="w-full h-12 rounded-xl bg-p-s600 hover:bg-p-s700 text-white font-bold text-sm shadow-md shadow-p-s600/20"
+              className="w-full h-12 rounded-xl bg-p-s600 hover:bg-p-s700 text-white font-bold text-sm shadow-sm shadow-p-s600/20"
             >
 
               {translate("createAccount_1169")}
@@ -178,10 +192,10 @@ export default function RegisterPage() {
           </div>
         </Form>
 
-        <div className="text-center text-xs text-gray-500 pt-2 border-t border-gray-100">
+        <div className="text-center text-sm text-gray-500 pt-2 border-t border-gray-200">
 
           {translate("alreadyHaveAnAccount_1170")}{' '}
-          <Link href="/login" className="font-bold text-p-s600 hover:text-p-s700">
+          <Link href={`/login?redirect=${encodeURIComponent(getLocalRedirect(requestedRedirect, needsSupport ? '/support/new' : '/me/dashboard'))}`} className="font-bold text-p-s600 hover:text-p-s700">
 
             {translate("signInNow_1171")}
           </Link>

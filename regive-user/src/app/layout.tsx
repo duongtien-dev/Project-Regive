@@ -31,7 +31,8 @@ export default function RootLayout({
 
   return (
     <html lang={locale} className={`${beVietnamPro.variable} h-full antialiased`}>
-      <body className="min-h-dvh flex flex-col bg-n-s50 text-n-s900">
+      <head><style>{'@layer theme, base, antd, components, utilities;'}</style></head>
+      <body className="min-h-dvh flex flex-col bg-bg-main text-n-s800">
         <AntdRegistry>
           <NextIntlClientProvider>
             <Providers>

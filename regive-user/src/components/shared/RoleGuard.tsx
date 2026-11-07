@@ -34,12 +34,10 @@ export const RoleGuard: React.FC<RoleGuardProps> = ({
           title={fallbackTitle}
           subTitle={fallbackMessage}
           extra={
-            <Link href="/">
-              <Button type="primary" className="bg-p-s600">
+            <Link href="/" className={["clay-btn-primary", undefined, "bg-p-s600"].filter(Boolean).join(' ')}>
 
                 {translate("backToHome_1105")}
-              </Button>
-            </Link>
+              </Link>
           }
         />
       </div>

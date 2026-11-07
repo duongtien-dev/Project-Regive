@@ -1,5 +1,6 @@
 'use client';
 
+import { getErrorMessage } from '@/lib/errors';
 import { useTranslations } from "next-intl";
 import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
@@ -54,7 +55,7 @@ export const QuickVolunteerModal: React.FC<QuickVolunteerModalProps> = ({
       message.success(translate("volunteerRegistrationSubmitted_229"));
       if (onSuccess) onSuccess();
     } catch (err: any) {
-      setError(err.message || translate("registrationFailed_230"));
+      setError(getErrorMessage(err, translate("registrationFailed_230")));
     } finally {
       setSubmitting(false);
     }
@@ -69,13 +70,13 @@ export const QuickVolunteerModal: React.FC<QuickVolunteerModalProps> = ({
   return (
     <Modal
       title={
-        <div className="flex items-center gap-2 pb-2 border-b border-gray-100">
+        <div className="flex items-center gap-2 pb-2 border-b border-gray-200">
           <div className="w-8 h-8 rounded-full bg-sky-100 flex items-center justify-center text-sky-600">
             <HandHeart className="w-4 h-4" />
           </div>
           <div>
             <h3 className="font-bold text-base text-gray-900">{translate("quickVolunteerRegistration_1367")}</h3>
-            <p className="text-xs text-gray-500 font-normal truncate max-w-sm">
+            <p className="text-sm text-gray-500 font-normal truncate max-w-sm">
 
               {translate("campaign_239")} <span className="font-semibold text-gray-800">{campaign.title}</span>
             </p>
@@ -95,7 +96,7 @@ export const QuickVolunteerModal: React.FC<QuickVolunteerModalProps> = ({
             status="success"
             title={translate("registrationSuccessful_1368")}
             subTitle={
-              <div className="text-xs text-gray-600 space-y-2 mt-1">
+              <div className="text-sm text-gray-600 space-y-2 mt-1">
                 <p>
 
                   {translate("yourVolunteerApplicationForCampaign_1369")}{' '}
@@ -124,7 +125,7 @@ export const QuickVolunteerModal: React.FC<QuickVolunteerModalProps> = ({
             <VerifyEmailNotice />
 
             {campaign.volunteerConditions && (
-              <div className="bg-amber-50 border border-amber-200/80 p-3.5 rounded-xl flex items-start gap-2.5 text-xs text-amber-900">
+              <div className="bg-amber-50 border border-amber-200/80 p-3.5 rounded-xl flex items-start gap-2.5 text-sm text-amber-900">
                 <Info className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
                 <div>
                   <strong className="block font-bold mb-0.5">{translate("organizerRequirements_1372")}</strong>
@@ -135,7 +136,7 @@ export const QuickVolunteerModal: React.FC<QuickVolunteerModalProps> = ({
 
             {error && <Alert message={translate("error_59")} description={error} type="error" showIcon />}
 
-            <Form layout="vertical" onFinish={handleSubmit} requiredMark="optional">
+            <Form scrollToFirstError layout="vertical" onFinish={handleSubmit} requiredMark="optional">
               <Form.Item
                 label={translate("yourSkillsOrStrengths_240")}
                 name="skills"
@@ -165,7 +166,7 @@ export const QuickVolunteerModal: React.FC<QuickVolunteerModalProps> = ({
                 htmlType="submit"
                 loading={submitting}
                 size="large"
-                className="w-full h-12 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-sm shadow-md shadow-sky-600/20"
+                className="w-full h-12 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-sm shadow-sm shadow-sky-600/20"
               >
 
                 {translate("confirmRegistration_246")}

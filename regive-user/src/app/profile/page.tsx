@@ -1,5 +1,6 @@
 'use client';
 
+import { getErrorMessage } from '@/lib/errors';
 import { useTranslations } from "next-intl";
 import React, { useState } from 'react';
 import { Form, Input, InputNumber, Button, Alert, message, Card } from 'antd';
@@ -37,7 +38,7 @@ export default function ProfilePage() {
       await updateProfile(payload);
       message.success(translate("profileUpdatedSuccessfully_1139"));
     } catch (err: any) {
-      setError(err.message || translate("updateFailed_1140"));
+      setError(getErrorMessage(err, translate("updateFailed_1140")));
     } finally {
       setSubmitting(false);
     }
@@ -48,28 +49,28 @@ export default function ProfilePage() {
       title={translate("accountSettings_1141")}
       subtitle={translate("manageAndUpdateYourPersonalInformation_1142")}
     >
-      <div className="bg-white rounded-3xl p-6 sm:p-8 border border-gray-100 shadow-sm space-y-6">
+      <div className="bg-white rounded-2xl p-6 sm:p-8 border border-gray-200 shadow-sm space-y-6">
         {error && <Alert message={translate("updateError_1143")} description={error} type="error" showIcon />}
 
         {/* Basic account status info */}
-        <div className="p-4 rounded-2xl bg-slate-50 border border-slate-100 flex flex-wrap items-center justify-between gap-4 text-xs">
+        <div className="p-4 rounded-2xl bg-slate-50 border border-slate-100 flex flex-wrap items-center justify-between gap-4 text-sm">
           <div>
-            <span className="text-gray-400 block">{translate("registeredEmail_1144")}</span>
+            <span className="text-gray-500 block">{translate("registeredEmail_1144")}</span>
             <span className="font-semibold text-gray-800 text-sm">{user?.email}</span>
           </div>
           <div>
-            <span className="text-gray-400 block">{translate("role_1145")}</span>
+            <span className="text-gray-500 block">{translate("role_1145")}</span>
             <span className="inline-block font-bold px-2 py-0.5 rounded bg-p-s100 text-p-s800">
               {user?.role === 'BENEFICIARY' ? translate("beneficiaries_206") : translate("regiveMember_1146")}
             </span>
           </div>
           <div>
-            <span className="text-gray-400 block">{translate("joinedOn_1147")}</span>
+            <span className="text-gray-500 block">{translate("joinedOn_1147")}</span>
             <span className="font-semibold text-gray-700">{formatDate(user?.createdAt)}</span>
           </div>
         </div>
 
-        <Form
+        <Form scrollToFirstError
           layout="vertical"
           onFinish={handleUpdate}
           initialValues={{
@@ -87,22 +88,22 @@ export default function ProfilePage() {
             name="fullName"
             rules={[{ required: true, message: translate("pleaseEnterYourFullName_1149") }]}
           >
-            <Input prefix={<User className="w-4 h-4 text-gray-400 mr-1" />} size="large" className="!rounded-xl" />
+            <Input prefix={<User className="w-4 h-4 text-gray-500 mr-1" />} size="large" className="!rounded-xl" />
           </Form.Item>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <Form.Item label={translate("phoneNumber_722")} name="phone">
-              <Input prefix={<Phone className="w-4 h-4 text-gray-400 mr-1" />} size="large" className="!rounded-xl" />
+              <Input prefix={<Phone className="w-4 h-4 text-gray-500 mr-1" />} size="large" className="!rounded-xl" />
             </Form.Item>
 
             <Form.Item label={translate("contactAddress_859")} name="address">
-              <Input prefix={<MapPin className="w-4 h-4 text-gray-400 mr-1" />} size="large" className="!rounded-xl" />
+              <Input prefix={<MapPin className="w-4 h-4 text-gray-500 mr-1" />} size="large" className="!rounded-xl" />
             </Form.Item>
           </div>
 
           {/* Beneficiary specific fields */}
           {user?.role === 'BENEFICIARY' && (
-            <div className="pt-4 border-t border-gray-100 space-y-4">
+            <div className="pt-4 border-t border-gray-200 space-y-4">
               <h4 className="font-bold text-gray-900 text-sm flex items-center gap-1.5">
                 <Users className="w-4 h-4 text-p-s600" />
                 <span>{translate("beneficiaryCircumstances_1150")}</span>
@@ -129,7 +130,7 @@ export default function ProfilePage() {
               loading={submitting}
               icon={<Save className="w-4 h-4" />}
               size="large"
-              className="px-8 rounded-xl bg-p-s600 hover:bg-p-s700 text-white font-bold text-sm shadow-md shadow-p-s600/20"
+              className="px-8 rounded-xl bg-p-s600 hover:bg-p-s700 text-white font-bold text-sm shadow-sm shadow-p-s600/20"
             >
 
               {translate("saveChanges_1154")}

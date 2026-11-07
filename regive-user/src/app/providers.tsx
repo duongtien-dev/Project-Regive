@@ -1,6 +1,7 @@
 "use client";
 
 import { App, ConfigProvider, theme } from "antd";
+import { StyleProvider } from "@ant-design/cssinjs";
 import enUS from "antd/locale/en_US";
 import viVN from "antd/locale/vi_VN";
 import { useLocale } from "next-intl";
@@ -19,36 +20,47 @@ export function Providers({ children }: ProvidersProps) {
   }, [locale]);
 
   return (
-    <ConfigProvider
-      locale={locale === "vi" ? viVN : enUS}
-      theme={{
-        algorithm: theme.defaultAlgorithm,
-        token: {
-          colorPrimary: "#024870",
-          colorInfo: "#0aa3d6",
-          borderRadius: 10,
-          fontFamily: "var(--font-be-vietnam-pro), -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
-        },
-        components: {
-          Button: {
-            controlHeight: 40,
+    <StyleProvider layer>
+      <ConfigProvider
+        locale={locale === "vi" ? viVN : enUS}
+        theme={{
+          algorithm: theme.defaultAlgorithm,
+          token: {
+            colorPrimary: "#024870",
+            colorInfo: "#024870",
+            colorLink: "#024870",
+            colorLinkHover: "#013a5c",
+            colorText: "#1e293b",
+            colorTextSecondary: "#475569",
+            colorBorder: "#94a3b8",
+            fontSize: 16,
+            controlHeight: 44,
             borderRadius: 10,
+            fontFamily: "var(--font-be-vietnam-pro), -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
           },
-          Card: {
-            borderRadiusLG: 16,
+          components: {
+            Button: {
+              controlHeight: 44,
+              primaryShadow: "none",
+              defaultShadow: "none",
+              borderRadius: 10,
+            },
+            Card: {
+              borderRadiusLG: 16,
+            },
+            Input: {
+              controlHeight: 44,
+              borderRadius: 10,
+            },
+            Select: {
+              controlHeight: 44,
+              borderRadius: 10,
+            },
           },
-          Input: {
-            controlHeight: 42,
-            borderRadius: 10,
-          },
-          Select: {
-            controlHeight: 42,
-            borderRadius: 10,
-          },
-        },
-      }}
-    >
-      <App>{children}</App>
-    </ConfigProvider>
+        }}
+      >
+        <App>{children}</App>
+      </ConfigProvider>
+    </StyleProvider>
   );
 }

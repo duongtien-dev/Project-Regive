@@ -1,5 +1,6 @@
 'use client';
 
+import { getErrorMessage } from '@/lib/errors';
 import { useTranslations } from "next-intl";
 import React, { useState, Suspense } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
@@ -31,7 +32,7 @@ function ResetPasswordForm() {
       setSuccess(true);
       message.success(translate("passwordResetSuccessfully_1173"));
     } catch (err: any) {
-      setError(err.message || translate("somethingWentWrongPleaseTryAgain_272"));
+      setError(getErrorMessage(err, translate("somethingWentWrongPleaseTryAgain_272")));
     } finally {
       setSubmitting(false);
     }
@@ -46,12 +47,10 @@ function ResetPasswordForm() {
           type="error"
           showIcon
         />
-        <Link href="/forgot-password">
-          <Button type="primary" className="rounded-xl bg-p-s600">
+        <Link href="/forgot-password" className={["clay-btn-primary", undefined, "rounded-xl bg-p-s600"].filter(Boolean).join(' ')}>
 
             {translate("requestANewPasswordReset_1176")}
-          </Button>
-        </Link>
+          </Link>
       </div>
     );
   }
@@ -84,7 +83,7 @@ function ResetPasswordForm() {
     <>
       {error && <Alert message={translate("error_59")} description={error} type="error" showIcon />}
 
-      <Form layout="vertical" onFinish={handleSubmit} requiredMark={false} className="space-y-4">
+      <Form scrollToFirstError layout="vertical" onFinish={handleSubmit} requiredMark={false} className="space-y-4">
         <Form.Item
           label={translate("newPassword_1178")}
           name="newPassword"
@@ -94,7 +93,7 @@ function ResetPasswordForm() {
           ]}
         >
           <Input.Password
-            prefix={<Lock className="w-4 h-4 text-gray-400 mr-1" />}
+            prefix={<Lock className="w-4 h-4 text-gray-500 mr-1" />}
             placeholder={translate("atLeast6Characters_1166")}
             size="large"
             className="!rounded-xl"
@@ -118,7 +117,7 @@ function ResetPasswordForm() {
           ]}
         >
           <Input.Password
-            prefix={<Lock className="w-4 h-4 text-gray-400 mr-1" />}
+            prefix={<Lock className="w-4 h-4 text-gray-500 mr-1" />}
             placeholder={translate("reEnterYourNewPassword_1184")}
             size="large"
             className="!rounded-xl"
@@ -131,7 +130,7 @@ function ResetPasswordForm() {
             htmlType="submit"
             loading={submitting}
             size="large"
-            className="w-full h-12 rounded-xl bg-p-s600 hover:bg-p-s700 text-white font-bold text-sm shadow-md shadow-p-s600/20"
+            className="w-full h-12 rounded-xl bg-p-s600 hover:bg-p-s700 text-white font-bold text-sm shadow-sm shadow-p-s600/20"
           >
 
             {translate("resetPassword_1185")}
@@ -139,7 +138,7 @@ function ResetPasswordForm() {
         </div>
       </Form>
 
-      <div className="text-center text-xs text-gray-500 pt-2 border-t border-gray-100">
+      <div className="text-center text-sm text-gray-500 pt-2 border-t border-gray-200">
         <Link href="/login" className="font-bold text-p-s600 hover:text-p-s700 inline-flex items-center gap-1">
           <ArrowLeft className="w-3 h-3" />
 
@@ -155,19 +154,19 @@ export default function ResetPasswordPage() {
 
   return (
     <div className="min-h-[80vh] flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-md w-full space-y-8 bg-white p-8 sm:p-10 rounded-3xl border border-gray-100 shadow-xl">
+      <div className="max-w-md w-full space-y-8 bg-white p-8 sm:p-10 rounded-2xl border border-gray-200 shadow-sm">
         {/* Header */}
         <div className="text-center">
           <Link href="/" className="inline-flex items-center gap-2">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-p-s600 to-sec-s500 flex items-center justify-center text-white shadow-md">
+            <div className="w-10 h-10 rounded-xl bg-p-s600 flex items-center justify-center text-white shadow-sm">
               <Heart className="w-5 h-5 fill-white" />
             </div>
-            <span className="text-2xl font-black text-gray-900">
+            <span className="text-2xl font-semibold text-gray-900">
               Re<span className="text-p-s600">Give</span>
             </span>
           </Link>
-          <h2 className="mt-4 text-2xl font-black text-gray-900">{translate("resetPassword_1186")}</h2>
-          <p className="mt-1 text-xs text-gray-500">
+          <h2 className="mt-4 text-2xl font-semibold text-gray-900">{translate("resetPassword_1186")}</h2>
+          <p className="mt-1 text-sm text-gray-500">
 
             {translate("createANewPasswordForYourRegiveAccount_1187")}
           </p>

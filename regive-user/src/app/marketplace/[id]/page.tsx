@@ -1,5 +1,6 @@
 'use client';
 
+import { getErrorMessage } from '@/lib/errors';
 import { useTranslations } from "next-intl";
 import React, { useEffect, useState } from 'react';
 import { useParams, useRouter } from 'next/navigation';
@@ -82,7 +83,7 @@ export default function ProductDetailPage() {
         }
         setRelatedProducts(allProducts.filter((p) => p._id !== id).slice(0, 4));
       } catch (err: any) {
-        setError(err.message || translate("productNotFound_332"));
+        setError(getErrorMessage(err, translate("productNotFound_332")));
       } finally {
         setLoading(false);
       }
@@ -126,7 +127,7 @@ export default function ProductDetailPage() {
       const paymentId = payment.id || payment._id;
       window.location.href = payment.checkoutUrl || `/payments/${paymentId}/checkout`;
     } catch (err: any) {
-      setOrderError(err.message || translate("unableToPlaceYourOrder_335"));
+      setOrderError(getErrorMessage(err, translate("unableToPlaceYourOrder_335")));
     } finally {
       setPlacingOrder(false);
     }
@@ -168,7 +169,7 @@ export default function ProductDetailPage() {
 
   // Donation story details fallback
   const donorDisplayName =
-    product.donationStory?.donorName ||
+    (product.donationStory?.isAnonymous || (typeof product.donation === 'object' && product.donation?.isAnonymous)) ? translate('anonymousDonor_163') : product.donationStory?.donorName ||
     (typeof product.donation === 'object' && product.donation?.donor && !product.donation?.isAnonymous
       ? typeof product.donation.donor === 'object'
         ? product.donation.donor.fullName
@@ -180,19 +181,19 @@ export default function ProductDetailPage() {
   const donorMessageText =
     product.donationStory?.donorMessage ||
     (typeof product.donation === 'object' && product.donation?.note) ||
-    translate("thisGiftWasDonatedToShareKindnessAndEncouragement_340");
+    translate('uxNotProvided');
 
   const intakeLocationText =
     product.donationStory?.intakeLocation ||
     product.storageLocation ||
-    translate("regiveCentralReceivingCoordinationStation_341");
+    translate('uxNotProvided');
 
   // Quality score & inspection — chỉ dùng dữ liệu kiểm định thật, không bịa điểm mặc định
   const inspectionScore = product.inspectionReport?.score;
   const inspectorName =
     product.inspectionReport?.inspectorName ||
     (typeof product.reviewedBy === 'object' ? product.reviewedBy?.fullName : null);
-  const inspectedDate = product.inspectionReport?.inspectedAt || product.reviewedAt || product.createdAt;
+  const inspectedDate = product.inspectionReport?.inspectedAt || product.reviewedAt;
 
   // Tabs items definition
   const tabItems = [
@@ -287,7 +288,7 @@ export default function ProductDetailPage() {
           {/* Full Detailed Description */}
           <div>
             <h4 className="font-bold text-gray-900 text-sm mb-2">{translate("detailedDescriptionFromRegive_354")}</h4>
-            <div className="prose max-w-none text-gray-700 bg-white p-5 rounded-2xl border border-gray-100 leading-relaxed whitespace-pre-line text-sm">
+            <div className="prose max-w-none text-gray-700 bg-white p-5 rounded-2xl border border-gray-200 leading-relaxed whitespace-pre-line text-sm">
               {product.description ||
                 translate("thisDonatedItemHasBeenInspectedAndApprovedFor_355")}
             </div>
@@ -307,25 +308,25 @@ export default function ProductDetailPage() {
       children: (
         <div className="space-y-6 pt-3">
           {/* Quality Rating Overview Header */}
-          <div className="bg-gradient-to-r from-p-s50 via-sec-s50 to-p-s50 rounded-2xl p-5 border border-p-s200/80 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div className="bg-bg-soft rounded-2xl p-5 border border-p-s200/80 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
             <div className="space-y-1">
               <div className="flex items-center gap-2">
                 <Award className="w-5 h-5 text-p-s700" />
-                <span className="font-black text-p-s950 text-base">{translate("regiveQualityShieldCertificate_357")}</span>
+                <span className="font-semibold text-p-s950 text-base">{translate("regiveQualityShieldCertificate_357")}</span>
               </div>
-              <p className="text-xs text-p-s800">
+              <p className="text-sm text-p-s800">
 
                 {translate("independentlyInspectedAndCrossCheckedByRegiveSpecialistsWith_358")}
               </p>
             </div>
             <div className="flex items-center gap-3 bg-white/90 px-4 py-2.5 rounded-2xl border border-p-s200 shadow-sm shrink-0">
               <div className="text-right">
-                <span className="text-[10px] uppercase font-bold text-gray-400 block">{translate("assessmentScore_359")}</span>
-                <span className="text-xs font-semibold text-p-s800">
-                  {inspectionScore != null ? translate("aStandard_360") : translate("notScoredYet_361")}
+                <span className="text-sm uppercase font-bold text-gray-500 block">{translate("assessmentScore_359")}</span>
+                <span className="text-sm font-semibold text-p-s800">
+                  {inspectionScore != null ? translate('uxRecordedScore') : translate("notScoredYet_361")}
                 </span>
               </div>
-              <span className="text-2xl font-black text-p-s700">
+              <span className="text-2xl font-semibold text-p-s700">
                 {inspectionScore != null ? `${inspectionScore}/10` : '—'}
               </span>
             </div>
@@ -333,44 +334,44 @@ export default function ProductDetailPage() {
 
           {/* Inspection Breakdown */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
-            <div className="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm space-y-2">
-              <span className="text-xs font-bold text-gray-500 uppercase tracking-wide flex items-center gap-1.5">
+            <div className="bg-white p-5 rounded-2xl border border-gray-200 shadow-sm space-y-2">
+              <span className="text-sm font-bold text-gray-500 uppercase tracking-wide flex items-center gap-1.5">
                 <CheckCircle2 className="w-4 h-4 text-p-s600" />
 
                 {translate("wearActualAppearance_362")}
               </span>
-              <p className="text-gray-700 text-xs leading-relaxed">
+              <p className="text-gray-700 text-sm leading-relaxed">
                 {product.inspectionReport?.conditionDetails ||
                   translate("awaitingADetailedInspectionReportFromRegive_363")}
               </p>
             </div>
 
-            <div className="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm space-y-2">
-              <span className="text-xs font-bold text-gray-500 uppercase tracking-wide flex items-center gap-1.5">
+            <div className="bg-white p-5 rounded-2xl border border-gray-200 shadow-sm space-y-2">
+              <span className="text-sm font-bold text-gray-500 uppercase tracking-wide flex items-center gap-1.5">
                 <CheckCircle2 className="w-4 h-4 text-p-s600" />
 
                 {translate("functionalityUsabilityCheck_364")}
               </span>
-              <p className="text-gray-700 text-xs leading-relaxed">
+              <p className="text-gray-700 text-sm leading-relaxed">
                 {product.inspectionReport?.functionalityStatus ||
                   translate("awaitingFunctionalityTestResultsFromRegive_365")}
               </p>
             </div>
 
-            <div className="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm space-y-2">
-              <span className="text-xs font-bold text-gray-500 uppercase tracking-wide flex items-center gap-1.5">
-                <Sparkles className="w-4 h-4 text-sec-s600" />
+            <div className="bg-white p-5 rounded-2xl border border-gray-200 shadow-sm space-y-2">
+              <span className="text-sm font-bold text-gray-500 uppercase tracking-wide flex items-center gap-1.5">
+                <Sparkles className="w-4 h-4 text-p-s700" />
 
                 {translate("cleaningDisinfectionProcess_366")}
               </span>
-              <p className="text-gray-700 text-xs leading-relaxed">
+              <p className="text-gray-700 text-sm leading-relaxed">
                 {product.inspectionReport?.sanitizationStatus ||
                   translate("awaitingCleaningAndDisinfectionDetailsFromRegive_367")}
               </p>
             </div>
 
-            <div className="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm space-y-2">
-              <span className="text-xs font-bold text-gray-500 uppercase tracking-wide flex items-center gap-1.5">
+            <div className="bg-white p-5 rounded-2xl border border-gray-200 shadow-sm space-y-2">
+              <span className="text-sm font-bold text-gray-500 uppercase tracking-wide flex items-center gap-1.5">
                 <Box className="w-4 h-4 text-amber-600" />
 
                 {translate("includedAccessories_368")}
@@ -378,15 +379,15 @@ export default function ProductDetailPage() {
               {product.inspectionReport?.accessoriesIncluded && product.inspectionReport.accessoriesIncluded.length > 0 ? (
                 <div className="flex flex-wrap gap-1.5 pt-1">
                   {product.inspectionReport.accessoriesIncluded.map((acc, i) => (
-                    <Tag key={i} color="default" className="text-xs rounded-lg px-2.5 py-0.5 m-0 border-gray-200">
+                    <Tag key={i} color="default" className="text-sm rounded-lg px-2.5 py-0.5 m-0 border-gray-200">
                       + {acc}
                     </Tag>
                   ))}
                 </div>
               ) : (
-                <p className="text-xs text-gray-500">
+                <p className="text-sm text-gray-500">
                 {product.inspectionReport
-                  ? translate("allStandardAccessoriesListedInTheDescriptionAreIncluded_369")
+                  ? translate('uxNotProvided')
                   : translate("awaitingTheAccessoriesList_370")}
               </p>
               )}
@@ -398,32 +399,30 @@ export default function ProductDetailPage() {
             <div className="p-5 rounded-2xl bg-sec-s50/70 border border-sec-s200 space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2 font-bold text-sec-s950 text-sm">
-                  <Sparkles className="w-4 h-4 text-sec-s600" />
+                  <Sparkles className="w-4 h-4 text-p-s700" />
                   <span>{translate("transparentAiAssessmentValuation_371")}</span>
                 </div>
-                <Tag color="cyan" className="text-xs font-bold px-3 py-1 rounded-full m-0 border-0">
+                <Tag color="cyan" className="text-sm font-bold px-3 py-1 rounded-full m-0 border-0">
 
-                  {translate("aiConfidence_372")} {Math.round((product.latestAiAssessment.suggestion?.confidence || 0.95) * 100)}%
+                  {translate("aiConfidence_372")} {product.latestAiAssessment.suggestion?.confidence != null ? `${Math.round(product.latestAiAssessment.suggestion.confidence * 100)}%` : translate('uxNotProvided')}
                 </Tag>
               </div>
 
-              <p className="text-xs text-sec-s900/90 leading-relaxed">
+              <p className="text-sm text-sec-s900/90 leading-relaxed">
                 {product.latestAiAssessment.suggestion?.rationale ||
                   product.latestAiAssessment.finalDecision?.rationale ||
-                  translate("aiAnalyzedTheItemSPhotosBrandAndSpecifications_373", { value1: formatVND(
-                    product.price
-                  ) })}
+                  translate('uxNotProvided')}
               </p>
 
-              <div className="pt-2 flex items-center justify-between text-[11px] text-sec-s800 border-t border-sec-s200/60">
-                <span>{translate("algorithmProvider_374")} {product.latestAiAssessment.provider || 'Gemini 1.5 Pro Vision'}</span>
-                <span>{translate("statusApprovedAndListed_375")}</span>
+              <div className="pt-2 flex items-center justify-between text-sm text-sec-s800 border-t border-sec-s200/60">
+                <span>{translate('uxAiNotice')}</span>
+
               </div>
             </div>
           )}
 
           {/* Inspector Sign-off info */}
-          <div className="flex flex-wrap items-center justify-between text-xs text-gray-500 bg-slate-50 p-4 rounded-xl border border-slate-100">
+          <div className="flex flex-wrap items-center justify-between text-sm text-gray-500 bg-slate-50 p-4 rounded-xl border border-slate-100">
               {inspectorName ? (
                 <span className="flex items-center gap-1.5">
                   <UserCheck className="w-4 h-4 text-p-s600" />
@@ -438,7 +437,7 @@ export default function ProductDetailPage() {
                 </span>
               )}
             <span className="flex items-center gap-1.5">
-              <Calendar className="w-4 h-4 text-gray-400" />
+              <Calendar className="w-4 h-4 text-gray-500" />
 
               {translate("inspectionDate_378")} {formatDate(inspectedDate)}
             </span>
@@ -457,14 +456,14 @@ export default function ProductDetailPage() {
       ),
       children: (
         <div className="space-y-6 pt-3">
-          <div className="bg-gradient-to-br from-rose-50/80 via-pink-50/40 to-white p-6 rounded-3xl border border-rose-100 shadow-sm space-y-4">
+          <div className="bg-bg-soft p-6 rounded-2xl border border-rose-100 shadow-sm space-y-4">
             <div className="flex items-center gap-3">
-              <div className="w-12 h-12 rounded-2xl bg-rose-100 flex items-center justify-center text-rose-600 font-black text-lg">
+              <div className="w-12 h-12 rounded-2xl bg-rose-100 flex items-center justify-center text-rose-600 font-semibold text-lg">
                 ❤️
               </div>
               <div>
-                <span className="text-xs text-rose-700 font-bold uppercase tracking-wider block">{translate("donatedBy_380")}</span>
-                <h4 className="text-base font-extrabold text-gray-900">{donorDisplayName}</h4>
+                <span className="text-sm text-rose-700 font-bold uppercase tracking-wider block">{translate("donatedBy_380")}</span>
+                <h4 className="text-base font-semibold text-gray-900">{donorDisplayName}</h4>
               </div>
             </div>
 
@@ -474,7 +473,7 @@ export default function ProductDetailPage() {
               <span className="text-3xl text-rose-300 font-serif absolute -bottom-4 right-3 select-none">”</span>
             </blockquote>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-gray-600 pt-2 border-t border-rose-100/80">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-gray-600 pt-2 border-t border-rose-100/80">
               <div className="flex items-center gap-2">
                 <MapPin className="w-4 h-4 text-rose-500 shrink-0" />
                 <span>{translate("receivingStation_381")} {intakeLocationText}</span>
@@ -507,9 +506,7 @@ export default function ProductDetailPage() {
             </div>
             <p className="text-sm text-p-s900 leading-relaxed font-medium">
               {product.charityImpact?.directBenefit ||
-                translate("allOfYourPurchaseGoesDirectlyToReliefFunds_385", { value1: formatVND(
-                  product.price
-                ) })}
+                translate('uxNotProvided')}
             </p>
           </div>
 
@@ -521,26 +518,26 @@ export default function ProductDetailPage() {
               {translate("positiveEnvironmentalImpactCircularEconomy_386")}
             </h4>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-center">
-              <div className="bg-white p-4 rounded-2xl border border-gray-100 shadow-sm space-y-1">
-                <span className="text-2xl font-black text-p-s600">
-                  {product.charityImpact?.co2SavedKg || (product.price > 100000 ? 3.5 : 1.8)} kg
+              <div className="bg-white p-4 rounded-2xl border border-gray-200 shadow-sm space-y-1">
+                <span className="text-2xl font-semibold text-p-s600">
+                  {product.charityImpact?.co2SavedKg != null ? `${product.charityImpact.co2SavedKg} kg` : translate('uxNotProvided')}
                 </span>
-                <span className="text-xs text-gray-500 block font-medium">{translate("reducedCo2Emissions_387")}</span>
-                <span className="text-[10px] text-gray-400 block">{translate("equivalentToPlanting05Trees_388")}</span>
+                <span className="text-sm text-gray-500 block font-medium">{translate("reducedCo2Emissions_387")}</span>
+
               </div>
 
-              <div className="bg-white p-4 rounded-2xl border border-gray-100 shadow-sm space-y-1">
-                <span className="text-2xl font-black text-sec-s600">
-                  {product.charityImpact?.wasteDivertedKg || (product.weight ? product.weight : '0.8 kg')}
+              <div className="bg-white p-4 rounded-2xl border border-gray-200 shadow-sm space-y-1">
+                <span className="text-2xl font-semibold text-p-s700">
+                  {product.charityImpact?.wasteDivertedKg != null ? `${product.charityImpact.wasteDivertedKg} kg` : translate('uxNotProvided')}
                 </span>
-                <span className="text-xs text-gray-500 block font-medium">{translate("wasteDivertedFromLandfill_389")}</span>
-                <span className="text-[10px] text-gray-400 block">{translate("materialsReused_390")}</span>
+                <span className="text-sm text-gray-500 block font-medium">{translate("wasteDivertedFromLandfill_389")}</span>
+                <span className="text-sm text-gray-500 block">{translate("materialsReused_390")}</span>
               </div>
 
-              <div className="bg-white p-4 rounded-2xl border border-gray-100 shadow-sm space-y-1">
-                <span className="text-2xl font-black text-p-s700">100%</span>
-                <span className="text-xs text-gray-500 block font-medium">{translate("transparentFundFlow_391")}</span>
-                <span className="text-[10px] text-gray-400 block">{translate("realTimeTransactionRecords_392")}</span>
+              <div className="bg-white p-4 rounded-2xl border border-gray-200 shadow-sm space-y-1">
+                <span className="text-2xl font-semibold text-p-s700">{product.charityImpact?.fundAllocationPercent != null ? `${product.charityImpact.fundAllocationPercent}%` : '—'}</span>
+                <span className="text-sm text-gray-500 block font-medium">{translate("transparentFundFlow_391")}</span>
+                <span className="text-sm text-gray-500 block">{translate("realTimeTransactionRecords_392")}</span>
               </div>
             </div>
           </div>
@@ -566,24 +563,24 @@ export default function ProductDetailPage() {
 
                 {translate("warehouseDeliveryInformation_394")}
               </h4>
-              <div className="space-y-2 text-xs text-gray-600">
+              <div className="space-y-2 text-sm text-gray-600">
                 <div>
-                  <span className="text-gray-400 block">{translate("warehouseAddress_395")}</span>
+                  <span className="text-gray-500 block">{translate("warehouseAddress_395")}</span>
                   <span className="font-semibold text-gray-800">
-                    {product.warehouseAndShipping?.storageLocation || product.storageLocation || translate("regiveCentralWarehouse_396")}
+                    {product.warehouseAndShipping?.storageLocation || product.storageLocation || translate('uxNotProvided')}
                   </span>
                 </div>
                 <div>
-                  <span className="text-gray-400 block">{translate("packaging_397")}</span>
+                  <span className="text-gray-500 block">{translate("packaging_397")}</span>
                   <span className="font-semibold text-gray-800">
                     {product.warehouseAndShipping?.packagingType ||
-                      translate("100RecycledKraftBoxesBagsWithEnvironmentallyFriendlyBiodegradable_398")}
+                      translate('uxNotProvided')}
                   </span>
                 </div>
                 <div>
-                  <span className="text-gray-400 block">{translate("estimatedDeliveryTime_399")}</span>
+                  <span className="text-gray-500 block">{translate("estimatedDeliveryTime_399")}</span>
                   <span className="font-semibold text-gray-800">
-                    {product.warehouseAndShipping?.estimatedDeliveryDays || translate("23BusinessDays_400")}
+                    {product.warehouseAndShipping?.estimatedDeliveryDays || translate('uxNotProvided')}
                   </span>
                 </div>
               </div>
@@ -596,24 +593,24 @@ export default function ProductDetailPage() {
 
                 {translate("inspectionWarrantyPolicy_401")}
               </h4>
-              <div className="space-y-2 text-xs text-gray-600">
+              <div className="space-y-2 text-sm text-gray-600">
                 <div>
-                  <span className="text-gray-400 block">{translate("returnWarrantyPeriod_402")}</span>
+                  <span className="text-gray-500 block">{translate("returnWarrantyPeriod_402")}</span>
                   <span className="font-semibold text-p-s700">
-                    {product.guaranteePolicy?.warrantyDays || 30}  {translate("daysFromDelivery_403")}
+                    {product.guaranteePolicy?.warrantyDays != null ? `${product.guaranteePolicy.warrantyDays} ${translate('daysFromDelivery_403')}` : translate('uxNotProvided')}
                   </span>
                 </div>
                 <div>
-                  <span className="text-gray-400 block">{translate("yourRights_404")}</span>
+                  <span className="text-gray-500 block">{translate("yourRights_404")}</span>
                   <span className="font-semibold text-gray-800">
                     {product.guaranteePolicy?.returnPolicy ||
-                      translate("inspectBeforeAcceptingDeliveryReturnOrReceiveAFull_405")}
+                      translate('uxNotProvided')}
                   </span>
                 </div>
                 <div>
-                  <span className="text-gray-400 block">{translate("247SupportHotline_406")}</span>
+                  <span className="text-gray-500 block">{translate("247SupportHotline_406")}</span>
                   <span className="font-semibold text-gray-800">
-                    {product.guaranteePolicy?.supportHotline || '1900 6868'}
+                    {product.guaranteePolicy?.supportHotline || translate('uxNotProvided')}
                   </span>
                 </div>
               </div>
@@ -627,7 +624,7 @@ export default function ProductDetailPage() {
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-10">
       {/* Breadcrumbs & Back link */}
-      <div className="flex items-center justify-between flex-wrap gap-2 text-xs text-gray-500">
+      <div className="flex items-center justify-between flex-wrap gap-2 text-sm text-gray-500">
         <div className="flex items-center gap-1.5 flex-wrap">
           <Link href="/" className="hover:text-p-s600 transition-colors">
 
@@ -639,7 +636,7 @@ export default function ProductDetailPage() {
             {translate("regiveFundraisingMarketplace_407")}
           </Link>
           <span>/</span>
-          <span className="capitalize text-gray-400">{product.category || translate("item_408")}</span>
+          <span className="capitalize text-gray-500">{product.category || translate("item_408")}</span>
           <span>/</span>
           <span className="font-semibold text-gray-700 truncate max-w-[200px] sm:max-w-xs">{product.name}</span>
         </div>
@@ -656,17 +653,17 @@ export default function ProductDetailPage() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         {/* Left Column: Image Gallery & Quality Badges (5 cols on lg) */}
         <div className="lg:col-span-5 space-y-4">
-          <div className="bg-white rounded-3xl p-4 sm:p-6 border border-gray-100 shadow-sm flex flex-col items-center justify-center overflow-hidden">
+          <div className="bg-white rounded-2xl p-4 sm:p-6 border border-gray-200 shadow-sm flex flex-col items-center justify-center overflow-hidden">
             <div className="w-full h-80 sm:h-96 rounded-2xl bg-slate-50/80 flex items-center justify-center overflow-hidden relative group">
               {hasImage ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
                   src={activeImage}
                   alt={product.name ? translate("product_410", { value1: product.name }) : translate("product_411")}
-                  className="w-full h-full object-contain p-3 transition-transform duration-300 group-hover:scale-105"
+                  className="w-full h-full object-contain p-3 transition-transform duration-300 "
                 />
               ) : (
-                <div className="flex flex-col items-center text-gray-400">
+                <div className="flex flex-col items-center text-gray-500">
                   <Package className="w-20 h-20 stroke-[1.2] text-p-s500 mb-2" />
                   <span className="text-sm font-medium">{translate("regiveDonatedItem_412")}</span>
                 </div>
@@ -676,7 +673,7 @@ export default function ProductDetailPage() {
               <div className="absolute top-3 left-3 flex flex-col gap-1.5">
                 {product.condition && <StatusBadge type="product" status={product.condition} />}
                 {discountPercent && discountPercent > 0 ? (
-                  <span className="inline-flex items-center gap-1 bg-rose-500 text-white text-[11px] font-black px-2 py-0.5 rounded-full shadow-sm">
+                  <span className="inline-flex items-center gap-1 bg-rose-500 text-white text-sm font-semibold px-2 py-0.5 rounded-full shadow-sm">
                     <Flame className="w-3 h-3" />  {translate("save_413")} {discountPercent}%
                   </span>
                 ) : null}
@@ -691,8 +688,8 @@ export default function ProductDetailPage() {
                     key={i}
                     type="button"
                     onClick={() => setSelectedImage(img)}
-                    className={`w-16 h-16 rounded-xl border-2 overflow-hidden shrink-0 transition-all ${
-                      activeImage === img ? 'border-p-s600 shadow-md ring-2 ring-p-s100' : 'border-gray-200 opacity-60 hover:opacity-100'
+                    className={`w-16 h-16 rounded-xl border-2 overflow-hidden shrink-0 transition-colors ${
+                      activeImage === img ? 'border-p-s600 shadow-sm ring-2 ring-p-s100' : 'border-gray-200 opacity-60 hover:opacity-100'
                     }`}
                   >
                     <img
@@ -706,48 +703,32 @@ export default function ProductDetailPage() {
             )}
           </div>
 
-          {/* ReGive Quality Shield Box */}
-          <div className="bg-p-s50/80 border border-p-s200/80 rounded-2xl p-4 space-y-2 text-xs text-p-s950">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2 font-bold text-p-s900">
-                <ShieldCheck className="w-4 h-4 text-p-s700" />
-                <span>{translate('qualityGuarantee')}</span>
-              </div>
-              <span className="text-[11px] font-extrabold text-p-s700 bg-white px-2 py-0.5 rounded-full border border-p-s200">
-                {inspectionScore}/10
-              </span>
-            </div>
-            <p className="text-p-s800 leading-relaxed">
-
-              {translate("regiveStaffHaveReceivedDisinfectedFunctionTestedAndPacked_415")}
-            </p>
-          </div>
         </div>
 
         {/* Right Column: Title, Prices, Highlights & Action (7 cols on lg) */}
         <div className="lg:col-span-7 space-y-5">
-          <div className="bg-white rounded-3xl p-6 sm:p-8 border border-gray-100 shadow-xl space-y-5">
+          <div className="bg-white rounded-2xl p-6 sm:p-8 border border-gray-200 shadow-sm space-y-5">
             {/* Top metadata tags */}
             <div className="flex flex-wrap items-center gap-2">
               {product.sku && (
-                <span className="text-xs font-mono font-bold text-gray-500 bg-gray-100 px-2.5 py-0.5 rounded-md">
+                <span className="text-sm font-mono font-bold text-gray-500 bg-gray-100 px-2.5 py-0.5 rounded-md">
                   {product.sku}
                 </span>
               )}
               {product.brand && (
-                <span className="text-xs font-bold text-slate-700 bg-slate-100 px-2.5 py-0.5 rounded-full">
+                <span className="text-sm font-bold text-slate-700 bg-slate-100 px-2.5 py-0.5 rounded-full">
 
                   {translate("brand_416")} {product.brand}
                 </span>
               )}
               {product.origin && (
-                <span className="text-xs font-medium text-gray-600 bg-gray-50 px-2.5 py-0.5 rounded-full border border-gray-200">
+                <span className="text-sm font-medium text-gray-600 bg-gray-50 px-2.5 py-0.5 rounded-full border border-gray-200">
 
                   {translate("origin_417")} {product.origin}
                 </span>
               )}
               {product.quality && (
-                <Tag color="blue" className="text-xs font-semibold px-2.5 py-0.5 rounded-full border-0 m-0">
+                <Tag color="blue" className="text-sm font-semibold px-2.5 py-0.5 rounded-full border-0 m-0">
 
                   {translate("quality_107")} {product.quality}
                 </Tag>
@@ -755,53 +736,53 @@ export default function ProductDetailPage() {
             </div>
 
             {/* Product Name */}
-            <h1 className="text-2xl sm:text-3xl font-black text-gray-900 leading-tight">
+            <h1 className="text-2xl sm:text-3xl font-semibold text-gray-900 leading-tight">
               {product.name}
             </h1>
 
             {/* Price Box with original price comparison */}
             <div className="p-4 sm:p-5 rounded-2xl bg-p-s50/70 border border-p-s200/80 flex flex-wrap items-baseline justify-between gap-4">
               <div>
-                <span className="text-xs text-gray-500 font-medium block">{translate("fundraisingPrice_418")}</span>
+                <span className="text-sm text-gray-500 font-medium block">{translate("fundraisingPrice_418")}</span>
                 <div className="flex items-baseline gap-3 flex-wrap">
-                  <span className="text-3xl sm:text-4xl font-black text-p-s700">
+                  <span className="text-3xl sm:text-4xl font-semibold text-p-s700">
                     {formatVND(product.price)}
                   </span>
                   {product.originalPrice && product.originalPrice > product.price && (
-                    <span className="text-sm text-gray-400 line-through font-semibold">
+                    <span className="text-sm text-gray-500 line-through font-semibold">
                       {formatVND(product.originalPrice)}
                     </span>
                   )}
                 </div>
               </div>
               <div className="text-right">
-                <span className="text-xs text-p-s800 font-semibold bg-white px-3 py-1.5 rounded-xl border border-p-s200 shadow-sm inline-flex items-center gap-1.5">
+                <span className="text-sm text-p-s800 font-semibold bg-white px-3 py-1.5 rounded-xl border border-p-s200 shadow-sm inline-flex items-center gap-1.5">
                   <HeartHandshake className="w-4 h-4 text-p-s600" />
 
-                  {translate("100ToTheFund_419")}
+                  {translate('fundraisingPrice_1453')}
                 </span>
               </div>
             </div>
 
             {/* Target Campaign Banner if linked */}
             {product.campaign && typeof product.campaign === 'object' && product.campaign.title && (
-              <div className="p-4 rounded-2xl bg-gradient-to-r from-amber-50 to-orange-50 border border-amber-200/80 flex items-center justify-between gap-4">
+              <div className="p-4 rounded-2xl bg-bg-soft border border-amber-200/80 flex items-center justify-between gap-4">
                 <div className="space-y-1 min-w-0">
-                  <div className="flex items-center gap-1.5 text-xs font-bold text-amber-800 uppercase tracking-wide">
+                  <div className="flex items-center gap-1.5 text-sm font-bold text-amber-800 uppercase tracking-wide">
                     <HeartHandshake className="w-4 h-4 text-amber-600 shrink-0" />
                     <span>{translate("campaignReceivingTheProceeds_420")}</span>
                   </div>
-                  <h4 className="font-extrabold text-gray-900 text-sm truncate">
+                  <h4 className="font-semibold text-gray-900 text-sm truncate">
                     {product.campaign.title}
                   </h4>
-                  <p className="text-xs text-amber-900/80">
+                  <p className="text-sm text-amber-900/80">
 
-                    {translate("100Of_421")} {formatVND(product.price)}  {translate("goesDirectlyToThisCampaignSSupportFund_422")}
+                    {product.charityImpact?.directBenefit || translate('uxMarketplaceDescription')}
                   </p>
                 </div>
                 <Link
                   href={`/campaigns/${product.campaign._id}`}
-                  className="shrink-0 px-3.5 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold transition-colors shadow-sm"
+                  className="shrink-0 px-3.5 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-sm font-bold transition-colors shadow-sm"
                 >
 
                   {translate("viewFund_423")}
@@ -812,8 +793,8 @@ export default function ProductDetailPage() {
             {/* Highlights bullet list */}
             {product.highlights && product.highlights.length > 0 && (
               <div className="space-y-2 pt-1">
-                <span className="text-xs font-bold text-gray-500 uppercase tracking-wide">{translate("highlights_424")}</span>
-                <ul className="space-y-1.5 text-xs text-gray-700">
+                <span className="text-sm font-bold text-gray-500 uppercase tracking-wide">{translate("highlights_424")}</span>
+                <ul className="space-y-1.5 text-sm text-gray-700">
                   {product.highlights.map((h, i) => (
                     <li key={i} className="flex items-start gap-2">
                       <Check className="w-3.5 h-3.5 text-p-s600 shrink-0 mt-0.5" />
@@ -825,13 +806,13 @@ export default function ProductDetailPage() {
             )}
 
             {/* Warehouse stock info */}
-            <div className="grid grid-cols-2 gap-3 text-xs pt-2 border-t border-gray-100">
-              <div className="bg-slate-50 p-3 rounded-xl border border-gray-100">
-                <span className="text-gray-400 block mb-0.5">{translate("availableStock_425")}</span>
-                <span className="font-black text-gray-900 text-sm">{product.stockQuantity}  {translate("items_426")}</span>
+            <div className="grid grid-cols-2 gap-3 text-sm pt-2 border-t border-gray-200">
+              <div className="bg-slate-50 p-3 rounded-xl border border-gray-200">
+                <span className="text-gray-500 block mb-0.5">{translate("availableStock_425")}</span>
+                <span className="font-semibold text-gray-900 text-sm">{product.stockQuantity}  {translate("items_426")}</span>
               </div>
-              <div className="bg-slate-50 p-3 rounded-xl border border-gray-100">
-                <span className="text-gray-400 block mb-0.5">{translate("warehouseLocation_427")}</span>
+              <div className="bg-slate-50 p-3 rounded-xl border border-gray-200">
+                <span className="text-gray-500 block mb-0.5">{translate("warehouseLocation_427")}</span>
                 <span className="font-bold text-p-s700 text-sm truncate block">
                   {product.storageLocation || translate("regiveCentralWarehouse_396")}
                 </span>
@@ -846,21 +827,21 @@ export default function ProductDetailPage() {
                 disabled={product.stockQuantity <= 0}
                 onClick={handleOpenBuyModal}
                 icon={<ShoppingBag className="w-5 h-5" />}
-                className="w-full h-14 rounded-2xl bg-p-s600 hover:bg-p-s700 text-white font-bold text-base shadow-xl shadow-p-s600/25 transition-all"
+                className="w-full h-14 rounded-2xl bg-p-s600 hover:bg-p-s700 text-white font-bold text-base shadow-sm shadow-p-s600/25 transition-colors"
               >
                 {product.stockQuantity > 0 ? translate("buyNowToSupportTheCause_428") : translate("outOfStock_429")}
               </Button>
             </div>
 
             {/* Micro reassurance assurances */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-gray-500 pt-1">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm text-gray-500 pt-1">
               <div className="flex items-center gap-2">
                 <Truck className="w-4 h-4 text-p-s600 shrink-0" />
-                <span>{translate("nationwideDeliveryIn23Days_430")}</span>
+                <span>{product.warehouseAndShipping?.estimatedDeliveryDays || translate('uxNotProvided')}</span>
               </div>
               <div className="flex items-center gap-2">
                 <RefreshCw className="w-4 h-4 text-p-s600 shrink-0" />
-                <span>{translate("inspectOnDelivery30DayReturns_431")}</span>
+                <span>{product.guaranteePolicy?.returnPolicy || translate('uxNotProvided')}</span>
               </div>
             </div>
           </div>
@@ -868,7 +849,7 @@ export default function ProductDetailPage() {
       </div>
 
       {/* Deep Structured Information Tabs Section */}
-      <section className="bg-white rounded-3xl p-6 sm:p-8 border border-gray-100 shadow-sm">
+      <section className="bg-white rounded-2xl p-6 sm:p-8 border border-gray-200 shadow-sm">
         <Tabs defaultActiveKey="specs" items={tabItems} size="large" className="custom-product-tabs" />
       </section>
 
@@ -880,11 +861,11 @@ export default function ProductDetailPage() {
         <section className="pt-8 border-t border-gray-200">
           <div className="flex items-center justify-between mb-6">
             <div>
-              <span className="text-xs font-bold text-p-s600 uppercase tracking-wider">
+              <span className="text-sm font-bold text-p-s600 uppercase tracking-wider">
 
                 {translate("exploreMore_432")}
               </span>
-              <h3 className="text-xl sm:text-2xl font-black text-gray-900 mt-0.5">
+              <h3 className="text-xl sm:text-2xl font-semibold text-gray-900 mt-0.5">
 
                 {translate("moreDonatedItems_433")}
               </h3>
@@ -909,9 +890,9 @@ export default function ProductDetailPage() {
       {/* Buy Now Order Confirmation Modal */}
       <Modal
         title={
-          <div className="pb-3 border-b border-gray-100">
+          <div className="pb-3 border-b border-gray-200">
             <h3 className="font-bold text-lg text-gray-900">{translate("confirmOrderContribution_435")}</h3>
-            <p className="text-xs text-gray-500 font-normal mt-0.5">
+            <p className="text-sm text-gray-500 font-normal mt-0.5">
 
               {translate("item_88")} <span className="font-semibold text-gray-800">{product.name}</span>
             </p>
@@ -928,7 +909,7 @@ export default function ProductDetailPage() {
 
           <VerifyEmailNotice />
 
-          <Form
+          <Form scrollToFirstError
             layout="vertical"
             onFinish={handleConfirmOrder}
             initialValues={{
@@ -948,7 +929,7 @@ export default function ProductDetailPage() {
                   size="large"
                   className="!rounded-xl w-32"
                 />
-                <span className="text-xs text-gray-400">
+                <span className="text-sm text-gray-500">
 
                   {translate("remaining_438")} {product.stockQuantity}  {translate("items_439")}
                 </span>
@@ -978,12 +959,12 @@ export default function ProductDetailPage() {
             {/* Total calculation */}
             <div className="bg-p-s50/70 p-4 rounded-2xl border border-p-s100 flex items-center justify-between mb-4">
               <div>
-                <span className="text-xs text-gray-500 block">{translate("totalPayment_447")}</span>
-                <span className="text-xs text-gray-400">
+                <span className="text-sm text-gray-500 block">{translate("totalPayment_447")}</span>
+                <span className="text-sm text-gray-500">
                   {formatVND(product.price)}  {translate("message_350")} {quantity}
                 </span>
               </div>
-              <span className="text-2xl font-black text-p-s700">
+              <span className="text-2xl font-semibold text-p-s700">
                 {formatVND(totalPrice)}
               </span>
             </div>
@@ -993,7 +974,7 @@ export default function ProductDetailPage() {
               htmlType="submit"
               loading={placingOrder}
               size="large"
-              className="w-full h-12 rounded-xl bg-p-s600 hover:bg-p-s700 text-white font-bold text-sm shadow-md shadow-p-s600/20"
+              className="w-full h-12 rounded-xl bg-p-s600 hover:bg-p-s700 text-white font-bold text-sm shadow-sm shadow-p-s600/20"
             >
 
               {translate("confirmAndProceedToPayment_448")}

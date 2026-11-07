@@ -1,4 +1,5 @@
 'use client';
+import { getErrorMessage } from '@/lib/errors';
 import { useTranslations } from "next-intl";
 import React, { useEffect, useState } from 'react';
 import { useParams, useRouter } from 'next/navigation';
@@ -12,6 +13,7 @@ import { uploadService } from '@/services/uploadService';
 import { Campaign, Donation, AiDonationPreview } from '@/types';
 import { useLocalizedFormat } from "@/i18n/useLocalizedFormat";
 import { AuthGuard } from '@/components/shared/AuthGuard';
+import { StatusBadge } from '@/components/shared/StatusBadge';
 import { VerifyEmailNotice } from '@/components/shared/VerifyEmailNotice';
 
 
@@ -50,7 +52,7 @@ export default function DonateProductPage() {
       setImageUrls((prev) => (prev.length >= 5 ? prev : [...prev, res.url]));
       onSuccess?.(res);
     } catch (err: any) {
-      message.error(err.message || translate("imageUploadFailedTryAnotherImageJpegPngGif_77"));
+      message.error(getErrorMessage(err, translate("imageUploadFailedTryAnotherImageJpegPngGif_77")));
       onError?.(err);
     } finally {
       setUploadingImages(false);
@@ -70,7 +72,7 @@ export default function DonateProductPage() {
     campaignService
       .getById(campaignId)
       .then((c) => setCampaign(c))
-      .catch((err) => setError(err.message || translate("campaignNotFound_51")));
+      .catch((err) => setError(getErrorMessage(err, translate("campaignNotFound_51"))));
   }, [campaignId, translate]);
 
   const handleAiAnalyze = async () => {
@@ -91,10 +93,19 @@ export default function DonateProductPage() {
       setAiResult(res);
       message.success(translate("aiAssessmentAndImpactCalculationComplete_79"));
     } catch (err: any) {
-      message.error(err.message || translate("aiAssessmentIsCurrentlyUnavailable_80"));
+      message.error(getErrorMessage(err, translate("aiAssessmentIsCurrentlyUnavailable_80")));
     } finally {
       setAiLoading(false);
     }
+  };
+
+  const conditionLabel = (condition: string) => {
+    const keys: Record<string, string> = { new: 'brandNew_321', like_new: 'likeNew_322', good: 'good_352', fair: 'fairCondition_324', poor: 'used_1466', damaged: 'damaged_1467' };
+    return keys[condition] ? translate(keys[condition]) : translate('uxNotProvided');
+  };
+  const qualityLabel = (quality: string) => {
+    const keys: Record<string, string> = { high: 'uxQualityHigh', medium: 'uxQualityMedium', low: 'uxQualityLow' };
+    return keys[quality] ? translate(keys[quality]) : translate('uxNotProvided');
   };
 
   const handleApplyAi = () => {
@@ -112,7 +123,7 @@ export default function DonateProductPage() {
     form.setFieldsValue({
       category: mappedCategory,
       estimatedValue: aiResult.assessment.suggestedPrice,
-      conditionNote: translate("conditionQuality_81", { value1: aiResult.assessment.condition, value2: aiResult.assessment.quality }),
+      conditionNote: translate("conditionQuality_81", { value1: conditionLabel(aiResult.assessment.condition), value2: qualityLabel(aiResult.assessment.quality) }),
     });
     message.success(translate("aiSuggestionsAppliedToTheDonationForm_82"));
   };
@@ -146,7 +157,7 @@ export default function DonateProductPage() {
       setCreatedDonation(donation);
       message.success(translate("itemDonationSubmittedSuccessfully_84"));
     } catch (err: any) {
-      setError(err.message || translate("unableToSubmitYourInformation_85"));
+      setError(getErrorMessage(err, translate("unableToSubmitYourInformation_85")));
     } finally {
       setSubmitting(false);
     }
@@ -165,7 +176,7 @@ export default function DonateProductPage() {
           </Link>
         </div>
 
-        <div className="bg-white rounded-3xl p-6 sm:p-8 border border-gray-100 shadow-xl">
+        <div className="bg-white rounded-2xl p-6 sm:p-8 border border-gray-200 shadow-sm">
           <VerifyEmailNotice />
           {createdDonation ? (
             <Result
@@ -180,7 +191,7 @@ export default function DonateProductPage() {
                       {createdDonation._id}
                     </strong>
                   </p>
-                  <div className="bg-slate-50 p-4 rounded-2xl border border-slate-200/80 text-left space-y-1.5 text-xs text-gray-700">
+                  <div className="bg-slate-50 p-4 rounded-2xl border border-slate-200/80 text-left space-y-1.5 text-sm text-gray-700">
                     <div>
                       <strong>{translate("item_88")}</strong> {createdDonation.productInfo?.name}
                     </div>
@@ -193,7 +204,7 @@ export default function DonateProductPage() {
                       </div>
                     )}
                   </div>
-                  <div className="bg-sec-s50 text-sec-s900 p-4 rounded-2xl text-xs text-left leading-relaxed border border-sec-s200">
+                  <div className="bg-sec-s50 text-sec-s900 p-4 rounded-2xl text-sm text-left leading-relaxed border border-sec-s200">
                     <strong className="flex items-center gap-1 mb-1 font-bold text-sec-s950">
                       <Sparkles className="w-3.5 h-3.5" />
 
@@ -205,35 +216,31 @@ export default function DonateProductPage() {
                 </div>
               }
               extra={[
-                <Link key="me" href="/me/donations">
-                  <Button type="primary" className="bg-p-s600 rounded-xl h-11 px-6 font-bold">
+                <Link key="me" href="/me/donations" className={["clay-btn-primary", undefined, "bg-p-s600 rounded-xl h-11 px-6 font-bold"].filter(Boolean).join(' ')}>
 
                     {translate("viewDonationHistory_93")}
-                  </Button>
-                </Link>,
-                <Link key="back" href={`/campaigns/${campaignId}`}>
-                  <Button className="rounded-xl h-11 px-6">{translate("backToCampaign_94")}</Button>
-                </Link>,
+                  </Link>,
+                <Link key="back" href={`/campaigns/${campaignId}`} className={["clay-btn-outline", undefined, "rounded-xl h-11 px-6"].filter(Boolean).join(' ')}>{translate("backToCampaign_94")}</Link>,
               ]}
             />
           ) : (
             <div className="space-y-6">
-              <div className="border-b border-gray-100 pb-5">
-                <div className="flex items-center gap-2 text-sec-s600 font-bold text-xs uppercase tracking-wider mb-1">
+              <div className="border-b border-gray-200 pb-5">
+                <div className="flex items-center gap-2 text-p-s700 font-bold text-sm uppercase tracking-wider mb-1">
                   <Package className="w-4 h-4" />
                   <span>{translate("giveItemsASecondLife_95")}</span>
                 </div>
-                <h1 className="text-2xl font-black text-gray-900">{translate("donateItems_96")}</h1>
+                <h1 className="text-2xl font-semibold text-gray-900">{translate("donateItems_96")}</h1>
                 {campaign && (
                   <div className="mt-2 p-3 bg-sec-s50/60 rounded-xl border border-sec-s100/80">
-                    <p className="text-xs text-sec-s800 font-medium">{translate("receivingCampaign_58")}</p>
+                    <p className="text-sm text-sec-s800 font-medium">{translate("receivingCampaign_58")}</p>
                     <p className="text-sm font-bold text-gray-900 mt-0.5">{campaign.title}</p>
                   </div>
                 )}
               </div>
 
               {/* Guidelines banner */}
-              <div className="bg-amber-50/70 border border-amber-200/80 p-4 rounded-2xl flex items-start gap-3 text-xs text-amber-900">
+              <div className="bg-amber-50/70 border border-amber-200/80 p-4 rounded-2xl flex items-start gap-3 text-sm text-amber-900">
                 <Info className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
                 <div className="space-y-1">
                   <p className="font-bold">{translate("regiveItemAcceptanceStandards_97")}</p>
@@ -246,115 +253,13 @@ export default function DonateProductPage() {
 
               {error && <Alert message={translate("error_59")} description={error} type="error" showIcon />}
 
-              <Form
+              <Form scrollToFirstError
                 form={form}
                 layout="vertical"
                 onFinish={handleSubmit}
                 initialValues={{ quantity: 1, category: 'clothing' }}
                 requiredMark="optional"
               >
-                {/* AI Assistant Banner */}
-                <div className="bg-gradient-to-r from-sec-s50 via-p-s50 to-cyan-50 border border-sec-s200/80 rounded-2xl p-4 sm:p-5 mb-5 space-y-3">
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                    <div className="flex items-center gap-2">
-                      <div className="w-8 h-8 rounded-xl bg-sec-s600 text-white flex items-center justify-center shadow-sm">
-                        <Sparkles className="w-4 h-4" />
-                      </div>
-                      <div>
-                        <h4 className="font-bold text-gray-900 text-sm">{translate("aiAssessmentValuationAssistant_99")}</h4>
-                        <p className="text-xs text-gray-500">{translate("automaticallyAssessConditionSuggestValueAndEstimateTheNumber_100")}</p>
-                      </div>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={handleAiAnalyze}
-                      disabled={aiLoading}
-                      className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-sec-s600 hover:bg-sec-s700 text-white font-bold text-xs shadow-md shadow-sec-s600/20 disabled:bg-n-s200 disabled:text-n-s500 disabled:shadow-none transition-all shrink-0 cursor-pointer disabled:cursor-not-allowed"
-                    >
-                      <Sparkles className={`w-3.5 h-3.5 ${aiLoading ? 'animate-spin' : ''}`} />
-                      <span>{aiLoading ? translate("aiIsAnalyzing_101") : translate("assessWithAi_102")}</span>
-                    </button>
-                  </div>
-
-                  {aiResult && (
-                    <div className="mt-3 p-4 bg-white/90 rounded-xl border border-sec-s200 space-y-3 text-xs">
-                      <div className="flex items-center justify-between border-b border-gray-100 pb-2">
-                        <span className="font-bold text-sec-s900 text-sm flex items-center gap-1.5">
-                          <span>{translate("aiAssessmentResults_103")}</span>
-                          <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-sec-s100 text-sec-s800">
-
-                            {translate("confidence_104")} {(aiResult.assessment.confidence * 100).toFixed(0)}%
-                          </span>
-                          {aiResult.provider && (
-                            <span
-                              className={`text-[10px] font-semibold px-2 py-0.5 rounded-full ${
-                                aiResult.provider === 'gemini'
-                                  ? 'bg-blue-100 text-blue-800'
-                                  : 'bg-amber-100 text-amber-800'
-                              }`}
-                              title={aiResult.fallbackReason || undefined}
-                            >
-                              {aiResult.provider === 'gemini'
-                                ? `Gemini${aiResult.model ? ` · ${aiResult.model}` : ''}`
-                                : 'AI fallback'}
-                            </span>
-                          )}
-                        </span>
-                        <Button
-                          type="dashed"
-                          size="small"
-                          onClick={handleApplyAi}
-                          className="!text-sec-s700 !border-sec-s400 font-bold hover:!bg-sec-s50"
-                        >
-
-                          {translate("applyTheseSuggestions_105")}
-                        </Button>
-                      </div>
-
-                      {aiResult.fallbackReason && (
-                        <div className="rounded-lg border border-amber-200 bg-amber-50 p-2 text-[11px] leading-relaxed text-amber-900">
-
-                          {translate("geminiIsTemporarilyUnavailableAFallbackAssessmentIsBeing_106")} {aiResult.fallbackReason}
-                        </div>
-                      )}
-
-                      <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
-                        <div className="p-2 bg-slate-50 rounded-lg">
-                          <span className="text-gray-400 block text-[10px]">{translate("condition_90")}</span>
-                          <span className="font-bold text-gray-800 uppercase">{aiResult.assessment.condition}</span>
-                        </div>
-                        <div className="p-2 bg-slate-50 rounded-lg">
-                          <span className="text-gray-400 block text-[10px]">{translate("quality_107")}</span>
-                          <span className="font-bold text-gray-800 uppercase">{aiResult.assessment.quality}</span>
-                        </div>
-                        <div className="p-2 bg-p-s50 rounded-lg col-span-2 sm:col-span-1 border border-p-s100">
-                          <span className="text-p-s600 block text-[10px] font-medium">{translate("estimatedValue_108")}</span>
-                          <span className="font-black text-p-s800 text-sm">
-                            {formatVND(aiResult.assessment.suggestedPrice)}
-                          </span>
-                        </div>
-                      </div>
-
-                      {/* Social & Environmental Impact */}
-                      {aiResult.impactMetrics && (
-                        <div className="p-3 rounded-lg bg-gradient-to-r from-amber-50 to-orange-50 border border-amber-200/70 text-amber-900 space-y-1">
-                          <p className="font-bold text-xs flex items-center gap-1">
-
-                            {translate("estimatedSocialEnvironmentalImpact_109")}
-                          </p>
-                          <p className="text-[11px] leading-relaxed">
-                            {aiResult.impactMetrics.quote}
-                          </p>
-                          <p className="text-[10px] text-amber-800/80 font-medium">
-
-                            {translate("reduceApproximately_110")}{aiResult.impactMetrics.wasteDivertedKg}  {translate("kgOfLandfillWasteSavingApproximately_111")}{aiResult.impactMetrics.co2SavedKg} kg CO2).
-                          </p>
-                        </div>
-                      )}
-                    </div>
-                  )}
-                </div>
-
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <Form.Item
                     label={translate("itemCategory_112")}
@@ -420,11 +325,11 @@ export default function DonateProductPage() {
                     onRemove={handleRemoveImage}
                   >
                     <div className="flex flex-col items-center justify-center gap-1 text-gray-500">
-                      <UploadIcon className="w-5 h-5 text-sec-s600" />
-                      <span className="text-[11px] font-medium">{translate("chooseTakePhotos_125")}</span>
+                      <UploadIcon className="w-5 h-5 text-p-s700" />
+                      <span className="text-sm font-medium">{translate("chooseTakePhotos_125")}</span>
                     </div>
                   </Upload>
-                  {uploadingImages && <p className="text-xs text-gray-400 mt-1">{translate("uploadingImages_126")}</p>}
+                  {uploadingImages && <p className="text-sm text-gray-500 mt-1">{translate("uploadingImages_126")}</p>}
                 </Form.Item>
 
                 <Form.Item label={translate("detailedDescription_127")} name="description">
@@ -434,6 +339,74 @@ export default function DonateProductPage() {
                     className="!rounded-xl"
                   />
                 </Form.Item>
+
+                <details className="mb-6 rounded-xl border border-n-s200 p-4">
+                  <summary className="min-h-11 cursor-pointer font-semibold text-p-s700">{translate('uxAiOptional')}</summary>
+                  <p className="my-3 text-sm text-n-s600">{translate('uxAiNotice')}</p>
+                <div className="bg-bg-soft border border-sec-s200/80 rounded-2xl p-4 sm:p-5 mb-5 space-y-3">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div className="flex items-center gap-2">
+                      <div className="w-8 h-8 rounded-xl bg-p-s500 text-white flex items-center justify-center shadow-sm">
+                        <Sparkles className="w-4 h-4" />
+                      </div>
+                      <div>
+                        <h4 className="font-bold text-gray-900 text-sm">{translate("aiAssessmentValuationAssistant_99")}</h4>
+                        <p className="text-sm text-gray-500">{translate('uxAiNotice')}</p>
+                      </div>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={handleAiAnalyze}
+                      disabled={aiLoading}
+                      className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-p-s500 hover:bg-sec-s700 text-white font-bold text-sm shadow-sm shadow-sec-s600/20 disabled:bg-n-s200 disabled:text-n-s500 disabled:shadow-none transition-colors shrink-0 cursor-pointer disabled:cursor-not-allowed"
+                    >
+                      <Sparkles className={`w-3.5 h-3.5 ${aiLoading ? 'animate-spin' : ''}`} />
+                      <span>{aiLoading ? translate("aiIsAnalyzing_101") : translate("assessWithAi_102")}</span>
+                    </button>
+                  </div>
+
+                  {aiResult && (
+                    <div className="mt-3 p-4 bg-white/90 rounded-xl border border-sec-s200 space-y-3 text-sm">
+                      <div className="flex items-center justify-between border-b border-gray-200 pb-2">
+                        <span className="font-bold text-sec-s900 text-sm flex items-center gap-1.5">
+                          <span>{translate("aiAssessmentResults_103")}</span>
+                          <span className="text-sm font-semibold px-2 py-0.5 rounded-full bg-sec-s100 text-sec-s800">
+
+                            {translate("confidence_104")} {(aiResult.assessment.confidence * 100).toFixed(0)}%
+                          </span>
+                        </span>
+                        <Button
+                          type="dashed"
+                          size="small"
+                          onClick={handleApplyAi}
+                          className="!text-sec-s700 !border-sec-s400 font-bold hover:!bg-sec-s50"
+                        >
+
+                          {translate("applyTheseSuggestions_105")}
+                        </Button>
+                      </div>
+
+                      <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                        <div className="p-2 bg-slate-50 rounded-lg">
+                          <span className="text-gray-500 block text-sm">{translate("condition_90")}</span>
+                          <StatusBadge type="product" status={aiResult.assessment.condition} />
+                        </div>
+                        <div className="p-2 bg-slate-50 rounded-lg">
+                          <span className="text-gray-500 block text-sm">{translate("quality_107")}</span>
+                          <span className="font-bold text-gray-800 uppercase">{qualityLabel(aiResult.assessment.quality)}</span>
+                        </div>
+                        <div className="p-2 bg-p-s50 rounded-lg col-span-2 sm:col-span-1 border border-p-s100">
+                          <span className="text-p-s600 block text-sm font-medium">{translate("estimatedValue_108")}</span>
+                          <span className="font-semibold text-p-s800 text-sm">
+                            {formatVND(aiResult.assessment.suggestedPrice)}
+                          </span>
+                        </div>
+                      </div>
+
+                    </div>
+                  )}
+                </div>
+                </details>
 
                 <Form.Item label={translate("deliveryNotesPreferredContactTime_129")} name="note">
                   <Input.TextArea
@@ -448,7 +421,7 @@ export default function DonateProductPage() {
                   <Checkbox
                     checked={isAnonymous}
                     onChange={(e) => setIsAnonymous(e.target.checked)}
-                    className="text-xs font-bold text-gray-800"
+                    className="text-sm font-bold text-gray-800"
                   >
 
                     {translate("appearAnonymouslyOnTheDonorBoard_131")}
@@ -461,7 +434,7 @@ export default function DonateProductPage() {
                     htmlType="submit"
                     loading={submitting}
                     size="large"
-                    className="w-full h-12 rounded-xl bg-sec-s600 hover:bg-sec-s700 text-white font-bold text-base shadow-lg shadow-sec-s600/25"
+                    className="w-full h-12 rounded-xl bg-p-s500 hover:bg-sec-s700 text-white font-bold text-base shadow-sm shadow-sec-s600/25"
                   >
 
                     {translate("submitItemDonation_132")}
@@ -469,7 +442,7 @@ export default function DonateProductPage() {
                 </div>
               </Form>
 
-              <div className="pt-2 flex items-center justify-center gap-2 text-xs text-gray-400 text-center">
+              <div className="pt-2 flex items-center justify-center gap-2 text-sm text-gray-500 text-center">
                 <ShieldCheck className="w-4 h-4 text-p-s600" />
                 <span>{translate("regiveStaffWillInspectYourItemsAndDistributeThem_133")}</span>
               </div>

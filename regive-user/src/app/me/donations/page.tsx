@@ -1,5 +1,6 @@
 'use client';
 
+import { getErrorMessage } from '@/lib/errors';
 import { useTranslations } from "next-intl";
 import React, { useEffect, useState, useMemo, useCallback } from 'react';
 import Link from 'next/link';
@@ -31,7 +32,7 @@ export default function MyDonationsPage() {
       const data = await donationService.getMyDonations();
       setDonations(data);
     } catch (err: any) {
-      setError(err.message || translate("unableToLoadDonations_501"));
+      setError(getErrorMessage(err, translate("unableToLoadDonations_501")));
     } finally {
       setLoading(false);
     }
@@ -56,7 +57,7 @@ export default function MyDonationsPage() {
       const paymentId = payment.id || payment._id;
       window.location.href = payment.checkoutUrl || `/payments/${paymentId}/checkout`;
     } catch (err: any) {
-      setError(err.message || translate("unableToCreateAPaymentSession_502"));
+      setError(getErrorMessage(err, translate("unableToCreateAPaymentSession_502")));
       setPayingId(null);
     }
   };
@@ -68,7 +69,7 @@ export default function MyDonationsPage() {
     >
       <div className="space-y-6">
         {/* Controls */}
-        <div className="bg-white p-4 rounded-2xl border border-gray-100 shadow-sm flex items-center justify-between gap-4">
+        <div className="bg-white p-4 rounded-2xl border border-gray-200 shadow-sm flex items-center justify-between gap-4">
           <Select
             value={typeFilter}
             onChange={setTypeFilter}
@@ -90,7 +91,7 @@ export default function MyDonationsPage() {
 
         {loading ? (
           <TableSkeleton rows={5} />
-        ) : filteredDonations.length === 0 ? (
+        ) : error ? null : filteredDonations.length === 0 ? (
           <EmptyState
             title={translate("noDonationsYet_508")}
             description={translate("youHaveNoDonationsInThisCategory_509")}
@@ -108,7 +109,7 @@ export default function MyDonationsPage() {
               return (
                 <div
                   key={d._id}
-                  className="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4"
+                  className="bg-white p-5 rounded-2xl border border-gray-200 shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4"
                 >
                   <div className="space-y-1.5 flex-1">
                     <div className="flex flex-wrap items-center gap-2">
@@ -116,12 +117,12 @@ export default function MyDonationsPage() {
                         {d.type === 'money' ? translate("money_511") : translate("items_168")}
                       </Tag>
                       <StatusBadge type="donation" status={d.status} />
-                      <span className="text-xs text-gray-400 font-mono">#{d._id.slice(-6)}</span>
+                      <span className="text-sm text-gray-500 font-mono">#{d._id.slice(-6)}</span>
                     </div>
 
                     <h4 className="font-bold text-gray-900 text-sm">{campaignTitle}</h4>
 
-                    <div className="text-xs text-gray-500 space-y-0.5">
+                    <div className="text-sm text-gray-500 space-y-0.5">
                       {d.type === 'money' ? (
                         <p>
 
@@ -139,10 +140,10 @@ export default function MyDonationsPage() {
                           </strong>
                         </p>
                       )}
-                      {d.note && <p className="italic text-gray-400">&quot;{d.note}&quot;</p>}
+                      {d.note && <p className="italic text-gray-500">&quot;{d.note}&quot;</p>}
                     </div>
 
-                    <span className="text-[11px] text-gray-400 block">
+                    <span className="text-sm text-gray-500 block">
 
                       {translate("created_513")} {formatDate(d.createdAt)}
                     </span>
@@ -156,23 +157,17 @@ export default function MyDonationsPage() {
                         loading={payingId === d._id}
                         icon={<CreditCard className="w-3.5 h-3.5" />}
                         onClick={() => handlePayPendingDonation(d._id)}
-                        className="bg-p-s600 rounded-lg text-xs"
+                        className="bg-p-s600 rounded-lg text-sm"
                       >
 
                         {translate("payNow_514")}
                       </Button>
                     )}
 
-                    <Link href={`/me/donations/${d._id}`}>
-                      <Button
-                        size="small"
-                        icon={<Eye className="w-3.5 h-3.5" />}
-                        className="rounded-lg text-xs"
-                      >
+                    <Link href={`/me/donations/${d._id}`} className={["clay-btn-outline", undefined, "rounded-lg text-sm"].filter(Boolean).join(' ')}>{<Eye className="w-3.5 h-3.5" />}
 
                         {translate("details_515")}
-                      </Button>
-                    </Link>
+                      </Link>
                   </div>
                 </div>
               );

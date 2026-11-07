@@ -125,9 +125,9 @@ export default function VolunteerDetailPage() {
           return {
             title: step.title,
             description: (
-              <span className="text-xs">
+              <span className="text-sm">
                 {step.description}
-                <span className="block text-[11px] text-gray-400 mt-0.5 font-mono">
+                <span className="block text-sm text-gray-500 mt-0.5 font-mono">
                   {registration ? formatDateTime(registration.createdAt) : ''}
                 </span>
               </span>
@@ -138,10 +138,10 @@ export default function VolunteerDetailPage() {
           return {
             title: step.title,
             description: (
-              <span className="text-xs">
+              <span className="text-sm">
                 {step.description}
                 {registration?.reviewedAt && (
-                  <span className="block text-[11px] text-gray-400 mt-0.5 font-mono">
+                  <span className="block text-sm text-gray-500 mt-0.5 font-mono">
                     {formatDateTime(registration.reviewedAt)}
                   </span>
                 )}
@@ -153,10 +153,10 @@ export default function VolunteerDetailPage() {
           return {
             title: step.title,
             description: (
-              <span className="text-xs">
+              <span className="text-sm">
                 {step.description}
                 {schedule?.date && (
-                  <span className="block text-[11px] text-gray-400 mt-0.5 font-mono">
+                  <span className="block text-sm text-gray-500 mt-0.5 font-mono">
                     {formatDate(schedule.date)}
                   </span>
                 )}
@@ -166,7 +166,7 @@ export default function VolunteerDetailPage() {
         }
         return {
           title: step.title,
-          description: <span className="text-xs">{step.description}</span>,
+          description: <span className="text-sm">{step.description}</span>,
         };
       }))();
 
@@ -284,12 +284,10 @@ export default function VolunteerDetailPage() {
             description={error || translate("volunteerRegistrationDetailsNotFound_944")}
             className="rounded-2xl"
           />
-          <Link href="/me/volunteers">
-            <Button icon={<ArrowLeft className="w-4 h-4" />} className="rounded-xl">
+          <Link href="/me/volunteers" className={["clay-btn-outline", undefined, "rounded-xl"].filter(Boolean).join(' ')}>{<ArrowLeft className="w-4 h-4" />}
 
               {translate("backToRegistrations_945")}
-            </Button>
-          </Link>
+            </Link>
         </div>
       </DashboardLayout>
     );
@@ -309,20 +307,20 @@ export default function VolunteerDetailPage() {
       />
 
       {/* ── HERO ── */}
-      <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-sky-700 via-p-s600 to-sec-s500 text-white shadow-xl shadow-sky-800/20">
+      <section className="relative overflow-hidden rounded-2xl bg-sky-700 text-white shadow-sm shadow-sky-800/20">
         <div className="absolute -right-16 -top-16 w-56 h-56 rounded-full bg-white/10 blur-2xl" />
         <div className="absolute -left-12 bottom-0 w-48 h-48 rounded-full bg-white/10 blur-2xl" />
 
         <div className="relative p-6 sm:p-8 grid gap-6 lg:grid-cols-[1.5fr_1fr] lg:items-center">
           <div className="space-y-3 min-w-0">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider bg-white/15 border border-white/25 rounded-full px-2.5 py-1">
+              <span className="inline-flex items-center gap-1.5 text-sm font-bold uppercase tracking-wider bg-white/15 border border-white/25 rounded-full px-2.5 py-1">
                 <HandHeart className="w-3.5 h-3.5" />  {translate("volunteers_210")}
               </span>
               <StatusBadge type="volunteer" status={registration.status} />
             </div>
 
-            <h1 className="text-2xl sm:text-3xl font-black leading-tight break-words">
+            <h1 className="text-2xl sm:text-3xl font-semibold leading-tight break-words">
               {campaign?.title || translate("campaignVolunteerRegistration_946")}
             </h1>
 
@@ -334,7 +332,7 @@ export default function VolunteerDetailPage() {
                   : translate("thankYouForContributingYourTimeAndSkillsTo_949")}
             </p>
 
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-white/75">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-white/75">
               <span className="inline-flex items-center gap-1.5">
                 <Calendar className="w-3.5 h-3.5" />  {translate("registered_950")} {formatDateTime(registration.createdAt)}
               </span>
@@ -352,7 +350,7 @@ export default function VolunteerDetailPage() {
 
           <div className="rounded-2xl bg-white/10 border border-white/20 backdrop-blur-sm p-5 space-y-4">
             <div>
-              <p className="text-[11px] font-bold uppercase tracking-wider text-white/70">
+              <p className="text-sm font-bold uppercase tracking-wider text-white/70">
 
                 {translate("assignedSchedule_951")}
               </p>
@@ -396,20 +394,14 @@ export default function VolunteerDetailPage() {
                 </a>
               )}
               {campaign?._id && (
-                <Link href={`/campaigns/${campaign._id}`} className="block">
-                  <Button
-                    size="large"
-                    icon={<ExternalLink className="w-4 h-4" />}
-                    className="w-full h-11 rounded-xl bg-transparent text-p-s800 !border-white/40 hover:!border-white font-bold"
-                  >
+                <Link href={`/campaigns/${campaign._id}`} className={["clay-btn-outline", "block", "w-full h-11 rounded-xl bg-transparent text-p-s800 !border-white/40 hover:!border-white font-bold"].filter(Boolean).join(' ')}>{<ExternalLink className="w-4 h-4" />}
 
                     {translate("viewCampaign_566")}
-                  </Button>
-                </Link>
+                  </Link>
               )}
             </div>
 
-            <p className="text-[11px] text-white/60 leading-relaxed flex items-start gap-1.5">
+            <p className="text-sm text-white/60 leading-relaxed flex items-start gap-1.5">
               <ShieldCheck className="w-3.5 h-3.5 mt-0.5 shrink-0" />
 
               {translate("allVolunteerActivitiesIncludeCoordinatorGuidanceAndProtection_958")}
@@ -539,7 +531,7 @@ export default function VolunteerDetailPage() {
                   <Button
                     size="small"
                     icon={<CalendarPlus className="w-3.5 h-3.5" />}
-                    className="rounded-lg text-xs"
+                    className="rounded-lg text-sm"
                   >
 
                     {translate("addToCalendar_982")}
@@ -552,26 +544,26 @@ export default function VolunteerDetailPage() {
               <div className="space-y-4">
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                   <div className="rounded-2xl border border-p-s100 bg-p-s50/60 p-4">
-                    <p className="text-[11px] font-bold uppercase tracking-wider text-p-s700 flex items-center gap-1.5">
+                    <p className="text-sm font-bold uppercase tracking-wider text-p-s700 flex items-center gap-1.5">
                       <Calendar className="w-3.5 h-3.5" />  {translate("participationDate_983")}
                     </p>
-                    <p className="text-sm font-black text-gray-900 mt-1.5">
+                    <p className="text-sm font-semibold text-gray-900 mt-1.5">
                       {schedule?.date ? formatDate(schedule.date) : translate("notDetermined_984")}
                     </p>
                   </div>
                   <div className="rounded-2xl border border-sky-100 bg-sky-50/60 p-4">
-                    <p className="text-[11px] font-bold uppercase tracking-wider text-sky-700 flex items-center gap-1.5">
+                    <p className="text-sm font-bold uppercase tracking-wider text-sky-700 flex items-center gap-1.5">
                       <Clock className="w-3.5 h-3.5" />  {translate("timeSlot_985")}
                     </p>
-                    <p className="text-sm font-black text-gray-900 mt-1.5">
+                    <p className="text-sm font-semibold text-gray-900 mt-1.5">
                       {schedule?.timeSlot || translate("asAssigned_953")}
                     </p>
                   </div>
                   <div className="rounded-2xl border border-sec-s100 bg-sec-s50/60 p-4">
-                    <p className="text-[11px] font-bold uppercase tracking-wider text-sec-s700 flex items-center gap-1.5">
+                    <p className="text-sm font-bold uppercase tracking-wider text-sec-s700 flex items-center gap-1.5">
                       <MapPin className="w-3.5 h-3.5" />  {translate("location_986")}
                     </p>
-                    <p className="text-sm font-black text-gray-900 mt-1.5 break-words">
+                    <p className="text-sm font-semibold text-gray-900 mt-1.5 break-words">
                       {schedule?.location || translate("notDetermined_984")}
                     </p>
                   </div>
@@ -589,7 +581,7 @@ export default function VolunteerDetailPage() {
                   </Button>
                 )}
 
-                <div className="rounded-2xl bg-emerald-50 border border-emerald-100 p-3.5 text-xs text-emerald-900 flex items-start gap-2">
+                <div className="rounded-2xl bg-emerald-50 border border-emerald-100 p-3.5 text-sm text-emerald-900 flex items-start gap-2">
                   <CheckCircle2 className="w-4 h-4 text-emerald-600 mt-0.5 shrink-0" />
 
                   {translate("arriveAtLeast15MinutesEarlyAndContactYour_988")}
@@ -614,23 +606,17 @@ export default function VolunteerDetailPage() {
             icon={<HandHeart className="w-4 h-4" />}
             extra={
               campaign?._id ? (
-                <Link href={`/campaigns/${campaign._id}`}>
-                  <Button
-                    size="small"
-                    icon={<ExternalLink className="w-3.5 h-3.5" />}
-                    className="rounded-lg text-xs"
-                  >
+                <Link href={`/campaigns/${campaign._id}`} className={["clay-btn-outline", undefined, "rounded-lg text-sm"].filter(Boolean).join(' ')}>{<ExternalLink className="w-3.5 h-3.5" />}
 
                     {translate("openCampaign_600")}
-                  </Button>
-                </Link>
+                  </Link>
               ) : undefined
             }
           >
             {campaign ? (
               <div className="space-y-4">
                 <div className="flex gap-4">
-                  <div className="w-24 h-24 rounded-2xl overflow-hidden bg-gray-100 border border-gray-100 shrink-0">
+                  <div className="w-24 h-24 rounded-2xl overflow-hidden bg-gray-100 border border-gray-200 shrink-0">
                     {campaign.bannerImage ? (
                       <img
                         src={campaign.bannerImage}
@@ -648,31 +634,31 @@ export default function VolunteerDetailPage() {
                     <div className="flex flex-wrap items-center gap-2">
                       <StatusBadge type="campaign" status={campaign.status} />
                       {campaign.organization && (
-                        <span className="text-[11px] font-semibold text-gray-500 bg-gray-100 rounded-full px-2 py-0.5">
+                        <span className="text-sm font-semibold text-gray-500 bg-gray-100 rounded-full px-2 py-0.5">
                           {campaign.organization}
                         </span>
                       )}
                     </div>
-                    <h3 className="text-base font-black text-gray-900 leading-snug">
+                    <h3 className="text-base font-semibold text-gray-900 leading-snug">
                       {campaign.title}
                     </h3>
                     {campaign.location && (
-                      <p className="text-xs text-gray-500 inline-flex items-center gap-1">
-                        <MapPin className="w-3.5 h-3.5 text-gray-400" /> {campaign.location}
+                      <p className="text-sm text-gray-500 inline-flex items-center gap-1">
+                        <MapPin className="w-3.5 h-3.5 text-gray-500" /> {campaign.location}
                       </p>
                     )}
                   </div>
                 </div>
 
                 {campaign.description && (
-                  <p className="text-xs text-gray-600 leading-relaxed whitespace-pre-line bg-gray-50 border border-gray-100 rounded-2xl p-3.5">
+                  <p className="text-sm text-gray-600 leading-relaxed whitespace-pre-line bg-gray-50 border border-gray-200 rounded-2xl p-3.5">
                     {campaign.description}
                   </p>
                 )}
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <div className="rounded-2xl border border-gray-100 bg-gray-50/60 p-3.5">
-                    <p className="text-[11px] font-bold uppercase tracking-wider text-gray-500">
+                  <div className="rounded-2xl border border-gray-200 bg-gray-50/60 p-3.5">
+                    <p className="text-sm font-bold uppercase tracking-wider text-gray-500">
 
                       {translate("start_995")}
                     </p>
@@ -680,8 +666,8 @@ export default function VolunteerDetailPage() {
                       {campaign.startDate ? formatDate(campaign.startDate) : '—'}
                     </p>
                   </div>
-                  <div className="rounded-2xl border border-gray-100 bg-gray-50/60 p-3.5">
-                    <p className="text-[11px] font-bold uppercase tracking-wider text-gray-500">
+                  <div className="rounded-2xl border border-gray-200 bg-gray-50/60 p-3.5">
+                    <p className="text-sm font-bold uppercase tracking-wider text-gray-500">
 
                       {translate("end_530")}
                     </p>
@@ -709,7 +695,7 @@ export default function VolunteerDetailPage() {
             {reviewer ? (
               <div className="space-y-3">
                 <div className="flex items-center gap-3 rounded-2xl bg-p-s50/60 border border-p-s100 p-4">
-                  <div className="w-11 h-11 rounded-full bg-white border border-p-s200 text-p-s700 font-black flex items-center justify-center shrink-0">
+                  <div className="w-11 h-11 rounded-full bg-white border border-p-s200 text-p-s700 font-semibold flex items-center justify-center shrink-0">
                     {(reviewer.fullName || 'R').charAt(0).toUpperCase()}
                   </div>
                   <div className="min-w-0">
@@ -717,7 +703,7 @@ export default function VolunteerDetailPage() {
                       {reviewer.fullName || translate("regiveCoordinator_851")}
                     </p>
                     {reviewer.email && (
-                      <p className="text-[11px] text-gray-500 truncate">{reviewer.email}</p>
+                      <p className="text-sm text-gray-500 truncate">{reviewer.email}</p>
                     )}
                   </div>
                 </div>
@@ -758,16 +744,16 @@ export default function VolunteerDetailPage() {
               {PREPARE_CHECKLIST.map((item, index) => (
                 <li
                   key={index}
-                  className="flex items-start gap-3 rounded-xl border border-gray-100 bg-gray-50/50 px-3.5 py-3"
+                  className="flex items-start gap-3 rounded-xl border border-gray-200 bg-gray-50/50 px-3.5 py-3"
                 >
-                  <span className="w-6 h-6 rounded-lg bg-white border border-p-s200 text-p-s700 text-[11px] font-black flex items-center justify-center shrink-0">
+                  <span className="w-6 h-6 rounded-lg bg-white border border-p-s200 text-p-s700 text-sm font-semibold flex items-center justify-center shrink-0">
                     {index + 1}
                   </span>
-                  <span className="text-xs text-gray-700 leading-relaxed">{item}</span>
+                  <span className="text-sm text-gray-700 leading-relaxed">{item}</span>
                 </li>
               ))}
             </ul>
-            <p className="text-[11px] text-gray-400 mt-3 leading-relaxed flex items-start gap-1.5">
+            <p className="text-sm text-gray-500 mt-3 leading-relaxed flex items-start gap-1.5">
               <Info className="w-3.5 h-3.5 mt-0.5 shrink-0" />
 
               {translate("theseAreGeneralSuggestionsYourCampaignCoordinatorWillProvide_1004")}
@@ -790,7 +776,7 @@ export default function VolunteerDetailPage() {
             subtitle={translate("yourCoordinatorIsReadyToAnswerQuestions_1007")}
             icon={<Sparkles className="w-4 h-4" />}
           >
-            <ul className="space-y-3 text-xs text-gray-600 leading-relaxed">
+            <ul className="space-y-3 text-sm text-gray-600 leading-relaxed">
               <li className="flex items-start gap-2">
                 <CheckCircle2 className="w-4 h-4 text-p-s600 mt-0.5 shrink-0" />
 
@@ -802,56 +788,44 @@ export default function VolunteerDetailPage() {
                 {translate("tellYourCoordinatorAsSoonAsPossibleIfSomething_1009")}
               </li>
               <li className="flex items-start gap-2">
-                <XCircle className="w-4 h-4 text-gray-400 mt-0.5 shrink-0" />
+                <XCircle className="w-4 h-4 text-gray-500 mt-0.5 shrink-0" />
 
                 {translate("doNotChangeTheLocationOrTimeWithoutApproval_1010")}
               </li>
             </ul>
 
             <div className="pt-4 space-y-2">
-              <Link href="/support/new" className="block">
-                <Button block icon={<HandHeart className="w-4 h-4" />} className="rounded-xl">
+              <Link href="/support/new" className={["clay-btn-outline", "block", "rounded-xl"].filter(Boolean).join(' ')}>{<HandHeart className="w-4 h-4" />}
 
                   {translate("submitASupportRequest_641")}
-                </Button>
-              </Link>
-              <Link href="/faq" className="block">
-                <Button block icon={<FileText className="w-4 h-4" />} className="rounded-xl">
+                </Link>
+              <Link href="/faq" className={["clay-btn-outline", "block", "rounded-xl"].filter(Boolean).join(' ')}>{<FileText className="w-4 h-4" />}
 
                   {translate("frequentlyAskedQuestions_642")}
-                </Button>
-              </Link>
+                </Link>
             </div>
           </DetailSection>
         </div>
       </div>
 
       {/* ── THANH ĐIỀU HƯỚNG CUỐI TRANG ── */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-3xl border border-gray-100 bg-white p-4 shadow-sm">
-        <p className="text-xs text-gray-500 flex items-center gap-2 flex-wrap">
-          <Hash className="w-3.5 h-3.5 text-gray-400" />
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-2xl border border-gray-200 bg-white p-4 shadow-sm">
+        <p className="text-sm text-gray-500 flex items-center gap-2 flex-wrap">
+          <Hash className="w-3.5 h-3.5 text-gray-500" />
 
           {translate("applicationId_883")}
           <span className="font-mono font-bold text-gray-800">#{referenceCode}</span>
         </p>
         <div className="flex flex-wrap gap-2">
-          <Link href="/me/volunteers">
-            <Button icon={<ArrowLeft className="w-4 h-4" />} className="rounded-xl">
+          <Link href="/me/volunteers" className={["clay-btn-outline", undefined, "rounded-xl"].filter(Boolean).join(' ')}>{<ArrowLeft className="w-4 h-4" />}
 
               {translate("backToRegistrationList_1011")}
-            </Button>
-          </Link>
+            </Link>
           {campaign?._id && (
-            <Link href={`/campaigns/${campaign._id}`}>
-              <Button
-                type="primary"
-                icon={<ExternalLink className="w-4 h-4" />}
-                className="rounded-xl"
-              >
+            <Link href={`/campaigns/${campaign._id}`} className={["clay-btn-primary", undefined, "rounded-xl"].filter(Boolean).join(' ')}>{<ExternalLink className="w-4 h-4" />}
 
                 {translate("viewCampaign_566")}
-              </Button>
-            </Link>
+              </Link>
           )}
         </div>
       </div>
