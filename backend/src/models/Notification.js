@@ -7,7 +7,7 @@ const notificationSchema = new mongoose.Schema(
     message: { type: String, required: true, trim: true },
     type: {
       type: String,
-      enum: ['donation', 'volunteer', 'support', 'campaign', 'order', 'payment', 'system'],
+      enum: ['donation', 'volunteer', 'support', 'campaign', 'order', 'payment', 'community', 'system'],
       default: 'system',
     },
     relatedId: { type: String, default: null },

@@ -546,7 +546,7 @@ export type Notification = {
   updatedAt: string;
 };
 
-export type CommentTargetType = 'campaign' | 'product';
+export type CommentTargetType = 'campaign' | 'product' | 'post';
 
 export type CommentAuthor = {
   _id?: string;
@@ -596,4 +596,61 @@ export type TransparencyLedgerData = {
     lastAuditedAt: string;
   };
   transactions: TransparencyTransaction[];
+};
+
+export type PostCategory = 'story' | 'gratitude' | 'activity' | 'discussion';
+export type PostStatus = 'published' | 'hidden' | 'removed';
+export type ReportReason = 'spam' | 'inappropriate' | 'misleading' | 'harassment' | 'other';
+
+export type CommunityPostAuthor = {
+  _id?: string;
+  id?: string;
+  fullName: string;
+  role?: Role | string;
+};
+
+export type CommunityLinkedCampaign = {
+  _id: string;
+  title: string;
+  bannerImage?: string;
+  status?: CampaignStatus;
+  raisedAmount?: number;
+  targetAmount?: number;
+  location?: string;
+};
+
+export type CommunityPost = {
+  _id: string;
+  author: CommunityPostAuthor | string;
+  title: string;
+  content: string;
+  category: PostCategory;
+  images: string[];
+  tags: string[];
+  linkedCampaign?: CommunityLinkedCampaign | string | null;
+  likeCount: number;
+  likedByMe: boolean;
+  commentCount: number;
+  viewCount: number;
+  isPinned: boolean;
+  status: PostStatus;
+  reportCount?: number;
+  createdAt: string;
+  updatedAt: string;
+};
+
+export type CreatePostPayload = {
+  title: string;
+  content: string;
+  category: PostCategory;
+  images?: string[];
+  tags?: string[];
+  linkedCampaign?: string | null;
+};
+
+export type UpdatePostPayload = Partial<CreatePostPayload>;
+
+export type ReportPostPayload = {
+  reason: ReportReason;
+  description?: string;
 };

@@ -20,6 +20,7 @@ const paymentRoutes = require('./routes/paymentRoutes');
 const reportRoutes = require('./routes/reportRoutes');
 const aiRoutes = require('./routes/aiRoutes');
 const commentRoutes = require('./routes/commentRoutes');
+const communityRoutes = require('./routes/communityRoutes');
 const uploadRoutes = require('./routes/uploadRoutes');
 
 const app = express();
@@ -53,6 +54,7 @@ app.use('/api/payments', paymentRoutes);
 app.use('/api/reports', reportRoutes);
 app.use('/api/ai', aiRoutes);
 app.use('/api/comments', commentRoutes);
+app.use('/api/community', communityRoutes);
 app.use('/api/uploads', uploadRoutes);
 
 // Serve uploaded files statically

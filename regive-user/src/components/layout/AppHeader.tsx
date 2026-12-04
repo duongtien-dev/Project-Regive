@@ -31,11 +31,13 @@ export const AppHeader = () => {
   const navLinks = [
     { href: '/campaigns', label: translate('campaigns_250') },
     { href: '/marketplace', label: translate('marketplace_1394') },
+    { href: '/community', label: translate('communityNav') },
     { href: '/transparency', label: translate('transparency_1395') },
     { href: '/about', label: translate('aboutRegive_1385') },
   ];
   const accountLinks = [
     { href: '/me/dashboard', label: translate('myDashboard_1402') },
+    { href: '/me/posts', label: translate('myPostsNav') },
     { href: '/me/donations', label: translate('myDonations_1403') },
     { href: '/me/volunteers', label: translate('volunteerRegistration_942') },
     { href: '/me/orders', label: translate('marketplaceOrders_464') },

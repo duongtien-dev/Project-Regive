@@ -11,6 +11,8 @@ const Payment = require('../models/Payment');
 const VolunteerRegistration = require('../models/VolunteerRegistration');
 const SupportRequest = require('../models/SupportRequest');
 const Notification = require('../models/Notification');
+const CommunityPost = require('../models/CommunityPost');
+const Comment = require('../models/Comment');
 
 const {
   ROLES,
@@ -27,6 +29,8 @@ const {
   SUPPORT_STATUS,
   INVENTORY_TX_TYPE,
   AI_ASSESSMENT_STATUS,
+  POST_CATEGORY,
+  POST_STATUS,
 } = require('../constants/enums');
 const { applyStockChange } = require('../services/inventoryService');
 const { shortCode } = require('../utils/codes');
@@ -1448,6 +1452,149 @@ async function seed() {
     if (!exists) {
       await Notification.create(nData);
       console.log(`+ Tạo thông báo cho user: ${nData.title}`);
+    }
+  }
+
+  // 9. BÀI VIẾT CỘNG ĐỒNG & BÌNH LUẬN (COMMUNITY POSTS & COMMENTS)
+  const commAdmin = users['admin@regive.local'];
+  const commEmployee = users['employee@regive.local'];
+  const commUser = users['user@regive.local'] || demoUser;
+  const commUserNam = users['hoangnam@regive.local'] || demoUser;
+  const commBeneficiaryMo = users['beneficiary@regive.local'] || demoBeneficiary;
+
+  const communitySeedData = [
+    {
+      author: commEmployee._id,
+      title: 'Chào mừng bạn đến với Cộng đồng ReGive — Nơi lan tỏa yêu thương & minh bạch',
+      content:
+        'Chào cả nhà ReGive!\n\nKhông gian Cộng đồng được tạo ra để người đóng góp, tình nguyện viên và các hoàn cảnh cần hỗ trợ có thể kết nối trực tiếp với nhau. Tại đây, bạn có thể:\n- Chia sẻ cảm nhận sau mỗi chuyến đi tình nguyện\n- Gửi lời cảm ơn và cập nhật cuộc sống sau khi nhận hỗ trợ\n- Thảo luận về các chiến dịch và hoạt động tái sử dụng đồ dùng\n\nLưu ý nhỏ: Mọi hoạt động kêu gọi quyên góp tiền đều cần thực hiện qua chiến dịch đã được xác thực trên ReGive để đảm bảo minh bạch 100% nhé!',
+      category: POST_CATEGORY.DISCUSSION,
+      images: [
+        'https://images.unsplash.com/photo-1559027615-cd4628902d4a?auto=format&fit=crop&w=1000&q=80',
+      ],
+      tags: ['regive', 'congdong', 'minhbach'],
+      linkedCampaign: campaigns[0]?._id || null,
+      likes: [demoUser._id, commUser._id, commUserNam._id, commBeneficiaryMo._id],
+      isPinned: true,
+      status: POST_STATUS.PUBLISHED,
+      viewCount: 148,
+      comments: [
+        {
+          author: commUser._id,
+          content: 'Rất ý nghĩa! Có mục cộng đồng thế này mọi người theo dõi hành trình trao quà dễ dàng và gần gũi hơn hẳn.',
+        },
+        {
+          author: commBeneficiaryMo._id,
+          content: 'Cảm ơn đội ngũ ReGive đã tạo cầu nối ấm áp cho bà con vùng cao chúng tôi.',
+        },
+      ],
+    },
+    {
+      author: commBeneficiaryMo._id,
+      title: 'Lời cảm ơn từ Bắc Mê, Hà Giang — Các con đã có áo ấm và sách vở đến trường',
+      content:
+        'Gia đình tôi có hai cháu nhỏ đang học tiểu học tại điểm trường lẻ Bắc Mê. Mùa đông năm nay rét sớm, cả nhà rất lo vì áo khoác cũ của các cháu đã sờn rách hết.\n\nNhờ sự chung tay của các anh chị tình nguyện viên và nhà hảo tâm trên ReGive, tuần vừa rồi hai cháu đã nhận được áo phao mới và bộ sách giáo khoa. Nhìn các con mặc áo mới cười rạng rỡ đi học mà tôi thực sự xúc động. Xin gửi lời cảm ơn chân thành nhất tới mọi người!',
+      category: POST_CATEGORY.GRATITUDE,
+      images: [
+        'https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=1000&q=80',
+        'https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=1000&q=80',
+      ],
+      tags: ['camon', 'hagiang', 'aoam'],
+      linkedCampaign: campaigns[0]?._id || null,
+      likes: [commAdmin._id, commEmployee._id, demoUser._id, commUser._id, commUserNam._id],
+      isPinned: false,
+      status: POST_STATUS.PUBLISHED,
+      viewCount: 96,
+      comments: [
+        {
+          author: demoUser._id,
+          content: 'Chúc hai cháu luôn khỏe mạnh và học thật giỏi nhé chị Mơ!',
+        },
+        {
+          author: commUserNam._id,
+          content: 'Đọc những chia sẻ thế này thấy công sức đóng góp nhỏ bé của tụi mình thật sự xứng đáng.',
+        },
+      ],
+    },
+    {
+      author: commUser._id,
+      title: 'Nhật ký cuối tuần: Phân loại 300kg quần áo và đồ dùng tại kho tổng ReGive',
+      content:
+        'Cuối tuần vừa rồi mình đăng ký làm tình nguyện viên phân loại hiện vật tại kho. Không khí làm việc cực kỳ vui và nhiệt huyết!\n\nMỗi món đồ mọi người gửi về đều được kiểm tra kỹ tình trạng, phân loại theo độ tuổi và giặt sấy sạch sẽ trước khi chuyển lên vùng cao hoặc đưa lên Marketplace gây quỹ. Nếu bạn có thời gian rảnh cuối tuần, rất khuyến khích đăng ký tham gia cùng team nhé!',
+      category: POST_CATEGORY.ACTIVITY,
+      images: [
+        'https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&w=1000&q=80',
+      ],
+      tags: ['tinhnguyen', 'phanloai', 'khoReGive'],
+      linkedCampaign: campaigns[0]?._id || null,
+      likes: [commEmployee._id, commUserNam._id, demoUser._id],
+      isPinned: false,
+      status: POST_STATUS.PUBLISHED,
+      viewCount: 74,
+      comments: [
+        {
+          author: commEmployee._id,
+          content: 'Cảm ơn Quân và các bạn TNV cuối tuần đã hỗ trợ kho hoàn thành sớm hơn dự kiến!',
+        },
+      ],
+    },
+    {
+      author: demoBeneficiary._id,
+      title: 'Chia sẻ hoàn cảnh sau đợt mưa lũ tại Nam Trà My và mong muốn được kết nối',
+      content:
+        'Sau đợt mưa lớn kéo dài vừa qua, mái tôn và một phần đồ dùng học tập của gia đình tôi bị hư hỏng nặng. Tôi đã gửi yêu cầu hỗ trợ chính thức trên hệ thống ReGive và đang chờ điều phối viên xác minh.\n\nTôi viết lên đây để chia sẻ thêm thông tin thực tế tại địa phương, hiện bà con quanh khu vực cũng đang rất cần đèn pin, ủng và vở viết cho các em nhỏ chuẩn bị trở lại lớp.',
+      category: POST_CATEGORY.STORY,
+      images: [],
+      tags: ['quangnam', 'mualu', 'cauchuyen'],
+      linkedCampaign: campaigns[1]?._id || campaigns[0]?._id || null,
+      likes: [commUser._id, demoUser._id],
+      isPinned: false,
+      status: POST_STATUS.PUBLISHED,
+      viewCount: 52,
+      comments: [],
+    },
+    {
+      author: commUserNam._id,
+      title: 'Mẹo đóng gói đồ dùng quyên góp để giảm hư hỏng khi vận chuyển xa',
+      content:
+        'Sau vài lần gửi đồ quyên góp hiện vật trên ReGive, mình rút ra mấy kinh nghiệm nhỏ chia sẻ lại cho mọi người:\n1. Quần áo nên gấp gọn, bọc thêm 1 lớp túi chống ẩm trước khi cho vào thùng carton.\n2. Sách vở nên bọc màng co hoặc giấy báo để tránh quăn mép.\n3. Ghi chú rõ tình trạng thực tế (mới/đã qua sử dụng, còn dùng tốt) để đội ngũ tiếp nhận và AI đánh giá nhanh hơn.\n\nMọi người còn mẹo nào hay nữa cùng bình luận bên dưới nhé!',
+      category: POST_CATEGORY.DISCUSSION,
+      images: [
+        'https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=1000&q=80',
+      ],
+      tags: ['kinhnghiem', 'donggop', 'hienvat'],
+      linkedCampaign: null,
+      likes: [demoUser._id, commUser._id],
+      isPinned: false,
+      status: POST_STATUS.PUBLISHED,
+      viewCount: 63,
+      comments: [
+        {
+          author: demoUser._id,
+          content: 'Tip bọc túi chống ẩm rất hữu ích nhất là gửi đồ vào mùa mưa!',
+        },
+      ],
+    },
+  ];
+
+  for (const pData of communitySeedData) {
+    let post = await CommunityPost.findOne({ title: pData.title });
+    if (!post) {
+      const { comments = [], ...postFields } = pData;
+      post = await CommunityPost.create({
+        ...postFields,
+        commentCount: comments.length,
+      });
+
+      for (const cData of comments) {
+        await Comment.create({
+          targetType: 'post',
+          targetId: post._id,
+          author: cData.author,
+          content: cData.content,
+        });
+      }
+      console.log(`+ Tạo bài viết cộng đồng: ${post.title} (${comments.length} bình luận)`);
     }
   }
 

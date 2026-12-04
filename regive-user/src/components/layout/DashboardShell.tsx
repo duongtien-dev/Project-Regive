@@ -19,6 +19,7 @@ import {
   LifeBuoy,
   User as UserIcon,
   ChevronDown,
+  MessageSquareText,
 } from 'lucide-react';
 import { useAuthStore } from '@/store/useAuthStore';
 import { AuthGuard } from '@/components/shared/AuthGuard';
@@ -60,6 +61,7 @@ export const DashboardShell: React.FC<DashboardShellProps> = ({
 
   const navItems = [
     { label: translate("personalDashboard_1408"), href: '/me/dashboard', icon: <LayoutDashboard className="w-4 h-4" /> },
+    { label: translate("myPostsNav"), href: '/me/posts', icon: <MessageSquareText className="w-4 h-4" /> },
     { label: translate("donationHistory_551"), href: '/me/donations', icon: <Gift className="w-4 h-4" /> },
     { label: translate("volunteerRegistration_942"), href: '/me/volunteers', icon: <HandHeart className="w-4 h-4" /> },
     { label: translate("marketplaceOrders_464"), href: '/me/orders', icon: <Package className="w-4 h-4" /> },

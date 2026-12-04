@@ -102,6 +102,33 @@ const AI_ASSESSMENT_STATUS = Object.freeze({
   FAILED: 'failed',
 });
 
+const POST_CATEGORY = Object.freeze({
+  STORY: 'story',
+  GRATITUDE: 'gratitude',
+  ACTIVITY: 'activity',
+  DISCUSSION: 'discussion',
+});
+
+const POST_STATUS = Object.freeze({
+  PUBLISHED: 'published',
+  HIDDEN: 'hidden',
+  REMOVED: 'removed',
+});
+
+const REPORT_REASON = Object.freeze({
+  SPAM: 'spam',
+  INAPPROPRIATE: 'inappropriate',
+  MISLEADING: 'misleading',
+  HARASSMENT: 'harassment',
+  OTHER: 'other',
+});
+
+const REPORT_STATUS = Object.freeze({
+  PENDING: 'pending',
+  REVIEWED: 'reviewed',
+  DISMISSED: 'dismissed',
+});
+
 module.exports = {
   ROLES,
   CAMPAIGN_STATUS,
@@ -118,4 +145,8 @@ module.exports = {
   PAYMENT_STATUS,
   UNSAFE_CONDITIONS,
   AI_ASSESSMENT_STATUS,
+  POST_CATEGORY,
+  POST_STATUS,
+  REPORT_REASON,
+  REPORT_STATUS,
 };
